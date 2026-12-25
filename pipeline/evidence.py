@@ -1,4 +1,6 @@
-"""Published figures and their sources, used to recheck the facts in this project.
+"""Published figures about provinces and the elevation grid, and the sources of the whole project.
+
+Sources for single peaks and parks are in data/.
 
 Every source here was opened or found by search on 25 December 2026.
 """
@@ -20,118 +22,6 @@ SOURCES = {
     "geonames": ("GeoNames, highest mountains in Vietnam", "https://www.geonames.org/VN/highest-mountains-in-vietnam.html", "CC BY 4.0", "Peak names, heights, positions"),
     "osm": ("OpenStreetMap contributors, by way of HiiKER", "https://hiiker.app/peak-list/vietnam/vietnam-highest-peaks", "ODbL 1.0", "Peak names, heights, positions"),
     "gunung": ("Gunung Bagging, Vietnam", "https://www.gunungbagging.com/vietnam/", "Facts cited", "Peak heights and positions"),
-}
-
-G = "https://www.gunungbagging.com/"
-H = "https://hiiker.app/peaks/vietnam/"
-PV = "https://peakvisor.com/adm/"
-# peak: (source of the height used, other published heights as (metres, source), note)
-PEAK_EVIDENCE = {
-    "Fansipan": ("https://en.vietnamplus.vn/fansipan-peak-found-to-be-4m-higher-than-old-measurement/155087.vnp", [(3143, "1909 French survey"), (3142, "GeoNames")], "Official 2019 survey: 3,147.3 m"),
-    "Pu Si Lung": ("https://en.wikipedia.org/wiki/Phu_Si_Lung", [(3083, "https://mia.vn/cam-nang-du-lich/dinh-nui-cao-nhat-viet-nam-12410")], ""),
-    "Pu Ta Leng": (H + "lai-chau/nui-pu-ta-leng-4095268204/3d", [(3049, "https://mia.vn/cam-nang-du-lich/dinh-nui-cao-nhat-viet-nam-12410")], ""),
-    "Ky Quan San": (H + "lai-chau/nui-ky-quan-san-4643533611/3d", [(3046, "https://nguoiquansat.vn/viet-nam-co-dinh-nui-cao-hon-3-000m-so-huu-thien-duong-may-dep-nhu-co-tich-306664.html")], "Also called Bạch Mộc Lương Tử"),
-    "Khang Su Văn": (H + "lai-chau/nui-khang-su-van-10873054332/3d", [(3012, "https://vtcnews.vn/nhung-dinh-nui-cao-nhat-viet-nam-ar862768.html")], ""),
-    "Tả Liên Sơn": (H + "lai-chau/nui-t-lien-s-n-10767551657/3d", [(2996, PV + "vietnam.html")], ""),
-    "Pú Luông": ("https://en.wikipedia.org/wiki/Phu_Luong_(mountain)", [(2985, "GeoNames")], ""),
-    "Pờ Ma Lung": ("https://hiiker.app/peaks/china/china/nui-p-ma-lung-11625311033/3d", [(2967, PV + "vietnam.html")], ""),
-    "Nhìu Cồ San": (H + "lao-cai/nui-nhiu-c-san-8101025699/3d", [(2965, PV + "vietnam.html")], ""),
-    "Lùng Cúng": (H + "lao-cai/nui-lung-cung-4642545219/3d", [], ""),
-    "Ngũ Chỉ Sơn": (H + "lao-cai/nui-ngu-ch-s-n-11621998449/3d", [], ""),
-    "Phu Chiêm Ban": (H + "s-n-la/nui-phu-chiem-ban-11336022692/3d", [], ""),
-    "Phu Xai Lai Leng": ("https://en.wikipedia.org/wiki/Phu_Xai_Lai_Leng", [(2711, "OpenStreetMap"), (2717, PV + "vietnam.html")], "On the border with Laos"),
-    "Ngọc Linh": ("https://en.wikipedia.org/wiki/Ng%E1%BB%8Dc_Linh", [(2598, "GeoNames"), (2598, G + "?p=58292")], ""),
-    "Pu Tra": (H + "lai-chau/nui-pu-tra-4643713925/3d", [(2540, PV + "vietnam.html")], ""),
-    "Pù Hoạt": (H + "ngh-an/nui-pu-ho-t-11611561783/3d", [], ""),
-    "Tây Côn Lĩnh": (H + "ha-giang/nui-tay-con-linh-11611745264", [(2431, G + "tay-con-linh/"), (2414, "GeoNames")], ""),
-    "Chư Yang Sin": (H + "d-k-l-k/nui-ch-yang-sin-4782847667/3d", [(2405, "GeoNames"), (2442, "https://www.Wikipedia.org/wiki/Langbiang")], ""),
-    "Chiêu Lầu Thi": (G + "chieu-lau-thi/", [(2402, "OpenStreetMap")], ""),
-    "Bidoup": ("https://en.wikipedia.org/wiki/Bidoup_N%C3%BAi_B%C3%A0_National_Park", [], ""),
-    "Rào Cỏ": ("https://en.wikipedia.org/wiki/R%C3%A0o_C%E1%BB%8F_Mountain", [(2286, G + "rao-co")], "On the border with Laos"),
-    "Phu Huổi Luông": (G + "?p=58179", [(2179, PV + "dien-bien-province.html"), (2178, "https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html")], ""),
-    "Lang Biang": ("https://en.wikipedia.org/wiki/Bidoup_N%C3%BAi_B%C3%A0_National_Park", [], "Listed there as Núi Bà"),
-    "Chư Mư": (G + "chu-mu/", [], "In the Vọng Phu massif"),
-    "Tà Đùng": ("https://www.tinnhanhchungkhoan.vn/ngo-ngan-ta-dung-post218443.html", [(1982, "https://daidoanket.vn/ky-bi-ta-dung-10091442.html")], ""),
-    "Phia Oắc": ("https://vietnamtourism.vn/en/index.php/news/items/16016", [(1931, "https://tienphong.vn/can-canh-dinh-phia-oac-san-may-ngam-tuyet-tuyet-dep-o-cao-bang-post1708911.tpo")], ""),
-    "Pha Luông": (PV + "moc-chau-district.html", [], ""),
-    "Chư Mom Ray": ("https://asean.chm-cbd.net/km/node/643", [], ""),
-    "Kon Ka Kinh": ("https://en.nbca.gov.vn/vuon-quoc-gia-kon-ka-kinh-gia-lai/", [(1748, "https://vietnamtourism.vn/en/index.php/tourism/items/3012")], ""),
-    "Voi Mẹp": (G + "?p=58316", [(1707, "https://vietbao.vn/du-xuan-tren-noc-nha-quang-tri-giua-may-truong-son-581964.html")], ""),
-    "Pù Luông": ("https://ovietnam.vietnamnews.vn/conquering-the-majestic-pu-luong-peak-post394586.html", [(1341, PV + "ba-thuoc-district.html")], "1,341 m cannot be right: the 1 km average is already 1,475 m"),
-    "Tam Đảo Bắc": ("https://www.geonames.org/VN/highest-mountains-in-vietnam.html", [], ""),
-    "Phja Bjoóc": ("https://nongnghiepmoitruong.vn/ho-ba-be--bau-vat-troi-ban-d761032.html", [], ""),
-    "Hòn Bà": ("https://vietnamnews.vn/travel/374203/visiting-hon-ba-mountain-in-khanh-hoa-province.html", [(1578, "https://baolamdong.vn/kham-pha-hon-ba-da-lat-cua-pho-bien-388470.html")], ""),
-    "Nâm Nung": ("https://nhandan.vn/da-dang-cac-hinh-thuc-tuyen-truyen-tai-khu-bao-ton-thien-nhien-nam-nung-post777940.html", [], "The summit is named Nam JerBri there"),
-    "Mẫu Sơn": ("https://vnexpress.net/trekking-noc-nha-lang-son-4258762.html", [(1600, "GeoNames")], "Height of Phia Pò, the top of the massif"),
-    "Quảng Nam Châu": ("https://sunparadiseland.com/SunParadiseLandQuangNinh/tin-tuc/kham-pha-dinh-nui-cao-nhat-quang-ninh-va-kinh-nghiem-trekking-31290", [(1507, "https://doanhnhanplus.vn/?p=231781")], ""),
-    "Bà Nà": (G + "ba-na/", [], "Summit is called Núi Chúa"),
-    "Bạch Mã": ("https://toplist.vn/top-list/ngon-nui-co-phong-canh-dep-nhat-viet-nam-1431.htm", [], ""),
-    "Cao Xiêm": ("https://www.quangninh.gov.vn/Sites/en-us/Trang/ChiTietTinTuc.aspx?nid=7007", [(1429, "https://vnexpress.net/cam-nang-du-lich-binh-lieu-4473563.html")], ""),
-    "Phu Canh": ("https://www.geonames.org/VN/highest-mountains-in-vietnam.html", [], ""),
-    "Cà Đam": ("https://ubnd.quangngai.gov.vn/web/site-qni-english/forest-resource", [(1413, "https://vinwonders.com/vi/wonderpedia/news/chinh-phuc-nui-ca-dam/"), (1431, "https://tuoitre.vn/nui-ca-dam.html")], ""),
-    "Núi Voi": ("https://www.geonames.org/VN/highest-mountains-in-vietnam.html", [], ""),
-    "Ba Vì": ("https://en.wikipedia.org/wiki/Ba_V%C3%AC_mountain_range", [], "Height of Vua peak"),
-    "Yên Tử": ("https://wikiwand.com/vi/Yên_Tử", [(1059, PV + "uong-bi.html")], ""),
-    "Núi Ông": (G + "author/dan/page/56/", [], ""),
-    "Núi Chúa": (G + "author/dan/page/56/", [(1039, PV + "ninh-hai-district.html")], ""),
-    "Bà Đen": (G + "?p=58381", [(996, "https://en.wikipedia.org/wiki/Black_Virgin_Mountain")], ""),
-    "Chứa Chan": ("https://e.vnexpress.net/news/travel/places/5-hikes-not-to-miss-in-southern-vietnam-4879623.html", [(837, "https://vietnamtourism.vn/en/index.php/news/tags/hidden-pearl")], ""),
-    "Hòn Hèo": ("https://vinwonders.com/?p=11361", [], ""),
-    "Bà Rá": ("https://mytour.vn/en/blog/bai-viet/top-16-most-exciting-mountain-tourist-destinations-in-vietnam.html", [(770, PV + "phuoc-long.html")], ""),
-    "Mây Tào": ("", [(712, PV + "ba-ria-vung-tau-province.html")], "The published 712 m is below the 1 km average of 754 m, so the grid value is used"),
-    "Núi Cấm": ("https://wikipedia.com/wiki/Bay_Nui", [], ""),
-    "Sơn Trà": ("https://danangfantasticity.com/heritage-landscape/the-son-tra-peninsula", [(696, "https://www.nomadotravel.app/vi/attractions/son-tra-mountain")], ""),
-    "Hồng Lĩnh": ("https://toplist.vn/top-list/ngon-nui-co-phong-canh-dep-nhat-viet-nam-1431.htm", [], ""),
-    "Núi Chúa (Phú Quốc)": (G + "?p=65172", [(554, PV + "phu-quoc-district.html")], ""),
-    "Thánh Giá": (G + "nui-thanh-gia/", [(577, PV + "huyen-con-dao.html")], ""),
-    "Núi Dinh": ("https://mytour.vn/vi/blog/bai-viet/nui-dinh.html", [], ""),
-    "Hàm Lợn": ("https://vnexpress.net/nui-ham-lon-de-leo-kho-lac-4887668.html", [(454, PV + "soc-son-district.html")], ""),
-    "Hòn Khoai": ("https://en.vietnamplus.vn/hon-khoai-key-connection-point-of-mekong-delta-economic-zone-post333115.vnp", [(318, "https://www.sggp.org.vn/mat-bien-hon-khoai-post725100.html")], ""),
-}
-
-W, N = SOURCES["wiki_parks"][1], "https://en.nbca.gov.vn/"
-NP = N + "chuyen-muc/cong-cu-bao-ton/vuon-quoc-gia/page/"
-V = "https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_khu_b%E1%BA%A3o_t%E1%BB%93n_thi%C3%AAn_nhi%C3%AAn_Vi%E1%BB%87t_Nam"
-# park: (area source, second area in ha or None, its source, second year or None, its source, note)
-PARK_EVIDENCE = {
-    "Bát Xát": ("https://baothanhhoa.vn/viet-nam-co-them-vuon-quoc-gia-thu-36-voi-tong-dien-tich-hon-18-510ha-282375.htm", 18510, V, 2026, V, ""),
-    "Hoàng Liên": (N + "vuon-quoc-gia-hoang-lien-lao-cai/", 29845, W, 2002, W, ""),
-    "Mường Nhé": ("https://nhandan.vn/dien-bien-thanh-lap-vuon-quoc-gia-muong-nhe-post1001819.html", 46730, "https://daibieunhandan.vn/dien-bien-thanh-lap-vuon-quoc-gia-muong-nhe-10443072.html", 2026, SOURCES["viwiki_parks"][1], ""),
-    "Du Già": (N + "vuon-quoc-gia-du-gia-ha-giang/", 15006, W, 2015, W, ""),
-    "Phia Oắc–Phia Đén": (V, 10593, W, 2018, W, ""),
-    "Ba Bể": (N + "vuon-quoc-gia-ba-be-bac-kan/", 7610, W, 1992, W, "10,048 ha is the total; 7,610 ha is an older core figure"),
-    "Tam Đảo": (V, 36883, W, 1996, W, ""),
-    "Xuân Sơn": (W, 33687, NP + "1/", 2002, W, "The agency's larger figure appears to include the buffer zone"),
-    "Bái Tử Long": (W, 15783, V, 2001, W, ""),
-    "Cát Bà": (N + "vuon-quoc-gia-cat-ba-hai-phong/", 15200, W, 1986, W, ""),
-    "Ba Vì": (W, None, "", 1991, N + "vuon-quoc-gia-ba-vi-ha-noi/", ""),
-    "Cúc Phương": (W, None, "", 1994, W, "Wikipedia's text says 1966 and its table says 1994"),
-    "Xuân Thủy": (NP + "2/", 7100, W, 2003, W, ""),
-    "Bến En": (W, None, "", 1992, W, ""),
-    "Xuân Liên": ("https://dantocmiennui.baotintuc.vn/khu-bao-ton-thien-nhien-xuan-lien-tro-thanh-vuon-quoc-gia-thu-35-ca-nuoc-post359837.html", None, "", 2025, "https://vnforest.gov.vn/2025/04/26/cong-bo-quyet-dinh-chuyen-hang-thanh-vuon-quoc-gia-xuan-lien/", "Sum of the three land types in the decision: 23,816 + 912 + 873 ha"),
-    "Pù Mát": (W, None, "", 2001, N + "vuon-quoc-gia-pu-mat-nghe-an/", ""),
-    "Vũ Quang": (W, None, "", 2002, N + "vuon-quoc-gia-vu-quang-ha-tinh/", ""),
-    "Phong Nha–Kẻ Bàng": ("https://whc.unesco.org/document/217960", 85754, W, 2001, N + "vuon-quoc-gia-phong-nha-ke-bang/", "85,754 ha was the area before the extension"),
-    "Bạch Mã": ("https://vietnamdecouverte.com/parcs-nationaux-vietnam", 22031, N + "vuon-quoc-gia-bach-ma/", 1991, N + "vuon-quoc-gia-bach-ma/", "22,031 ha was the area in 1991"),
-    "Sông Thanh": ("https://en.moitruongdulich.vn/phat-trien-du-lich-sinh-thai-tai-vuon-quoc-gia-song-thanh-quang-nam", 76660, N + "vuon-quoc-gia-song-thanh-quang-nam/", 2020, N + "vuon-quoc-gia-song-thanh-quang-nam/", ""),
-    "Chư Mom Ray": (W, 56621, "https://asean.chm-cbd.net/lo/node/643", 2003, "https://asean.chm-cbd.net/lo/node/643", "ASEAN lists 2003 as the year of declaration"),
-    "Kon Ka Kinh": (W, 41780, "https://vietnamtourism.vn/en/index.php/tourism/items/3012", 2002, N + "vuon-quoc-gia-kon-ka-kinh-gia-lai/", ""),
-    "Ea Sô": ("https://www.vietnamplus.vn/viet-nam-co-them-vuon-quoc-gia-thu-37-vua-duoc-thanh-lap-tai-tinh-dak-lak-post1126788.amp", None, "", 2026, "https://nhandan.vn/dak-lak-co-them-vuon-quoc-gia-ea-so-post1007566.html", ""),
-    "Yok Đôn": (W, None, "", 1992, N + "vuon-quoc-gia-yok-don/", "The agency cites a 1992 decision"),
-    "Chư Yang Sin": (N + "vuon-quoc-gia-chu-yang-sin-buon-ma-thuat/", 58947, W, 2002, W, ""),
-    "Bidoup–Núi Bà": (N + "vuon-quoc-gia-bidoup-nui-ba-lam-dong/", 64800, W, 2004, W, ""),
-    "Tà Đùng": (N + "vuon-quoc-gia-ta-dung/", 20938, W, 2018, N + "vuon-quoc-gia-ta-dung/", ""),
-    "Phước Bình": (W, None, "", 2006, N + "vuon-quoc-gia-phuoc-binh-ninh-thuan/", ""),
-    "Núi Chúa": (W, None, "", 2003, N + "vuon-quoc-gia-nui-chua-ninh-thuan/", ""),
-    "Cát Tiên": (W, None, "", 1998, "https://en.wikipedia.com/wiki/National_parks_of_Vietnam", "Another Wikipedia page gives 1998"),
-    "Bù Gia Mập": (W, None, "", 2002, N + "vuon-quoc-gia-bu-gia-map-binh-phuoc/", ""),
-    "Lò Gò–Xa Mát": (W, None, "", 2002, N + "vuon-quoc-gia-lo-go-xa-mat-tay-ninh/", ""),
-    "Côn Đảo": (W, None, "", 1993, N + "vuon-quoc-gia-con-dao-ba-ria-vung-tau/", ""),
-    "Phú Quốc": (W, 31422, "https://thiennhienviet.org.vn/sourcebook/pdf/DB%20Song%20cuu%20long/Phu%20Quoc%20-%20VQG.pdf", 2001, N + "vuon-quoc-gia-phu-quoc-kien-giang/", ""),
-    "Tràm Chim": (N + "vuon-quoc-gia-tram-chim-dong-thap/", 7588, W, 1994, W, ""),
-    "U Minh Thượng": (W, None, "", 2002, N + "vuon-quoc-gia-u-minh-thuong-kien-giang/", ""),
-    "U Minh Hạ": (W, None, "", 2006, N + "vuon-quoc-gia-u-minh-ha-ca-mau/", ""),
-    "Mũi Cà Mau": (W, None, "", 2003, N + "vuon-quoc-gia-mui-ca-mau-ca-mau/", ""),
 }
 
 # Official area km2 and population, same order as PROVINCES. Merged provinces: Resolution 202

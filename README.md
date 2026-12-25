@@ -12,6 +12,7 @@ About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500
 - Any elevation range highlighted, with its area in km²
 - 34 provinces and cities in place since July 2025, or the 63 before them
 - Peaks, each one's foothills and the climb from there to the top, and national parks
+- Terrain and vegetation notes, some with a voice description in Vietnamese
 - Hoàng Sa and Trường Sa, shown as part of Vietnam
 - An elevation profile between any two points, or from a peak's foothills to its top
 - Links to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one
@@ -20,9 +21,18 @@ About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500
 
 ## The data
 
-Everything is in [`web/open-data`](web/open-data): one GeoPackage database, CSV tables, GeoJSON layers and GeoTIFF grids. Its [guide](web/open-data/README.md) covers every table, the licences, and how to load the data into Excel, Power BI, Tableau, QGIS, Python or R.
+| Folder | What it is |
+|---|---|
+| [`data`](data) | The files to edit: peaks, national parks, descriptions and second sources, with a [data dictionary](data/README.md) |
+| [`web/open-data`](web/open-data) | The finished dataset to use elsewhere: a GeoPackage database, CSV, GeoJSON and GeoTIFF, with its own [guide](web/open-data/README.md) for Excel, Power BI, Tableau, QGIS, Python and R |
 
-364 facts were rechecked on 25 December 2026 against a second source or method. The results are in [`fact_checks.csv`](web/open-data/csv/fact_checks.csv).
+Published figures are checked against a second source or method. The results are in [`fact_checks.csv`](web/open-data/csv/fact_checks.csv).
+
+## Name a peak or fix a fact
+
+Many peaks still have no name here. [How to contribute](CONTRIBUTING.md) explains three ways to help, one of them without any tools. *Có hướng dẫn bằng tiếng Việt.*
+
+Every change to `data/` is checked on GitHub. Once it is merged, the map, the dataset and the text for the voice are updated and published by themselves.
 
 ## Run it
 
@@ -33,18 +43,25 @@ Open http://localhost:8000. Opening `index.html` straight from disk does not wor
 
 ## Rebuild the data
 
-    pip install -r pipeline/requirements.txt
-    python pipeline/build.py      # files for the map, in web/data
-    python pipeline/export.py     # open dataset and fact checks, in web/open-data
+After editing `data/`, this is all it takes. It needs no download and runs in seconds:
 
-The first run downloads about 85 MB to `pipeline/cache`.
+    pip install -r pipeline/requirements.txt
+    python pipeline/update.py
+
+The terrain and the provinces are built separately, and only need it when they change. The first run downloads about 85 MB to `pipeline/cache`:
+
+    python pipeline/build.py      # terrain and provinces for the map, in web/data
+    python pipeline/export.py     # their open dataset, in web/open-data
 
 | File | Contents |
 |---|---|
-| `pipeline/build.py` | Grid, provinces, summits and relief tiles for the map |
-| `pipeline/places.py` | Province mergers, named peaks and national parks |
-| `pipeline/evidence.py` | Published figures and the source of each one |
-| `pipeline/export.py` | Open dataset and fact checks |
+| `pipeline/update.py` | Checks `data/` and updates the map and dataset from it |
+| `pipeline/tables.py` | The tables of the open dataset and the meaning of their columns |
+| `pipeline/voice.py` | Records the voice descriptions |
+| `pipeline/build.py` | Grid, provinces and relief tiles for the map |
+| `pipeline/export.py` | Province tables and rasters of the open dataset |
+| `pipeline/places.py` | Provinces, codes and mergers |
+| `pipeline/evidence.py` | Official province figures and the list of sources |
 | `pipeline/former_communes.csv` | Which former province each of today's communes was in |
 
 ### Method
@@ -59,6 +76,17 @@ The first run downloads about 85 MB to `pipeline/cache`.
 ### Close-up terrain
 
 When the page can reach the free [AWS terrain tiles](https://registry.opendata.aws/terrain-tiles/), it uses them past zoom 8 for roughly 30 m detail. If it can't, it uses the bundled 1 km data. Set `DETAIL = null` in `web/app.js` to turn this off. Figures, readouts and profiles always use the 1 km grid.
+
+## Voice descriptions
+
+`update.py` writes a Vietnamese text for each named peak and park: where the climb starts, how much it gains, the summit, then terrain and vegetation. The texts are in [`voice_texts.csv`](web/open-data/csv/voice_texts.csv). Add your own terrain and vegetation in [`data/descriptions.csv`](data/descriptions.csv).
+
+[VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache-2.0) reads them once, and the website plays the MP3 files. No voice server is needed, so it stays free:
+
+- **On GitHub:** open the Actions tab, choose "Record voices" and run it. It records what is missing or out of date, then publishes.
+- **On your computer:** `pip install -r pipeline/requirements-voice.txt`, then `python pipeline/voice.py`.
+
+If a text changes, its old recording is hidden until it is recorded again. A recording of 28 seconds is about 230 KB, and took about 28 seconds to make on two CPU cores.
 
 ## Limits
 

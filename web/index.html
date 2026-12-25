@@ -86,13 +86,14 @@
     <p id="peaknote"></p>
     <div id="caps"></div>
     <p class="key" id="peakkey"><span><i class="k1"></i>Sea level to foothills</span> <span><i class="k2"></i>Climb to the summit</span></p>
-    <div id="climb"></div>
+    <div id="climb" class="info"></div>
   </section>
 
   <section class="card">
     <h2 id="parkhead">Largest national parks</h2>
     <p id="parknote"></p>
     <ul id="parks"></ul>
+    <div id="park" class="info" hidden></div>
   </section>
 
   <section class="card">
@@ -112,13 +113,15 @@
     <p>Every table is open. Take it into Excel, Power BI, Tableau, QGIS or your own code.</p>
     <div class="chips links" id="files"></div>
     <p class="small" id="checks"></p>
+    <p class="small" id="unnamed"></p>
   </section>
 
   <section class="notes">
     <h2>About the data</h2>
     <p>Elevation is NASA’s SRTM30, measured by radar from the Space Shuttle in February 2000. Each cell averages about 1 km², so sharp summits read low: Fansipan, surveyed at 3,147 m, reads 2,885 m here.</p>
     <p>A peak’s climb is its height above its foothills. The foothills here are the lowest ground on the Vietnamese side within 10 km of the top, so they are a measure of the mountain, not a trailhead. Named peaks use published heights. Unnamed ones, and any peak marked ≈, use the 1 km grid and are really higher.</p>
-    <p>Park circles show each park’s true size around its approximate centre, not its boundary. The list has all 38 parks as of December 2026.</p>
+    <p>Park circles show each park’s true size around its approximate centre, not its boundary.</p>
+    <p>A natural belt is what the school geography classes expect at that height: tropical up to about 650 m in the north and 950 m in the south, subtropical up to 2,600 m, temperate above. Voice descriptions are read by a synthetic voice, <a href="https://github.com/pnnbao97/VieNeu-TTS">VieNeu-TTS</a>.</p>
     <p>Hoàng Sa and Trường Sa are drawn as part of Vietnam, as on Vietnam’s official maps, from the outlines of the two special zones. Those outlines include reefs under water, so they are left out of the land area figures.</p>
     <p>Radar also catches tree tops and roofs. In the Mekong Delta this kind of data runs about 2 m too high (<a href="https://doi.org/10.1038/s41467-019-11602-1">Minderhoud et al., 2019</a>), so don’t use this map to judge flood or sea-level risk.</p>
     <p id="credits">Sources: <a href="https://www.usgs.gov/centers/eros/science/shuttle-radar-topography-mission-srtm">NASA/NGA SRTM</a> (public domain), <a href="https://github.com/thanglequoc/vietnamese-provinces-database">Vietnamese Provinces Database</a> (MIT), <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain). Peak positions from <a href="https://www.geonames.org">GeoNames</a> (CC BY) and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Drawn with <a href="https://maplibre.org">MapLibre GL JS</a>.</p>

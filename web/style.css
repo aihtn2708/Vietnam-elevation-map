@@ -65,8 +65,8 @@ input[type=range].one::-moz-range-track{background:var(--well);height:12px;borde
 #caps small{font-size:14px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .key{display:flex;flex-wrap:wrap;gap:2px 18px;margin:10px 0 0!important;font-size:15px}.key i{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:6px;vertical-align:-2px}
 .tube .k1,.key .k1{background:#9cc3bb}.tube .k2,.key .k2{background:var(--orange)}
-#climb{background:var(--well);border-radius:20px;padding:14px 16px 16px;margin-top:14px}
-#climb h3{margin:0 0 8px;font-size:17px;font-weight:600}
+.info{background:var(--well);border-radius:20px;padding:14px 16px 16px;margin-top:14px}
+.info h3{margin:0 0 8px;font-size:17px;font-weight:600}
 #climb ol{list-style:none;margin:0 0 10px;padding:0}
 #climb li{display:grid;grid-template-columns:14px 84px minmax(0,1fr);gap:0 10px;padding-bottom:10px;position:relative;line-height:1.3;font-size:15px}
 #climb li::before{content:"";width:14px;height:14px;margin-top:4px;border-radius:50%;background:#9cc3bb;position:relative;z-index:1}
@@ -74,9 +74,10 @@ input[type=range].one::-moz-range-track{background:var(--well);height:12px;borde
 #climb li:not(.k3)::after{content:"";position:absolute;left:5px;top:10px;bottom:-10px;width:4px;background:var(--orange)}
 #climb li b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
 #climb li strong{font-weight:600;display:block}
-#climb p{font-size:15px;line-height:1.4}
-#climb button{margin-top:12px;width:100%;background:var(--sand);color:var(--dark)}#climb button:hover{background:#ecd9a4}
-.links{margin:12px 0}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:var(--well);color:#fff;text-decoration:none;font-size:15px;font-weight:500}.links a:first-child{background:var(--sand);color:var(--dark)}.links a:hover{text-decoration:underline}.small{font-size:15px}
+.info p{font-size:15px;line-height:1.4}
+.info p+p,.info .listen+p{margin-top:8px}.info .listen{margin-top:10px;background:var(--orange);color:var(--dark)}.info .listen:hover{background:#efb98d}
+.info .wide{margin-top:12px;width:100%;background:var(--sand);color:var(--dark)}.info .wide:hover{background:#ecd9a4}
+.links{margin:12px 0}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:var(--well);color:#fff;text-decoration:none;font-size:15px;font-weight:500}.links a:first-child{background:var(--sand);color:var(--dark)}.links a:hover{text-decoration:underline}.small{font-size:15px}.small+.small{margin-top:8px}
 #parks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 #parks button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:7px 14px 7px 8px;border-radius:22px;line-height:1.2}
 #parks svg{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--sand);color:var(--dark)}

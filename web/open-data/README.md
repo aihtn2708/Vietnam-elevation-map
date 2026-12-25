@@ -1,6 +1,8 @@
 # Vietnam elevation open data
 
-Elevation, peaks and national parks for Vietnam and its provinces, before and after the July 2025 merger. Version 1.0.0, 25 December 2026.
+Elevation, peaks and national parks for Vietnam and its provinces, before and after the July 2025 merger. Version 1.1.0.
+
+These files are made by `pipeline/update.py`. To correct something, edit the files in [`data/`](../../data/README.md) instead.
 
 ## Pick a format
 
@@ -9,25 +11,30 @@ Elevation, peaks and national parks for Vietnam and its provinces, before and af
 | QGIS, ArcGIS, or any SQL tool | `vietnam-elevation.gpkg`: every table in one file. It is a GeoPackage, which is an SQLite database |
 | Excel, Power BI, Tableau, Google Sheets | `csv/`: UTF-8, one table per file |
 | Web maps, Flourish, Kepler.gl, Observable, D3 | `geojson/`: lighter outlines, WGS84 |
-| Raster analysis | `raster/`: elevation and province number per 30 arc-second cell |
+| Raster analysis | `raster/`: elevation, province number and commune code per 30 arc-second cell |
 | Code that reads data packages | `datapackage.json`: Frictionless description of every table and column |
 
 ## Tables
 
-| Table | Rows | What it holds |
-|---|---|---|
-| `provinces_2025` | 34 | Today's 25 provinces and 9 cities with official and measured area, population, and elevation statistics |
-| `provinces_pre2025` | 63 | The same for the former provinces |
-| `province_changes` | 63 | Which former province went into which new one |
-| `special_zones` | 2 | Hoàng Sa and Trường Sa |
-| `peaks` | 218 | Summits with height, position, foothills and climb; 60 have confirmed names |
-| `national_parks` | 38 | Year, area and approximate centre |
-| `elevation_bands` | 784 | Land area in 8 bands, for the country and each province |
-| `elevation_histogram` | 10,705 | Land area in 10 m steps, for the country and each province |
-| `fact_checks` | 364 | Every published figure used here, next to a second source |
-| `copernicus_comparison` | 4 | SRTM30 against a second satellite |
-| `sources` | 15 | Sources and licences |
-| `data_dictionary` | | Meaning of every column |
+| Table | What it holds |
+|---|---|
+| `provinces_2025` | Today's 25 provinces and 9 cities with official and measured area, population, and elevation statistics |
+| `provinces_pre2025` | The same for the 63 former provinces |
+| `province_changes` | Which former province went into which new one |
+| `special_zones` | Hoàng Sa and Trường Sa |
+| `communes` | Today's 3,321 communes, wards and special zones, to go with `raster/commune_code_30arcsec.tif` |
+| `peaks` | Summits with height, position, foothills, climb, landform and natural belt. Where `is_named` is false, the peak still needs a name |
+| `national_parks` | Year, area and approximate centre |
+| `descriptions` | Terrain and vegetation of peaks and parks, in English and Vietnamese |
+| `voice_texts` | Vietnamese text for a recording of each named peak and park |
+| `elevation_bands` | Land area in 8 bands, for the country and each province |
+| `elevation_histogram` | Land area in 10 m steps, for the country and each province |
+| `fact_checks` | Every published figure used here, next to a second source |
+| `copernicus_comparison` | SRTM30 against a second satellite |
+| `sources` | Sources and licences |
+| `data_dictionary` | Meaning of every column |
+
+`peak_id` (such as `P001`) and `park_id` (such as `N001`) are permanent, so you can link your own data to them. Version 1.0.0 used row numbers instead.
 
 Join provinces on `province_id` inside this dataset, or on `gso_code` with other Vietnamese statistics. `gso_code` is text: keep the leading zero (`01`, not `1`). In `elevation_bands` and `elevation_histogram`, `scope` says which set of provinces a `province_id` belongs to.
 
@@ -68,7 +75,7 @@ SQL, the five highest provinces on average:
 - **The mergers are right.** All 23 match Resolution 202/2025/QH15.
 - **Inland areas are right.** Former and current provinces away from the coast match official areas to about 1%. Coastal ones can differ by more, probably because of tidal flats and islands.
 
-If you find a mistake, please open an issue and quote the `check_id`.
+If you find a mistake, please [suggest a change](../../CONTRIBUTING.md) and quote the place number.
 
 ## Know before you use it
 
@@ -84,7 +91,7 @@ If you find a mistake, please open an issue and quote the `check_id`.
 | Part | Licence | Credit |
 |---|---|---|
 | Elevation grid | Public domain | NASA/NGA SRTM30 v2.1 |
-| Province and zone outlines | MIT | Thang Le Quoc, Vietnamese Provinces Database |
+| Province, commune and zone outlines | MIT | Thang Le Quoc, Vietnamese Provinces Database |
 | `peaks` | ODbL 1.0 | © OpenStreetMap contributors; also GeoNames (CC BY 4.0), Wikipedia and Gunung Bagging |
 | Figures and tables computed here | CC BY 4.0 | aihtn2708, Vietnam elevation map |
 

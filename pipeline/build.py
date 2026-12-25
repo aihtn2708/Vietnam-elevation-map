@@ -1,6 +1,9 @@
-"""Build every data file the web map needs, from open sources.
+"""Build the terrain and province files of the web map, from open sources.
 
     python pipeline/build.py            # downloads to pipeline/cache on first run
+    python pipeline/build.py --summits  # list summits that data/peaks.csv does not have yet
+
+Only needed when the terrain or the provinces change. For peaks, parks and descriptions, edit data/ and run update.py.
 
 Outputs (web/data):
     relief-*.json           Terrarium-encoded PNG elevation tiles, zoom 4-8, as {"z/x/y": base64}
@@ -8,8 +11,6 @@ Outputs (web/data):
     provinces.geojson       34 provinces in place since July 2025, simplified for display
     provinces63.geojson     the 63 former provinces, nested exactly inside the 34
     islands.geojson         reefs and islets of the Hoàng Sa and Trường Sa special zones
-    places.json             summits with their rise, and national parks
-    parks.geojson           a circle of the true area around each park's centre
     mask.geojson            land and sea outside Vietnam
     provinces.csv, provinces63.csv   elevation statistics by province
     summary.json            national statistics
@@ -25,7 +26,7 @@ from rasterio.transform import from_origin
 from shapely.geometry import box, mapping, shape
 from shapely.ops import unary_union
 
-from places import CODES34, FORMER, PARKS, PEAKS, TRAILS
+from places import BREAKS, CODES34, CPD, EAST, FORMER, NORTH, PROVINCES, SOUTH, WEST
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "pipeline" / "cache"
@@ -45,30 +46,6 @@ COMMUNES = (GH + "thanglequoc/vietnamese-provinces-database/8b78ba5118715e1fa817
 # Natural Earth 1:10m land, public domain.
 LAND = GH + "nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson"
 
-# (folder in the source, display name, centrally run city as of December 2026)
-PROVINCES = [
-    ("1_thu_đo_ha_noi", "Hà Nội", 1), ("2_tinh_cao_bang", "Cao Bằng", 0),
-    ("3_tinh_tuyen_quang", "Tuyên Quang", 0), ("4_tinh_lao_cai", "Lào Cai", 0),
-    ("5_tinh_đien_bien", "Điện Biên", 0), ("6_tinh_lai_chau", "Lai Châu", 0),
-    ("7_tinh_son_la", "Sơn La", 0), ("8_tinh_thai_nguyen", "Thái Nguyên", 0),
-    ("9_tinh_lang_son", "Lạng Sơn", 0), ("10_tinh_quang_ninh", "Quảng Ninh", 1),
-    ("11_tinh_phu_tho", "Phú Thọ", 0), ("12_tinh_bac_ninh", "Bắc Ninh", 1),
-    ("13_hai_phong", "Hải Phòng", 1), ("14_tinh_hung_yen", "Hưng Yên", 0),
-    ("15_tinh_ninh_binh", "Ninh Bình", 0), ("16_tinh_thanh_hoa", "Thanh Hóa", 0),
-    ("17_tinh_nghe_an", "Nghệ An", 0), ("18_tinh_ha_tinh", "Hà Tĩnh", 0),
-    ("19_tinh_quang_tri", "Quảng Trị", 0), ("20_hue", "Huế", 1),
-    ("21_đa_nang", "Đà Nẵng", 1), ("22_tinh_quang_ngai", "Quảng Ngãi", 0),
-    ("23_tinh_khanh_hoa", "Khánh Hòa", 0), ("24_tinh_gia_lai", "Gia Lai", 0),
-    ("25_tinh_đak_lak", "Đắk Lắk", 0), ("26_tinh_lam_đong", "Lâm Đồng", 0),
-    ("27_tinh_tay_ninh", "Tây Ninh", 0), ("28_tinh_đong_nai", "Đồng Nai", 1),
-    ("29_ho_chi_minh", "Hồ Chí Minh City", 1), ("30_tinh_vinh_long", "Vĩnh Long", 0),
-    ("31_tinh_đong_thap", "Đồng Tháp", 0), ("32_tinh_an_giang", "An Giang", 0),
-    ("33_can_tho", "Cần Thơ", 1), ("34_tinh_ca_mau", "Cà Mau", 0),
-]
-
-CPD = 120                                   # SRTM30: 120 cells per degree
-WEST, NORTH, EAST, SOUTH = 102.0, 23.5, 109.6, 8.3   # analysis grid
-BREAKS = [0, 10, 50, 200, 500, 1000, 1500, 2000, 9000]
 Z_MIN, Z_MAX = 4, 8
 NODATA = -999                               # grid cells more than ~30 km outside Vietnam
 
@@ -162,17 +139,24 @@ def slug(s):
     return re.sub("[^a-z0-9]+", "_", "".join(c for c in s if not unicodedata.combining(c))).strip("_")
 
 
+# Outlines whose file names are the same without accents, by (province, file number): official commune code.
+SAME_SPELLING = {
+    (1, 12): "10330", (8, 81): "02143", (8, 82): "05665", (13, 18): "10888", (13, 19): "10903", (22, 5): "21523", (22, 6): "21484",
+    (22, 70): "21289", (22, 71): "21292", (27, 76): "25534", (27, 77): "27826", (28, 38): "25294", (28, 39): "25280",
+    (29, 146): "25807", (29, 147): "27676", (31, 84): "29938", (31, 85): "30157"}
+
+
 def load_communes():
-    """Today's 3,321 communes as (outline, English label, province number)."""
-    names, loose = {}, {}
+    """Today's 3,321 communes as (outline, official code, name, type, province number)."""
+    names, loose, by_code = {}, {}, {}
     for p in json.loads(fetch(COMMUNES, "communes.json").read_text("utf8")):
         for w in p["Wards"]:
             q, full = CODES34.index(p["Code"]) + 1, unicodedata.normalize("NFC", w["FullName"])
             full = full[0].upper() + full[1:]
             kind, name = re.match("(Xã|Phường|Đặc khu) (.+)", full).groups()
-            names[q, slug(kind), slug(name)] = loose[q, slug(name)] = (kind, name)
+            names[q, slug(kind), slug(name)] = loose[q, slug(name)] = by_code[w["Code"]] = (kind, name, w["Code"])
             # The outline files drop these syllables from a name: "Đan Phượng" is filed as "đan".
-            loose.setdefault((q, re.sub("phuong|xa|quan|huyen", "", slug(name)).strip("_")), (kind, name))
+            loose.setdefault((q, re.sub("phuong|xa|quan|huyen", "", slug(name)).strip("_")), (kind, name, w["Code"]))
     kinds = {"Xã": "commune", "Phường": "ward", "Đặc khu": "special zone"}
     out, changed, missing = [], [], []
     with zipfile.ZipFile(fetch(WARDS, "wards.zip")) as z:
@@ -180,7 +164,7 @@ def load_communes():
             parts = info.filename.split("/")
             if len(parts) < 4 or parts[2] != "wards" or not info.filename.endswith(".geojson"):
                 continue
-            stem = parts[3][:-8]
+            stem, number = parts[3][:-8], int(parts[3].split("_")[0])
             try:
                 stem = stem.encode("cp437").decode("utf8")          # names stored without the UTF-8 flag
             except UnicodeError:
@@ -188,15 +172,16 @@ def load_communes():
             stem = slug(stem.split("_", 1)[1])
             kind = next(k for k in ("dac_khu", "phuong", "xa") if stem.endswith("_" + k))
             q = int(parts[1].split("_")[0])
-            name = stem[:-len(kind) - 1].replace("cmy", "chuong_my")
-            full = names.get((q, kind, name))
+            name = stem[:-len(kind) - 1]
+            full = by_code.get(SAME_SPELLING.get((q, number))) or names.get((q, kind, name))
             if not full:                                          # a commune that has since become a ward
                 full = loose.get((q, name))
                 changed.append(f"{q} {name} -> {full}")
             if not full:
                 missing.append(info.filename)
                 continue
-            out.append((shapely.make_valid(shape(json.loads(z.read(info))["features"][0]["geometry"])), f"{full[1]} {kinds[full[0]]}", q))
+            out.append((shapely.make_valid(shape(json.loads(z.read(info))["features"][0]["geometry"])), full[2], full[1], kinds[full[0]], q))
+    assert len({c[1] for c in out}) == len(out), "two outlines were given the same commune"
     print(f"communes: {len(out)} named, {len(changed) - len(missing)} renamed or changed type, {len(missing)} without a match {missing}")
     return out
 
@@ -362,72 +347,22 @@ def find_summits(dem):
     return [(n - (i // cols + .5) / CPD, w0 + (i % cols + .5) / CPD, int(flat[i]), p) for i, p in prom.items() if p >= 60]
 
 
-def build_places(dem, prov, provinces, former, names63, parent):
-    summits = find_summits(dem)
+def list_summits(dem, provinces):
+    """Summits with at least 200 m of prominence that data/peaks.csv does not have yet."""
+    with open(ROOT / "data" / "peaks.csv", encoding="utf-8-sig") as f:
+        have = [(float(r["latitude"]), float(r["longitude"])) for r in csv.DictReader(f)]
     km = lambda a, b, c, d: math.hypot((a - c) * 111.2, (b - d) * 111.2 * math.cos(math.radians(a)))
-    communes = load_communes()
-    tree = shapely.STRtree([c[0] for c in communes])
-    land = dem[round((40 - NORTH) * CPD):, round((WEST - 100) * CPD):][:prov.shape[0], :prov.shape[1]]
-
-    def foothills(la, lo):
-        """Where the mountain starts: the lowest ground in Vietnam within 10 km of the summit."""
-        r, c, k = int((NORTH - la) * CPD), int((lo - WEST) * CPD), 13
-        best = None
-        for i in range(max(0, r - k), min(prov.shape[0], r + k + 1)):
-            for j in range(max(0, c - k), min(prov.shape[1], c + k + 1)):
-                y, x = NORTH - (i + .5) / CPD, WEST + (j + .5) / CPD
-                d = km(la, lo, y, x)
-                if prov[i, j] and d <= 10 and (best is None or (land[i, j], d) < best[:2]):
-                    best = (land[i, j], d, y, x)
-        e, d, y, x = best
-        way = math.degrees(math.atan2((x - lo) * math.cos(math.radians(la)), y - la)) % 360
-        pt = shapely.Point(x, y)
-        hit = tree.query(pt, predicate="within")
-        i = int(hit[0]) if len(hit) else int(tree.nearest(pt))
-        return {"b": max(0, int(e)), "fx": round(x, 4), "fy": round(y, 4), "fd": round(d, 1),
-                "fw": ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"][round(way / 45) % 8],
-                "fc": communes[i][1], "fp": communes[i][2]}
-    touch = lambda shapes, la, lo, tol: [i + 1 for i, g in enumerate(shapes) if g.distance(shapely.Point(lo, la)) <= tol]
-    peaks, used = [], set()
-
-    def add(name, height, s):
-        la, lo, grid, prom = s
-        foot = foothills(la, lo)
-        tol = .02 if name else .004                     # border summits belong to both sides
-        peaks.append({"n": name, "h": height or grid, "pub": bool(height), "g": grid, "r": (height or grid) - foot["b"], **foot,
-                      "x": round(lo, 4), "y": round(la, 4), "p34": touch(provinces, la, lo, tol), "p63": touch(former, la, lo, tol),
-                      **({"trail": TRAILS[name][:2]} if name in TRAILS else {})})
-        used.add(s)
-    for name, height, la, lo in PEAKS:
-        near = [s for s in summits if km(la, lo, s[0], s[1]) <= 3 and s not in used
-                and (height is None or height - 330 <= s[2] <= height + 40)]
-        if not near:
-            print("  no matching summit, dropped:", name); continue
-        add(name, height, max(near, key=lambda s: s[2]))
-    # Top up each province with its most prominent unnamed summits, spaced out.
-    for key, shapes in (("p34", provinces), ("p63", former)):
-        for i, g in enumerate(shapes):
-            have = [p for p in peaks if i + 1 in p[key]]
-            inside = [s for s in summits if s[3] >= 100 and s not in used and g.contains(shapely.Point(s[1], s[0]))]
-            for s in sorted(inside, key=lambda s: -s[3]):
-                if len(have) >= 6:
-                    break
-                if all(km(s[0], s[1], p["y"], p["x"]) > 8 for p in peaks):
-                    add("", None, s); have.append(peaks[-1])
-    parks, circles = [], []
-    for name, year, ha, la, lo, old in PARKS:
-        ids = [names63.index(n) + 1 for n in old]
-        d = min(former[i - 1].distance(shapely.Point(lo, la)) for i in ids)
-        assert d < .03, (name, d)
-        parks.append({"n": name, "year": year, "ha": ha, "x": lo, "y": la,
-                      "p34": sorted({parent[i - 1] for i in ids}), "p63": ids})
-        rad = math.sqrt(ha / 100 / math.pi) / 111.2
-        ring = [[lo + rad * math.cos(t) / math.cos(math.radians(la)), la + rad * math.sin(t)] for t in np.linspace(0, 2 * math.pi, 65)]
-        circles.append({"type": "Feature", "properties": {"n": name, "i": len(parks) - 1}, "geometry": {"type": "Polygon", "coordinates": [ring]}})
-    peaks.sort(key=lambda p: -p["h"])
-    print(f"peaks: {len(peaks)} ({sum(bool(p['n']) for p in peaks)} named), parks: {len(parks)}")
-    (OUT / "places.json").write_text(json.dumps({"peaks": peaks, "parks": parks}, ensure_ascii=False, separators=(",", ":")).replace("},{", "},\n{"), "utf8")
-    dump_geojson(OUT / "parks.geojson", circles)
+    rows = []
+    for la, lo, height, prominence in find_summits(dem):
+        if prominence >= 200 and all(km(la, lo, *p) > 3 for p in have):
+            q = next((i for i, g in enumerate(provinces) if g.contains(shapely.Point(lo, la))), None)
+            if q is not None:
+                rows.append((round(la, 4), round(lo, 4), height, prominence, PROVINCES[q][1]))
+    rows.sort(key=lambda r: -r[3])
+    path = CACHE / "unlisted_summits.csv"
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f); w.writerow(["latitude", "longitude", "grid_height_m", "prominence_m", "province_2025"]); w.writerows(rows)
+    print(f"{len(rows)} summits not in data/peaks.csv: {path}")
 
 
 def build_tiles(dem):
@@ -476,7 +411,10 @@ def build_tiles(dem):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    dem, provinces, islands = load_dem(), load_provinces(), load_islands()
+    dem, provinces = load_dem(), load_provinces()
+    if "--summits" in sys.argv:
+        return list_summits(dem, provinces)
+    islands = load_islands()
     names63, former, parent = load_former(provinces)
     elev, prov, prov63 = build_grid(dem, provinces, former, names63, parent)
     summary, rows = build_stats(elev, prov, [n for _, n, _ in PROVINCES], "provinces.csv")
@@ -485,7 +423,6 @@ def main():
     for r in rows + rows63:
         print(f"{r['province']:<18}{r['area_km2']:>7}{r['mean_m']:>8}{r['median_m']:>6}{r['max_cell_m']:>6}")
     build_vectors(provinces, former, names63, islands)
-    build_places(dem, prov, provinces, former, names63, parent)
     build_tiles(dem)
 
 

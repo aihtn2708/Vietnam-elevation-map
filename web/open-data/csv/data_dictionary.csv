@@ -58,17 +58,21 @@ special_zones,name_ascii,"Name without accents, for tools that cannot match them
 special_zones,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
 special_zones,now_province,Name of today's province
 special_zones,outline_area_km2,"Area inside the outline, mostly reef under water"
-peaks,peak_id,"Row number, highest first"
+peaks,peak_id,"Permanent number of the peak, P001 and up"
 peaks,name,Name; empty for summits found in the grid with no confirmed name
 peaks,name_ascii,"Name without accents, for tools that cannot match them"
+peaks,other_names,"Other names, separated by semicolons"
 peaks,is_named,True (1 in the GeoPackage) if the summit has a confirmed name
 peaks,height_m,"Best height: published if there is one, else the grid value"
 peaks,height_source,published or grid
 peaks,grid_height_m,Highest 1 km cell at the summit
 peaks,foothill_m,Height of the foothills: the lowest 1 km cell in Vietnam within 10 km of the summit; sea level counts as 0
 peaks,rise_m,The climb: height_m minus foothill_m
+peaks,landform,"high mountain above 2,000 m, medium from 1,000 m, low below; hill if the climb is under 200 m"
+peaks,natural_belt,"Natural belt at the height of the summit, by the school geography classes; not a survey of what grows there"
 peaks,longitude,WGS84 degrees east
 peaks,latitude,WGS84 degrees north
+peaks,summit_place,Commune and province at the summit
 peaks,foothill_longitude,"Centre of that cell, WGS84 degrees east"
 peaks,foothill_latitude,"Centre of that cell, WGS84 degrees north"
 peaks,foothill_distance_km,Straight line from the summit to the foothills
@@ -77,11 +81,15 @@ peaks,foothill_commune,"Today's commune, ward or special zone at the foothills"
 peaks,foothill_province,Today's province or city at the foothills
 peaks,provinces_2025,Today's provinces the feature lies in or touches
 peaks,provinces_pre2025,Former provinces the feature lies in or touches
+peaks,trail_start,Where the usual hiking trail starts
+peaks,trail_start_m,Height of that place
 peaks,source_url,Where the height or area comes from
 peaks,note,Anything a user should know
-national_parks,park_id,"Row number, largest first"
+peaks,contributor,Person who added or corrected the entry
+national_parks,park_id,"Permanent number of the park, N001 and up"
 national_parks,name,Name; empty for summits found in the grid with no confirmed name
 national_parks,name_ascii,"Name without accents, for tools that cannot match them"
+national_parks,other_names,"Other names, separated by semicolons"
 national_parks,year_founded,Year it became a national park
 national_parks,area_ha,Official area in hectares
 national_parks,area_km2,Area in km2
@@ -91,6 +99,30 @@ national_parks,provinces_2025,Today's provinces the feature lies in or touches
 national_parks,provinces_pre2025,Former provinces the feature lies in or touches
 national_parks,source_url,Where the height or area comes from
 national_parks,note,Anything a user should know
+national_parks,contributor,Person who added or corrected the entry
+descriptions,place_id,peak_id or park_id
+descriptions,name,Name; empty for summits found in the grid with no confirmed name
+descriptions,terrain,"Rock, shape and slopes, in English"
+descriptions,vegetation,"What grows there, in English"
+descriptions,terrain_vi,The same in Vietnamese
+descriptions,vegetation_vi,The same in Vietnamese
+descriptions,source_url,Where the height or area comes from
+descriptions,checked_on,Date of the check
+descriptions,contributor,Person who added or corrected the entry
+voice_texts,place_id,peak_id or park_id
+voice_texts,name,Name; empty for summits found in the grid with no confirmed name
+voice_texts,language,Language of the text
+voice_texts,text,What the voice says
+voice_texts,status,"ready, not recorded, or out of date because the text has changed"
+voice_texts,audio_file,"MP3 file, next to the web page"
+voice_texts,seconds,Length of the recording
+voice_texts,voice,VieNeu-TTS voice used
+communes,commune_code,"Official commune code of the General Statistics Office, as text with leading zeros; also the cell value in commune_code_30arcsec.tif"
+communes,name_vi,Name in Vietnamese
+communes,name_ascii,"Name without accents, for tools that cannot match them"
+communes,type,"city (centrally run) or province, as of December 2026"
+communes,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
+communes,province_name,Name of today's province
 elevation_bands,scope,"country, 2025 (34 provinces) or pre2025 (63)"
 elevation_bands,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
 elevation_bands,from_m,"Lower edge of the class, included; the first class also holds cells below zero"
@@ -103,7 +135,7 @@ elevation_histogram,from_m,"Lower edge of the class, included; the first class a
 elevation_histogram,to_m,"Upper edge, not included; empty means no upper limit"
 elevation_histogram,area_km2,Area in km2
 elevation_histogram,share_pct,Share of the scope's land area
-fact_checks,check_id,Row number
+fact_checks,check_id,"Number of the check. Checks on a peak or park start with its number, such as P001-2"
 fact_checks,topic,Group of facts
 fact_checks,item,Place the fact is about
 fact_checks,fact,What was checked

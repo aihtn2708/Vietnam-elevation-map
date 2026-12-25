@@ -1,0 +1,2 @@
+-r requirements.txt
+vieneu>=3.9,<4

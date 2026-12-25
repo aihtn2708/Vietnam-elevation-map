@@ -1,0 +1,3322 @@
+﻿commune_code,name_vi,name_ascii,type,province_id,province_name
+00004,Ba Đình,Ba Dinh,ward,1,Hà Nội
+00008,Ngọc Hà,Ngoc Ha,ward,1,Hà Nội
+00025,Giảng Võ,Giang Vo,ward,1,Hà Nội
+00070,Hoàn Kiếm,Hoan Kiem,ward,1,Hà Nội
+00082,Cửa Nam,Cua Nam,ward,1,Hà Nội
+00091,Phú Thượng,Phu Thuong,ward,1,Hà Nội
+00097,Hồng Hà,Hong Ha,ward,1,Hà Nội
+00103,Tây Hồ,Tay Ho,ward,1,Hà Nội
+00118,Bồ Đề,Bo De,ward,1,Hà Nội
+00127,Việt Hưng,Viet Hung,ward,1,Hà Nội
+00136,Phúc Lợi,Phuc Loi,ward,1,Hà Nội
+00145,Long Biên,Long Bien,ward,1,Hà Nội
+00160,Nghĩa Đô,Nghia Do,ward,1,Hà Nội
+00166,Cầu Giấy,Cau Giay,ward,1,Hà Nội
+00175,Yên Hoà,Yen Hoa,ward,1,Hà Nội
+00190,Ô Chợ Dừa,O Cho Dua,ward,1,Hà Nội
+00199,Láng,Lang,ward,1,Hà Nội
+00226,Văn Miếu - Quốc Tử Giám,Van Mieu - Quoc Tu Giam,ward,1,Hà Nội
+00229,Kim Liên,Kim Lien,ward,1,Hà Nội
+00235,Đống Đa,Dong Da,ward,1,Hà Nội
+00256,Hai Bà Trưng,Hai Ba Trung,ward,1,Hà Nội
+00283,Vĩnh Tuy,Vinh Tuy,ward,1,Hà Nội
+00292,Bạch Mai,Bach Mai,ward,1,Hà Nội
+00301,Vĩnh Hưng,Vinh Hung,ward,1,Hà Nội
+00316,Định Công,Dinh Cong,ward,1,Hà Nội
+00322,Tương Mai,Tuong Mai,ward,1,Hà Nội
+00328,Lĩnh Nam,Linh Nam,ward,1,Hà Nội
+00331,Hoàng Mai,Hoang Mai,ward,1,Hà Nội
+00337,Hoàng Liệt,Hoang Liet,ward,1,Hà Nội
+00340,Yên Sở,Yen So,ward,1,Hà Nội
+00352,Phương Liệt,Phuong Liet,ward,1,Hà Nội
+00364,Khương Đình,Khuong Dinh,ward,1,Hà Nội
+00367,Thanh Xuân,Thanh Xuan,ward,1,Hà Nội
+00376,Sóc Sơn,Soc Son,commune,1,Hà Nội
+00382,Kim Anh,Kim Anh,commune,1,Hà Nội
+00385,Trung Giã,Trung Gia,commune,1,Hà Nội
+00430,Đa Phúc,Da Phuc,commune,1,Hà Nội
+00433,Nội Bài,Noi Bai,commune,1,Hà Nội
+00454,Đông Anh,Dong Anh,commune,1,Hà Nội
+00466,Phúc Thịnh,Phuc Thinh,commune,1,Hà Nội
+00475,Thư Lâm,Thu Lam,commune,1,Hà Nội
+00493,Thiên Lộc,Thien Loc,commune,1,Hà Nội
+00508,Vĩnh Thanh,Vinh Thanh,commune,1,Hà Nội
+00541,Phù Đổng,Phu Dong,commune,1,Hà Nội
+00562,Thuận An,Thuan An,commune,1,Hà Nội
+00565,Gia Lâm,Gia Lam,commune,1,Hà Nội
+00577,Bát Tràng,Bat Trang,commune,1,Hà Nội
+00592,Từ Liêm,Tu Liem,ward,1,Hà Nội
+00598,Thượng Cát,Thuong Cat,ward,1,Hà Nội
+00602,Đông Ngạc,Dong Ngac,ward,1,Hà Nội
+00611,Xuân Đỉnh,Xuan Dinh,ward,1,Hà Nội
+00613,Tây Tựu,Tay Tuu,ward,1,Hà Nội
+00619,Phú Diễn,Phu Dien,ward,1,Hà Nội
+00622,Xuân Phương,Xuan Phuong,ward,1,Hà Nội
+00634,Tây Mỗ,Tay Mo,ward,1,Hà Nội
+00637,Đại Mỗ,Dai Mo,ward,1,Hà Nội
+00640,Thanh Trì,Thanh Tri,commune,1,Hà Nội
+00643,Thanh Liệt,Thanh Liet,ward,1,Hà Nội
+00664,Đại Thanh,Dai Thanh,commune,1,Hà Nội
+00679,Ngọc Hồi,Ngoc Hoi,commune,1,Hà Nội
+00685,Nam Phù,Nam Phu,commune,1,Hà Nội
+00691,Hà Giang 2,Ha Giang 2,ward,3,Tuyên Quang
+00694,Hà Giang 1,Ha Giang 1,ward,3,Tuyên Quang
+00700,Ngọc Đường,Ngoc Duong,commune,3,Tuyên Quang
+00706,Phú Linh,Phu Linh,commune,3,Tuyên Quang
+00715,Lũng Cú,Lung Cu,commune,3,Tuyên Quang
+00721,Đồng Văn,Dong Van,commune,3,Tuyên Quang
+00733,Sà Phìn,Sa Phin,commune,3,Tuyên Quang
+00745,Phố Bảng,Pho Bang,commune,3,Tuyên Quang
+00763,Lũng Phìn,Lung Phin,commune,3,Tuyên Quang
+00769,Mèo Vạc,Meo Vac,commune,3,Tuyên Quang
+00778,Sơn Vĩ,Son Vi,commune,3,Tuyên Quang
+00787,Sủng Máng,Sung Mang,commune,3,Tuyên Quang
+00802,Khâu Vai,Khau Vai,commune,3,Tuyên Quang
+00808,Tát Ngà,Tat Nga,commune,3,Tuyên Quang
+00817,Niêm Sơn,Niem Son,commune,3,Tuyên Quang
+00820,Yên Minh,Yen Minh,commune,3,Tuyên Quang
+00829,Thắng Mố,Thang Mo,commune,3,Tuyên Quang
+00832,Bạch Đích,Bach Dich,commune,3,Tuyên Quang
+00847,Mậu Duệ,Mau Due,commune,3,Tuyên Quang
+00859,Ngọc Long,Ngoc Long,commune,3,Tuyên Quang
+00865,Đường Thượng,Duong Thuong,commune,3,Tuyên Quang
+00871,Du Già,Du Gia,commune,3,Tuyên Quang
+00874,Quản Bạ,Quan Ba,commune,3,Tuyên Quang
+00883,Cán Tỷ,Can Ty,commune,3,Tuyên Quang
+00889,Nghĩa Thuận,Nghia Thuan,commune,3,Tuyên Quang
+00892,Tùng Vài,Tung Vai,commune,3,Tuyên Quang
+00901,Lùng Tám,Lung Tam,commune,3,Tuyên Quang
+00913,Vị Xuyên,Vi Xuyen,commune,3,Tuyên Quang
+00919,Minh Tân,Minh Tan,commune,3,Tuyên Quang
+00922,Thuận Hoà,Thuan Hoa,commune,3,Tuyên Quang
+00925,Tùng Bá,Tung Ba,commune,3,Tuyên Quang
+00928,Thanh Thuỷ,Thanh Thuy,commune,3,Tuyên Quang
+00937,Lao Chải,Lao Chai,commune,3,Tuyên Quang
+00952,Cao Bồ,Cao Bo,commune,3,Tuyên Quang
+00958,Thượng Sơn,Thuong Son,commune,3,Tuyên Quang
+00967,Việt Lâm,Viet Lam,commune,3,Tuyên Quang
+00970,Linh Hồ,Linh Ho,commune,3,Tuyên Quang
+00976,Bạch Ngọc,Bach Ngoc,commune,3,Tuyên Quang
+00982,Minh Sơn,Minh Son,commune,3,Tuyên Quang
+00985,Giáp Trung,Giap Trung,commune,3,Tuyên Quang
+00991,Bắc Mê,Bac Me,commune,3,Tuyên Quang
+00994,Minh Ngọc,Minh Ngoc,commune,3,Tuyên Quang
+01006,Yên Cường,Yen Cuong,commune,3,Tuyên Quang
+01012,Đường Hồng,Duong Hong,commune,3,Tuyên Quang
+01021,Hoàng Su Phì,Hoang Su Phi,commune,3,Tuyên Quang
+01024,Bản Máy,Ban May,commune,3,Tuyên Quang
+01033,Thàng Tín,Thang Tin,commune,3,Tuyên Quang
+01051,Tân Tiến,Tan Tien,commune,3,Tuyên Quang
+01057,Pờ Ly Ngài,Po Ly Ngai,commune,3,Tuyên Quang
+01075,Nậm Dịch,Nam Dich,commune,3,Tuyên Quang
+01084,Hồ Thầu,Ho Thau,commune,3,Tuyên Quang
+01090,Thông Nguyên,Thong Nguyen,commune,3,Tuyên Quang
+01096,Pà Vầy Sủ,Pa Vay Su,commune,3,Tuyên Quang
+01108,Xín Mần,Xin Man,commune,3,Tuyên Quang
+01117,Trung Thịnh,Trung Thinh,commune,3,Tuyên Quang
+01141,Nấm Dẩn,Nam Dan,commune,3,Tuyên Quang
+01144,Quảng Nguyên,Quang Nguyen,commune,3,Tuyên Quang
+01147,Khuôn Lùng,Khuon Lung,commune,3,Tuyên Quang
+01153,Bắc Quang,Bac Quang,commune,3,Tuyên Quang
+01156,Vĩnh Tuy,Vinh Tuy,commune,3,Tuyên Quang
+01165,Đồng Tâm,Dong Tam,commune,3,Tuyên Quang
+01171,Tân Quang,Tan Quang,commune,3,Tuyên Quang
+01180,Bằng Hành,Bang Hanh,commune,3,Tuyên Quang
+01192,Liên Hiệp,Lien Hiep,commune,3,Tuyên Quang
+01201,Hùng An,Hung An,commune,3,Tuyên Quang
+01216,Đồng Yên,Dong Yen,commune,3,Tuyên Quang
+01225,Tiên Nguyên,Tien Nguyen,commune,3,Tuyên Quang
+01234,Yên Thành,Yen Thanh,commune,3,Tuyên Quang
+01237,Quang Bình,Quang Binh,commune,3,Tuyên Quang
+01243,Tân Trịnh,Tan Trinh,commune,3,Tuyên Quang
+01246,Bằng Lang,Bang Lang,commune,3,Tuyên Quang
+01255,Xuân Giang,Xuan Giang,commune,3,Tuyên Quang
+01261,Tiên Yên,Tien Yen,commune,3,Tuyên Quang
+01273,Thục Phán,Thuc Phan,ward,2,Cao Bằng
+01279,Nùng Trí Cao,Nung Tri Cao,ward,2,Cao Bằng
+01288,Tân Giang,Tan Giang,ward,2,Cao Bằng
+01290,Bảo Lâm,Bao Lam,commune,2,Cao Bằng
+01294,Lý Bôn,Ly Bon,commune,2,Cao Bằng
+01297,Nam Quang,Nam Quang,commune,2,Cao Bằng
+01304,Quảng Lâm,Quang Lam,commune,2,Cao Bằng
+01318,Yên Thổ,Yen Tho,commune,2,Cao Bằng
+01321,Bảo Lạc,Bao Lac,commune,2,Cao Bằng
+01324,Cốc Pàng,Coc Pang,commune,2,Cao Bằng
+01327,Cô Ba,Co Ba,commune,2,Cao Bằng
+01336,Khánh Xuân,Khanh Xuan,commune,2,Cao Bằng
+01339,Xuân Trường,Xuan Truong,commune,2,Cao Bằng
+01351,Hưng Đạo,Hung Dao,commune,2,Cao Bằng
+01354,Huy Giáp,Huy Giap,commune,2,Cao Bằng
+01360,Sơn Lộ,Son Lo,commune,2,Cao Bằng
+01363,Thông Nông,Thong Nong,commune,2,Cao Bằng
+01366,Cần Yên,Can Yen,commune,2,Cao Bằng
+01387,Thanh Long,Thanh Long,commune,2,Cao Bằng
+01392,Trường Hà,Truong Ha,commune,2,Cao Bằng
+01393,Lũng Nặm,Lung Nam,commune,2,Cao Bằng
+01414,Tổng Cọt,Tong Cot,commune,2,Cao Bằng
+01438,Hà Quảng,Ha Quang,commune,2,Cao Bằng
+01447,Trà Lĩnh,Tra Linh,commune,2,Cao Bằng
+01456,Quang Hán,Quang Han,commune,2,Cao Bằng
+01465,Quang Trung,Quang Trung,commune,2,Cao Bằng
+01477,Trùng Khánh,Trung Khanh,commune,2,Cao Bằng
+01489,Đình Phong,Dinh Phong,commune,2,Cao Bằng
+01501,Đàm Thuỷ,Dam Thuy,commune,2,Cao Bằng
+01525,Đoài Dương,Doai Duong,commune,2,Cao Bằng
+01537,Lý Quốc,Ly Quoc,commune,2,Cao Bằng
+01552,Quang Long,Quang Long,commune,2,Cao Bằng
+01558,Hạ Lang,Ha Lang,commune,2,Cao Bằng
+01561,Vinh Quý,Vinh Quy,commune,2,Cao Bằng
+01576,Quảng Uyên,Quang Uyen,commune,2,Cao Bằng
+01594,Độc Lập,Doc Lap,commune,2,Cao Bằng
+01618,Hạnh Phúc,Hanh Phuc,commune,2,Cao Bằng
+01636,Bế Văn Đàn,Be Van Dan,commune,2,Cao Bằng
+01648,Phục Hoà,Phuc Hoa,commune,2,Cao Bằng
+01654,Hoà An,Hoa An,commune,2,Cao Bằng
+01660,Nam Tuấn,Nam Tuan,commune,2,Cao Bằng
+01699,Nguyễn Huệ,Nguyen Hue,commune,2,Cao Bằng
+01708,Bạch Đằng,Bach Dang,commune,2,Cao Bằng
+01726,Nguyên Bình,Nguyen Binh,commune,2,Cao Bằng
+01729,Tĩnh Túc,Tinh Tuc,commune,2,Cao Bằng
+01738,Ca Thành,Ca Thanh,commune,2,Cao Bằng
+01747,Minh Tâm,Minh Tam,commune,2,Cao Bằng
+01768,Phan Thanh,Phan Thanh,commune,2,Cao Bằng
+01774,Tam Kim,Tam Kim,commune,2,Cao Bằng
+01777,Thành Công,Thanh Cong,commune,2,Cao Bằng
+01786,Đông Khê,Dong Khe,commune,2,Cao Bằng
+01789,Canh Tân,Canh Tan,commune,2,Cao Bằng
+01792,Kim Đồng,Kim Dong,commune,2,Cao Bằng
+01795,Minh Khai,Minh Khai,commune,2,Cao Bằng
+01807,Thạch An,Thach An,commune,2,Cao Bằng
+01822,Đức Long,Duc Long,commune,2,Cao Bằng
+01840,Đức Xuân,Duc Xuan,ward,8,Thái Nguyên
+01843,Bắc Kạn,Bac Kan,ward,8,Thái Nguyên
+01849,Phong Quang,Phong Quang,commune,8,Thái Nguyên
+01864,Bằng Thành,Bang Thanh,commune,8,Thái Nguyên
+01879,Cao Minh,Cao Minh,commune,8,Thái Nguyên
+01882,Nghiên Loan,Nghien Loan,commune,8,Thái Nguyên
+01894,Phúc Lộc,Phuc Loc,commune,8,Thái Nguyên
+01906,Ba Bể,Ba Be,commune,8,Thái Nguyên
+01912,Chợ Rã,Cho Ra,commune,8,Thái Nguyên
+01921,Thượng Minh,Thuong Minh,commune,8,Thái Nguyên
+01933,Đồng Phúc,Dong Phuc,commune,8,Thái Nguyên
+01936,Nà Phặc,Na Phac,commune,8,Thái Nguyên
+01942,Bằng Vân,Bang Van,commune,8,Thái Nguyên
+01954,Ngân Sơn,Ngan Son,commune,8,Thái Nguyên
+01957,Thượng Quan,Thuong Quan,commune,8,Thái Nguyên
+01960,Hiệp Lực,Hiep Luc,commune,8,Thái Nguyên
+01969,Phủ Thông,Phu Thong,commune,8,Thái Nguyên
+01981,Vĩnh Thông,Vinh Thong,commune,8,Thái Nguyên
+02008,Cẩm Giàng,Cam Giang,commune,8,Thái Nguyên
+02014,Bạch Thông,Bach Thong,commune,8,Thái Nguyên
+02020,Chợ Đồn,Cho Don,commune,8,Thái Nguyên
+02026,Nam Cường,Nam Cuong,commune,8,Thái Nguyên
+02038,Quảng Bạch,Quang Bach,commune,8,Thái Nguyên
+02044,Yên Thịnh,Yen Thinh,commune,8,Thái Nguyên
+02071,Nghĩa Tá,Nghia Ta,commune,8,Thái Nguyên
+02083,Yên Phong,Yen Phong,commune,8,Thái Nguyên
+02086,Chợ Mới,Cho Moi,commune,8,Thái Nguyên
+02101,Thanh Mai,Thanh Mai,commune,8,Thái Nguyên
+02104,Tân Kỳ,Tan Ky,commune,8,Thái Nguyên
+02107,Thanh Thịnh,Thanh Thinh,commune,8,Thái Nguyên
+02116,Yên Bình,Yen Binh,commune,8,Thái Nguyên
+02143,Văn Lang,Van Lang,commune,8,Thái Nguyên
+02152,Cường Lợi,Cuong Loi,commune,8,Thái Nguyên
+02155,Na Rì,Na Ri,commune,8,Thái Nguyên
+02176,Trần Phú,Tran Phu,commune,8,Thái Nguyên
+02185,Côn Minh,Con Minh,commune,8,Thái Nguyên
+02191,Xuân Dương,Xuan Duong,commune,8,Thái Nguyên
+02212,Nông Tiến,Nong Tien,ward,3,Tuyên Quang
+02215,Minh Xuân,Minh Xuan,ward,3,Tuyên Quang
+02221,Nà Hang,Na Hang,commune,3,Tuyên Quang
+02239,Thượng Nông,Thuong Nong,commune,3,Tuyên Quang
+02245,Côn Lôn,Con Lon,commune,3,Tuyên Quang
+02248,Yên Hoa,Yen Hoa,commune,3,Tuyên Quang
+02260,Hồng Thái,Hong Thai,commune,3,Tuyên Quang
+02266,Lâm Bình,Lam Binh,commune,3,Tuyên Quang
+02269,Thượng Lâm,Thuong Lam,commune,3,Tuyên Quang
+02287,Chiêm Hoá,Chiem Hoa,commune,3,Tuyên Quang
+02296,Bình An,Binh An,commune,3,Tuyên Quang
+02302,Minh Quang,Minh Quang,commune,3,Tuyên Quang
+02305,Trung Hà,Trung Ha,commune,3,Tuyên Quang
+02308,Tân Mỹ,Tan My,commune,3,Tuyên Quang
+02317,Yên Lập,Yen Lap,commune,3,Tuyên Quang
+02320,Tân An,Tan An,commune,3,Tuyên Quang
+02332,Kiên Đài,Kien Dai,commune,3,Tuyên Quang
+02350,Kim Bình,Kim Binh,commune,3,Tuyên Quang
+02353,Hoà An,Hoa An,commune,3,Tuyên Quang
+02359,Tri Phú,Tri Phu,commune,3,Tuyên Quang
+02365,Yên Nguyên,Yen Nguyen,commune,3,Tuyên Quang
+02374,Hàm Yên,Ham Yen,commune,3,Tuyên Quang
+02380,Bạch Xa,Bach Xa,commune,3,Tuyên Quang
+02392,Phù Lưu,Phu Luu,commune,3,Tuyên Quang
+02398,Yên Phú,Yen Phu,commune,3,Tuyên Quang
+02404,Bình Xa,Binh Xa,commune,3,Tuyên Quang
+02407,Thái Sơn,Thai Son,commune,3,Tuyên Quang
+02419,Thái Hoà,Thai Hoa,commune,3,Tuyên Quang
+02425,Hùng Đức,Hung Duc,commune,3,Tuyên Quang
+02434,Lực Hành,Luc Hanh,commune,3,Tuyên Quang
+02437,Kiến Thiết,Kien Thiet,commune,3,Tuyên Quang
+02449,Xuân Vân,Xuan Van,commune,3,Tuyên Quang
+02455,Hùng Lợi,Hung Loi,commune,3,Tuyên Quang
+02458,Trung Sơn,Trung Son,commune,3,Tuyên Quang
+02470,Tân Long,Tan Long,commune,3,Tuyên Quang
+02473,Yên Sơn,Yen Son,commune,3,Tuyên Quang
+02494,Thái Bình,Thai Binh,commune,3,Tuyên Quang
+02509,Mỹ Lâm,My Lam,ward,3,Tuyên Quang
+02512,An Tường,An Tuong,ward,3,Tuyên Quang
+02524,Bình Thuận,Binh Thuan,ward,3,Tuyên Quang
+02530,Nhữ Khê,Nhu Khe,commune,3,Tuyên Quang
+02536,Sơn Dương,Son Duong,commune,3,Tuyên Quang
+02545,Tân Trào,Tan Trao,commune,3,Tuyên Quang
+02548,Bình Ca,Binh Ca,commune,3,Tuyên Quang
+02554,Minh Thanh,Minh Thanh,commune,3,Tuyên Quang
+02572,Đông Thọ,Dong Tho,commune,3,Tuyên Quang
+02578,Tân Thanh,Tan Thanh,commune,3,Tuyên Quang
+02608,Hồng Sơn,Hong Son,commune,3,Tuyên Quang
+02611,Phú Lương,Phu Luong,commune,3,Tuyên Quang
+02620,Sơn Thuỷ,Son Thuy,commune,3,Tuyên Quang
+02623,Trường Sinh,Truong Sinh,commune,3,Tuyên Quang
+02647,Lào Cai,Lao Cai,ward,4,Lào Cai
+02671,Cam Đường,Cam Duong,ward,4,Lào Cai
+02680,Hợp Thành,Hop Thanh,commune,4,Lào Cai
+02683,Bát Xát,Bat Xat,commune,4,Lào Cai
+02686,A Mú Sung,A Mu Sung,commune,4,Lào Cai
+02695,Trịnh Tường,Trinh Tuong,commune,4,Lào Cai
+02701,Y Tý,Y Ty,commune,4,Lào Cai
+02707,Dền Sáng,Den Sang,commune,4,Lào Cai
+02725,Bản Xèo,Ban Xeo,commune,4,Lào Cai
+02728,Mường Hum,Muong Hum,commune,4,Lào Cai
+02746,Cốc San,Coc San,commune,4,Lào Cai
+02752,Pha Long,Pha Long,commune,4,Lào Cai
+02761,Mường Khương,Muong Khuong,commune,4,Lào Cai
+02782,Cao Sơn,Cao Son,commune,4,Lào Cai
+02788,Bản Lầu,Ban Lau,commune,4,Lào Cai
+02809,Si Ma Cai,Si Ma Cai,commune,4,Lào Cai
+02824,Sín Chéng,Sin Cheng,commune,4,Lào Cai
+02839,Bắc Hà,Bac Ha,commune,4,Lào Cai
+02842,Tả Củ Tỷ,Ta Cu Ty,commune,4,Lào Cai
+02848,Lùng Phình,Lung Phinh,commune,4,Lào Cai
+02869,Bản Liền,Ban Lien,commune,4,Lào Cai
+02890,Bảo Nhai,Bao Nhai,commune,4,Lào Cai
+02896,Cốc Lầu,Coc Lau,commune,4,Lào Cai
+02902,Phong Hải,Phong Hai,commune,4,Lào Cai
+02905,Bảo Thắng,Bao Thang,commune,4,Lào Cai
+02908,Tằng Loỏng,Tang Loong,commune,4,Lào Cai
+02923,Gia Phú,Gia Phu,commune,4,Lào Cai
+02926,Xuân Quang,Xuan Quang,commune,4,Lào Cai
+02947,Bảo Yên,Bao Yen,commune,4,Lào Cai
+02953,Nghĩa Đô,Nghia Do,commune,4,Lào Cai
+02962,Xuân Hoà,Xuan Hoa,commune,4,Lào Cai
+02968,Thượng Hà,Thuong Ha,commune,4,Lào Cai
+02989,Bảo Hà,Bao Ha,commune,4,Lào Cai
+02998,Phúc Khánh,Phuc Khanh,commune,4,Lào Cai
+03004,Ngũ Chỉ Sơn,Ngu Chi Son,commune,4,Lào Cai
+03006,Sa Pa,Sa Pa,ward,4,Lào Cai
+03013,Tả Phìn,Ta Phin,commune,4,Lào Cai
+03037,Tả Van,Ta Van,commune,4,Lào Cai
+03043,Mường Bo,Muong Bo,commune,4,Lào Cai
+03046,Bản Hồ,Ban Ho,commune,4,Lào Cai
+03061,Võ Lao,Vo Lao,commune,4,Lào Cai
+03076,Nậm Chày,Nam Chay,commune,4,Lào Cai
+03082,Văn Bàn,Van Ban,commune,4,Lào Cai
+03085,Nậm Xé,Nam Xe,commune,4,Lào Cai
+03091,Chiềng Ken,Chieng Ken,commune,4,Lào Cai
+03103,Khánh Yên,Khanh Yen,commune,4,Lào Cai
+03106,Dương Quỳ,Duong Quy,commune,4,Lào Cai
+03121,Minh Lương,Minh Luong,commune,4,Lào Cai
+03127,Điện Biên Phủ,Dien Bien Phu,ward,5,Điện Biên
+03151,Mường Lay,Muong Lay,ward,5,Điện Biên
+03158,Sín Thầu,Sin Thau,commune,5,Điện Biên
+03160,Mường Nhé,Muong Nhe,commune,5,Điện Biên
+03162,Nậm Kè,Nam Ke,commune,5,Điện Biên
+03163,Mường Toong,Muong Toong,commune,5,Điện Biên
+03164,Quảng Lâm,Quang Lam,commune,5,Điện Biên
+03166,Mường Chà,Muong Cha,commune,5,Điện Biên
+03169,Nà Hỳ,Na Hy,commune,5,Điện Biên
+03172,Na Sang,Na Sang,commune,5,Điện Biên
+03175,Chà Tở,Cha To,commune,5,Điện Biên
+03176,Nà Bủng,Na Bung,commune,5,Điện Biên
+03181,Mường Tùng,Muong Tung,commune,5,Điện Biên
+03193,Pa Ham,Pa Ham,commune,5,Điện Biên
+03194,Nậm Nèn,Nam Nen,commune,5,Điện Biên
+03199,Si Pa Phìn,Si Pa Phin,commune,5,Điện Biên
+03202,Mường Pồn,Muong Pon,commune,5,Điện Biên
+03203,Na Son,Na Son,commune,5,Điện Biên
+03208,Xa Dung,Xa Dung,commune,5,Điện Biên
+03214,Mường Luân,Muong Luan,commune,5,Điện Biên
+03217,Tủa Chùa,Tua Chua,commune,5,Điện Biên
+03220,Tủa Thàng,Tua Thang,commune,5,Điện Biên
+03226,Sín Chải,Sin Chai,commune,5,Điện Biên
+03241,Sính Phình,Sinh Phinh,commune,5,Điện Biên
+03244,Sáng Nhè,Sang Nhe,commune,5,Điện Biên
+03253,Tuần Giáo,Tuan Giao,commune,5,Điện Biên
+03256,Mường Ảng,Muong Ang,commune,5,Điện Biên
+03260,Pú Nhung,Pu Nhung,commune,5,Điện Biên
+03268,Mường Mùn,Muong Mun,commune,5,Điện Biên
+03283,Chiềng Sinh,Chieng Sinh,commune,5,Điện Biên
+03295,Quài Tở,Quai To,commune,5,Điện Biên
+03301,Búng Lao,Bung Lao,commune,5,Điện Biên
+03313,Mường Lạn,Muong Lan,commune,5,Điện Biên
+03316,Nà Tấu,Na Tau,commune,5,Điện Biên
+03325,Mường Phăng,Muong Phang,commune,5,Điện Biên
+03328,Thanh Nưa,Thanh Nua,commune,5,Điện Biên
+03334,Mường Thanh,Muong Thanh,ward,5,Điện Biên
+03349,Thanh Yên,Thanh Yen,commune,5,Điện Biên
+03352,Thanh An,Thanh An,commune,5,Điện Biên
+03356,Sam Mứn,Sam Mun,commune,5,Điện Biên
+03358,Núa Ngam,Nua Ngam,commune,5,Điện Biên
+03368,Mường Nhà,Muong Nha,commune,5,Điện Biên
+03370,Pu Nhi,Pu Nhi,commune,5,Điện Biên
+03382,Phình Giàng,Phinh Giang,commune,5,Điện Biên
+03385,Tìa Dình,Tia Dinh,commune,5,Điện Biên
+03388,Đoàn Kết,Doan Ket,ward,6,Lai Châu
+03390,Bình Lư,Binh Lu,commune,6,Lai Châu
+03394,Sin Suối Hồ,Sin Suoi Ho,commune,6,Lai Châu
+03405,Tả Lèng,Ta Leng,commune,6,Lai Châu
+03408,Tân Phong,Tan Phong,ward,6,Lai Châu
+03424,Bản Bo,Ban Bo,commune,6,Lai Châu
+03430,Khun Há,Khun Ha,commune,6,Lai Châu
+03433,Bum Tở,Bum To,commune,6,Lai Châu
+03434,Nậm Hàng,Nam Hang,commune,6,Lai Châu
+03439,Thu Lũm,Thu Lum,commune,6,Lai Châu
+03442,Pa Ủ,Pa U,commune,6,Lai Châu
+03445,Mường Tè,Muong Te,commune,6,Lai Châu
+03451,Mù Cả,Mu Ca,commune,6,Lai Châu
+03460,Hua Bum,Hua Bum,commune,6,Lai Châu
+03463,Tà Tổng,Ta Tong,commune,6,Lai Châu
+03466,Bum Nưa,Bum Nua,commune,6,Lai Châu
+03472,Mường Mô,Muong Mo,commune,6,Lai Châu
+03478,Sìn Hồ,Sin Ho,commune,6,Lai Châu
+03487,Lê Lợi,Le Loi,commune,6,Lai Châu
+03503,Pa Tần,Pa Tan,commune,6,Lai Châu
+03508,Hồng Thu,Hong Thu,commune,6,Lai Châu
+03517,Nậm Tăm,Nam Tam,commune,6,Lai Châu
+03529,Tủa Sín Chải,Tua Sin Chai,commune,6,Lai Châu
+03532,Pu Sam Cáp,Pu Sam Cap,commune,6,Lai Châu
+03538,Nậm Mạ,Nam Ma,commune,6,Lai Châu
+03544,Nậm Cuổi,Nam Cuoi,commune,6,Lai Châu
+03549,Phong Thổ,Phong Tho,commune,6,Lai Châu
+03562,Sì Lở Lầu,Si Lo Lau,commune,6,Lai Châu
+03571,Dào San,Dao San,commune,6,Lai Châu
+03583,Khổng Lào,Khong Lao,commune,6,Lai Châu
+03595,Than Uyên,Than Uyen,commune,6,Lai Châu
+03598,Tân Uyên,Tan Uyen,commune,6,Lai Châu
+03601,Mường Khoa,Muong Khoa,commune,6,Lai Châu
+03613,Nậm Sỏ,Nam So,commune,6,Lai Châu
+03616,Pắc Ta,Pac Ta,commune,6,Lai Châu
+03618,Mường Than,Muong Than,commune,6,Lai Châu
+03637,Mường Kim,Muong Kim,commune,6,Lai Châu
+03640,Khoen On,Khoen On,commune,6,Lai Châu
+03646,Tô Hiệu,To Hieu,ward,7,Sơn La
+03664,Chiềng An,Chieng An,ward,7,Sơn La
+03670,Chiềng Cơi,Chieng Coi,ward,7,Sơn La
+03679,Chiềng Sinh,Chieng Sinh,ward,7,Sơn La
+03688,Mường Chiên,Muong Chien,commune,7,Sơn La
+03694,Mường Giôn,Muong Gion,commune,7,Sơn La
+03703,Quỳnh Nhai,Quynh Nhai,commune,7,Sơn La
+03712,Mường Sại,Muong Sai,commune,7,Sơn La
+03721,Thuận Châu,Thuan Chau,commune,7,Sơn La
+03724,Bình Thuận,Binh Thuan,commune,7,Sơn La
+03727,Mường É,Muong E,commune,7,Sơn La
+03754,Chiềng La,Chieng La,commune,7,Sơn La
+03757,Mường Khiêng,Muong Khieng,commune,7,Sơn La
+03760,Mường Bám,Muong Bam,commune,7,Sơn La
+03763,Long Hẹ,Long He,commune,7,Sơn La
+03781,Co Mạ,Co Ma,commune,7,Sơn La
+03784,Nậm Lầu,Nam Lau,commune,7,Sơn La
+03799,Muổi Nọi,Muoi Noi,commune,7,Sơn La
+03808,Mường La,Muong La,commune,7,Sơn La
+03814,Chiềng Lao,Chieng Lao,commune,7,Sơn La
+03820,Ngọc Chiến,Ngoc Chien,commune,7,Sơn La
+03847,Mường Bú,Muong Bu,commune,7,Sơn La
+03850,Chiềng Hoa,Chieng Hoa,commune,7,Sơn La
+03856,Bắc Yên,Bac Yen,commune,7,Sơn La
+03862,Xím Vàng,Xim Vang,commune,7,Sơn La
+03868,Tà Xùa,Ta Xua,commune,7,Sơn La
+03871,Pắc Ngà,Pac Nga,commune,7,Sơn La
+03880,Tạ Khoa,Ta Khoa,commune,7,Sơn La
+03892,Chiềng Sại,Chieng Sai,commune,7,Sơn La
+03901,Suối Tọ,Suoi To,commune,7,Sơn La
+03907,Mường Cơi,Muong Coi,commune,7,Sơn La
+03910,Phù Yên,Phu Yen,commune,7,Sơn La
+03922,Gia Phù,Gia Phu,commune,7,Sơn La
+03943,Mường Bang,Muong Bang,commune,7,Sơn La
+03958,Tường Hạ,Tuong Ha,commune,7,Sơn La
+03961,Kim Bon,Kim Bon,commune,7,Sơn La
+03970,Tân Phong,Tan Phong,commune,7,Sơn La
+03979,Mộc Sơn,Moc Son,ward,7,Sơn La
+03980,Mộc Châu,Moc Chau,ward,7,Sơn La
+03982,Thảo Nguyên,Thao Nguyen,ward,7,Sơn La
+03985,Chiềng Sơn,Chieng Son,commune,7,Sơn La
+03997,Tân Yên,Tan Yen,commune,7,Sơn La
+04000,Đoàn Kết,Doan Ket,commune,7,Sơn La
+04006,Song Khủa,Song Khua,commune,7,Sơn La
+04018,Tô Múa,To Mua,commune,7,Sơn La
+04033,Vân Sơn,Van Son,ward,7,Sơn La
+04045,Lóng Sập,Long Sap,commune,7,Sơn La
+04048,Vân Hồ,Van Ho,commune,7,Sơn La
+04057,Xuân Nha,Xuan Nha,commune,7,Sơn La
+04075,Yên Châu,Yen Chau,commune,7,Sơn La
+04078,Chiềng Hặc,Chieng Hac,commune,7,Sơn La
+04087,Yên Sơn,Yen Son,commune,7,Sơn La
+04096,Lóng Phiêng,Long Phieng,commune,7,Sơn La
+04099,Phiêng Khoài,Phieng Khoai,commune,7,Sơn La
+04105,Mai Sơn,Mai Son,commune,7,Sơn La
+04108,Chiềng Sung,Chieng Sung,commune,7,Sơn La
+04117,Mường Chanh,Muong Chanh,commune,7,Sơn La
+04123,Chiềng Mung,Chieng Mung,commune,7,Sơn La
+04132,Chiềng Mai,Chieng Mai,commune,7,Sơn La
+04136,Tà Hộc,Ta Hoc,commune,7,Sơn La
+04144,Phiêng Cằm,Phieng Cam,commune,7,Sơn La
+04159,Phiêng Pằn,Phieng Pan,commune,7,Sơn La
+04168,Sông Mã,Song Ma,commune,7,Sơn La
+04171,Bó Sinh,Bo Sinh,commune,7,Sơn La
+04183,Mường Lầm,Muong Lam,commune,7,Sơn La
+04186,Nậm Ty,Nam Ty,commune,7,Sơn La
+04195,Chiềng Sơ,Chieng So,commune,7,Sơn La
+04204,Chiềng Khoong,Chieng Khoong,commune,7,Sơn La
+04210,Huổi Một,Huoi Mot,commune,7,Sơn La
+04219,Mường Hung,Muong Hung,commune,7,Sơn La
+04222,Chiềng Khương,Chieng Khuong,commune,7,Sơn La
+04228,Púng Bánh,Pung Banh,commune,7,Sơn La
+04231,Sốp Cộp,Sop Cop,commune,7,Sơn La
+04240,Mường Lèo,Muong Leo,commune,7,Sơn La
+04246,Mường Lạn,Muong Lan,commune,7,Sơn La
+04252,Yên Bái,Yen Bai,ward,4,Lào Cai
+04273,Nam Cường,Nam Cuong,ward,4,Lào Cai
+04279,Văn Phú,Van Phu,ward,4,Lào Cai
+04288,Nghĩa Lộ,Nghia Lo,ward,4,Lào Cai
+04303,Lục Yên,Luc Yen,commune,4,Lào Cai
+04309,Lâm Thượng,Lam Thuong,commune,4,Lào Cai
+04336,Tân Lĩnh,Tan Linh,commune,4,Lào Cai
+04342,Khánh Hoà,Khanh Hoa,commune,4,Lào Cai
+04345,Mường Lai,Muong Lai,commune,4,Lào Cai
+04363,Phúc Lợi,Phuc Loi,commune,4,Lào Cai
+04375,Mậu A,Mau A,commune,4,Lào Cai
+04381,Lâm Giang,Lam Giang,commune,4,Lào Cai
+04387,Châu Quế,Chau Que,commune,4,Lào Cai
+04399,Đông Cuông,Dong Cuong,commune,4,Lào Cai
+04402,Phong Dụ Hạ,Phong Du Ha,commune,4,Lào Cai
+04423,Phong Dụ Thượng,Phong Du Thuong,commune,4,Lào Cai
+04429,Tân Hợp,Tan Hop,commune,4,Lào Cai
+04441,Xuân Ái,Xuan Ai,commune,4,Lào Cai
+04450,Mỏ Vàng,Mo Vang,commune,4,Lào Cai
+04456,Mù Cang Chải,Mu Cang Chai,commune,4,Lào Cai
+04462,Nậm Có,Nam Co,commune,4,Lào Cai
+04465,Khao Mang,Khao Mang,commune,4,Lào Cai
+04474,Lao Chải,Lao Chai,commune,4,Lào Cai
+04489,Chế Tạo,Che Tao,commune,4,Lào Cai
+04492,Púng Luông,Pung Luong,commune,4,Lào Cai
+04498,Trấn Yên,Tran Yen,commune,4,Lào Cai
+04531,Quy Mông,Quy Mong,commune,4,Lào Cai
+04537,Lương Thịnh,Luong Thinh,commune,4,Lào Cai
+04543,Âu Lâu,Au Lau,ward,4,Lào Cai
+04564,Việt Hồng,Viet Hong,commune,4,Lào Cai
+04576,Hưng Khánh,Hung Khanh,commune,4,Lào Cai
+04585,Hạnh Phúc,Hanh Phuc,commune,4,Lào Cai
+04603,Tà Xi Láng,Ta Xi Lang,commune,4,Lào Cai
+04606,Trạm Tấu,Tram Tau,commune,4,Lào Cai
+04609,Phình Hồ,Phinh Ho,commune,4,Lào Cai
+04630,Tú Lệ,Tu Le,commune,4,Lào Cai
+04636,Gia Hội,Gia Hoi,commune,4,Lào Cai
+04651,Sơn Lương,Son Luong,commune,4,Lào Cai
+04660,Liên Sơn,Lien Son,commune,4,Lào Cai
+04663,Trung Tâm,Trung Tam,ward,4,Lào Cai
+04672,Văn Chấn,Van Chan,commune,4,Lào Cai
+04681,Cầu Thia,Cau Thia,ward,4,Lào Cai
+04693,Cát Thịnh,Cat Thinh,commune,4,Lào Cai
+04699,Chấn Thịnh,Chan Thinh,commune,4,Lào Cai
+04705,Thượng Bằng La,Thuong Bang La,commune,4,Lào Cai
+04711,Nghĩa Tâm,Nghia Tam,commune,4,Lào Cai
+04714,Yên Bình,Yen Binh,commune,4,Lào Cai
+04717,Thác Bà,Thac Ba,commune,4,Lào Cai
+04726,Cảm Nhân,Cam Nhan,commune,4,Lào Cai
+04744,Yên Thành,Yen Thanh,commune,4,Lào Cai
+04750,Bảo Ái,Bao Ai,commune,4,Lào Cai
+04792,Tân Hoà,Tan Hoa,ward,11,Phú Thọ
+04795,Hoà Bình,Hoa Binh,ward,11,Phú Thọ
+04828,Thống Nhất,Thong Nhat,ward,11,Phú Thọ
+04831,Đà Bắc,Da Bac,commune,11,Phú Thọ
+04846,Đức Nhàn,Duc Nhan,commune,11,Phú Thọ
+04849,Tân Pheo,Tan Pheo,commune,11,Phú Thọ
+04873,Quy Đức,Quy Duc,commune,11,Phú Thọ
+04876,Cao Sơn,Cao Son,commune,11,Phú Thọ
+04891,Tiền Phong,Tien Phong,commune,11,Phú Thọ
+04894,Kỳ Sơn,Ky Son,ward,11,Phú Thọ
+04897,Thịnh Minh,Thinh Minh,commune,11,Phú Thọ
+04924,Lương Sơn,Luong Son,commune,11,Phú Thọ
+04930,Yên Xuân,Yen Xuan,commune,1,Hà Nội
+04960,Liên Sơn,Lien Son,commune,11,Phú Thọ
+04978,Kim Bôi,Kim Boi,commune,11,Phú Thọ
+04990,Nật Sơn,Nat Son,commune,11,Phú Thọ
+05014,Mường Động,Muong Dong,commune,11,Phú Thọ
+05047,Cao Dương,Cao Duong,commune,11,Phú Thọ
+05068,Hợp Kim,Hop Kim,commune,11,Phú Thọ
+05086,Dũng Tiến,Dung Tien,commune,11,Phú Thọ
+05089,Cao Phong,Cao Phong,commune,11,Phú Thọ
+05092,Thung Nai,Thung Nai,commune,11,Phú Thọ
+05116,Mường Thàng,Muong Thang,commune,11,Phú Thọ
+05128,Tân Lạc,Tan Lac,commune,11,Phú Thọ
+05134,Mường Hoa,Muong Hoa,commune,11,Phú Thọ
+05152,Vân Sơn,Van Son,commune,11,Phú Thọ
+05158,Mường Bi,Muong Bi,commune,11,Phú Thọ
+05191,Toàn Thắng,Toan Thang,commune,11,Phú Thọ
+05200,Mai Châu,Mai Chau,commune,11,Phú Thọ
+05206,Tân Mai,Tan Mai,commune,11,Phú Thọ
+05212,Pà Cò,Pa Co,commune,11,Phú Thọ
+05245,Bao La,Bao La,commune,11,Phú Thọ
+05251,Mai Hạ,Mai Ha,commune,11,Phú Thọ
+05266,Lạc Sơn,Lac Son,commune,11,Phú Thọ
+05287,Mường Vang,Muong Vang,commune,11,Phú Thọ
+05290,Nhân Nghĩa,Nhan Nghia,commune,11,Phú Thọ
+05293,Thượng Cốc,Thuong Coc,commune,11,Phú Thọ
+05305,Yên Phú,Yen Phu,commune,11,Phú Thọ
+05323,Quyết Thắng,Quyet Thang,commune,11,Phú Thọ
+05329,Ngọc Sơn,Ngoc Son,commune,11,Phú Thọ
+05347,Đại Đồng,Dai Dong,commune,11,Phú Thọ
+05353,Yên Thuỷ,Yen Thuy,commune,11,Phú Thọ
+05362,Lạc Lương,Lac Luong,commune,11,Phú Thọ
+05386,Yên Trị,Yen Tri,commune,11,Phú Thọ
+05392,Lạc Thuỷ,Lac Thuy,commune,11,Phú Thọ
+05395,An Nghĩa,An Nghia,commune,11,Phú Thọ
+05425,An Bình,An Binh,commune,11,Phú Thọ
+05443,Phan Đình Phùng,Phan Dinh Phung,ward,8,Thái Nguyên
+05455,Quyết Thắng,Quyet Thang,ward,8,Thái Nguyên
+05467,Gia Sàng,Gia Sang,ward,8,Thái Nguyên
+05482,Quan Triều,Quan Trieu,ward,8,Thái Nguyên
+05488,Đại Phúc,Dai Phuc,commune,8,Thái Nguyên
+05500,Tích Lương,Tich Luong,ward,8,Thái Nguyên
+05503,Tân Cương,Tan Cuong,commune,8,Thái Nguyên
+05518,Sông Công,Song Cong,ward,8,Thái Nguyên
+05528,Bách Quang,Bach Quang,ward,8,Thái Nguyên
+05533,Bá Xuyên,Ba Xuyen,ward,8,Thái Nguyên
+05542,Lam Vỹ,Lam Vy,commune,8,Thái Nguyên
+05551,Kim Phượng,Kim Phuong,commune,8,Thái Nguyên
+05563,Phượng Tiến,Phuong Tien,commune,8,Thái Nguyên
+05569,Định Hoá,Dinh Hoa,commune,8,Thái Nguyên
+05581,Trung Hội,Trung Hoi,commune,8,Thái Nguyên
+05587,Bình Yên,Binh Yen,commune,8,Thái Nguyên
+05602,Phú Đình,Phu Dinh,commune,8,Thái Nguyên
+05605,Bình Thành,Binh Thanh,commune,8,Thái Nguyên
+05611,Phú Lương,Phu Luong,commune,8,Thái Nguyên
+05620,Yên Trạch,Yen Trach,commune,8,Thái Nguyên
+05632,Hợp Thành,Hop Thanh,commune,8,Thái Nguyên
+05641,Vô Tranh,Vo Tranh,commune,8,Thái Nguyên
+05662,Trại Cau,Trai Cau,commune,8,Thái Nguyên
+05665,Văn Lăng,Van Lang,commune,8,Thái Nguyên
+05674,Quang Sơn,Quang Son,commune,8,Thái Nguyên
+05680,Văn Hán,Van Han,commune,8,Thái Nguyên
+05692,Đồng Hỷ,Dong Hy,commune,8,Thái Nguyên
+05707,Nam Hoà,Nam Hoa,commune,8,Thái Nguyên
+05710,Linh Sơn,Linh Son,ward,8,Thái Nguyên
+05716,Võ Nhai,Vo Nhai,commune,8,Thái Nguyên
+05719,Sảng Mộc,Sang Moc,commune,8,Thái Nguyên
+05722,Nghinh Tường,Nghinh Tuong,commune,8,Thái Nguyên
+05725,Thần Sa,Than Sa,commune,8,Thái Nguyên
+05740,La Hiên,La Hien,commune,8,Thái Nguyên
+05746,Tràng Xá,Trang Xa,commune,8,Thái Nguyên
+05755,Dân Tiến,Dan Tien,commune,8,Thái Nguyên
+05773,Phú Xuyên,Phu Xuyen,commune,8,Thái Nguyên
+05776,Đức Lương,Duc Luong,commune,8,Thái Nguyên
+05788,Phú Lạc,Phu Lac,commune,8,Thái Nguyên
+05800,Phú Thịnh,Phu Thinh,commune,8,Thái Nguyên
+05809,An Khánh,An Khanh,commune,8,Thái Nguyên
+05818,La Bằng,La Bang,commune,8,Thái Nguyên
+05830,Đại Từ,Dai Tu,commune,8,Thái Nguyên
+05845,Vạn Phú,Van Phu,commune,8,Thái Nguyên
+05851,Quân Chu,Quan Chu,commune,8,Thái Nguyên
+05857,Phúc Thuận,Phuc Thuan,ward,8,Thái Nguyên
+05860,Phổ Yên,Pho Yen,ward,8,Thái Nguyên
+05881,Thành Công,Thanh Cong,commune,8,Thái Nguyên
+05890,Vạn Xuân,Van Xuan,ward,8,Thái Nguyên
+05899,Trung Thành,Trung Thanh,ward,8,Thái Nguyên
+05908,Phú Bình,Phu Binh,commune,8,Thái Nguyên
+05917,Tân Khánh,Tan Khanh,commune,8,Thái Nguyên
+05923,Tân Thành,Tan Thanh,commune,8,Thái Nguyên
+05941,Điềm Thuỵ,Diem Thuy,commune,8,Thái Nguyên
+05953,Kha Sơn,Kha Son,commune,8,Thái Nguyên
+05977,Đông Kinh,Dong Kinh,ward,9,Lạng Sơn
+05983,Lương Văn Tri,Luong Van Tri,ward,9,Lạng Sơn
+05986,Tam Thanh,Tam Thanh,ward,9,Lạng Sơn
+06001,Đoàn Kết,Doan Ket,commune,9,Lạng Sơn
+06004,Quốc Khánh,Quoc Khanh,commune,9,Lạng Sơn
+06019,Tân Tiến,Tan Tien,commune,9,Lạng Sơn
+06037,Kháng Chiến,Khang Chien,commune,9,Lạng Sơn
+06040,Thất Khê,That Khe,commune,9,Lạng Sơn
+06046,Tràng Định,Trang Dinh,commune,9,Lạng Sơn
+06058,Quốc Việt,Quoc Viet,commune,9,Lạng Sơn
+06073,Hoa Thám,Hoa Tham,commune,9,Lạng Sơn
+06076,Quý Hoà,Quy Hoa,commune,9,Lạng Sơn
+06079,Hồng Phong,Hong Phong,commune,9,Lạng Sơn
+06085,Thiện Hoà,Thien Hoa,commune,9,Lạng Sơn
+06091,Thiện Thuật,Thien Thuat,commune,9,Lạng Sơn
+06103,Thiện Long,Thien Long,commune,9,Lạng Sơn
+06112,Bình Gia,Binh Gia,commune,9,Lạng Sơn
+06115,Tân Văn,Tan Van,commune,9,Lạng Sơn
+06124,Na Sầm,Na Sam,commune,9,Lạng Sơn
+06148,Thuỵ Hùng,Thuy Hung,commune,9,Lạng Sơn
+06151,Hội Hoan,Hoi Hoan,commune,9,Lạng Sơn
+06154,Văn Lãng,Van Lang,commune,9,Lạng Sơn
+06172,Hoàng Văn Thụ,Hoang Van Thu,commune,9,Lạng Sơn
+06184,Đồng Đăng,Dong Dang,commune,9,Lạng Sơn
+06187,Kỳ Lừa,Ky Lua,ward,9,Lạng Sơn
+06196,Ba Sơn,Ba Son,commune,9,Lạng Sơn
+06211,Cao Lộc,Cao Loc,commune,9,Lạng Sơn
+06220,Công Sơn,Cong Son,commune,9,Lạng Sơn
+06253,Văn Quan,Van Quan,commune,9,Lạng Sơn
+06280,Điềm He,Diem He,commune,9,Lạng Sơn
+06286,Khánh Khê,Khanh Khe,commune,9,Lạng Sơn
+06298,Yên Phúc,Yen Phuc,commune,9,Lạng Sơn
+06313,Tri Lễ,Tri Le,commune,9,Lạng Sơn
+06316,Tân Đoàn,Tan Doan,commune,9,Lạng Sơn
+06325,Bắc Sơn,Bac Son,commune,9,Lạng Sơn
+06337,Tân Tri,Tan Tri,commune,9,Lạng Sơn
+06349,Hưng Vũ,Hung Vu,commune,9,Lạng Sơn
+06364,Vũ Lễ,Vu Le,commune,9,Lạng Sơn
+06367,Vũ Lăng,Vu Lang,commune,9,Lạng Sơn
+06376,Nhất Hoà,Nhat Hoa,commune,9,Lạng Sơn
+06385,Hữu Lũng,Huu Lung,commune,9,Lạng Sơn
+06391,Yên Bình,Yen Binh,commune,9,Lạng Sơn
+06400,Hữu Liên,Huu Lien,commune,9,Lạng Sơn
+06415,Vân Nham,Van Nham,commune,9,Lạng Sơn
+06427,Cai Kinh,Cai Kinh,commune,9,Lạng Sơn
+06436,Thiện Tân,Thien Tan,commune,9,Lạng Sơn
+06445,Tân Thành,Tan Thanh,commune,9,Lạng Sơn
+06457,Tuấn Sơn,Tuan Son,commune,9,Lạng Sơn
+06463,Chi Lăng,Chi Lang,commune,9,Lạng Sơn
+06475,Bằng Mạc,Bang Mac,commune,9,Lạng Sơn
+06481,Chiến Thắng,Chien Thang,commune,9,Lạng Sơn
+06496,Nhân Lý,Nhan Ly,commune,9,Lạng Sơn
+06505,Vạn Linh,Van Linh,commune,9,Lạng Sơn
+06517,Quan Sơn,Quan Son,commune,9,Lạng Sơn
+06526,Na Dương,Na Duong,commune,9,Lạng Sơn
+06529,Lộc Bình,Loc Binh,commune,9,Lạng Sơn
+06541,Mẫu Sơn,Mau Son,commune,9,Lạng Sơn
+06565,Khuất Xá,Khuat Xa,commune,9,Lạng Sơn
+06577,Thống Nhất,Thong Nhat,commune,9,Lạng Sơn
+06601,Lợi Bác,Loi Bac,commune,9,Lạng Sơn
+06607,Xuân Dương,Xuan Duong,commune,9,Lạng Sơn
+06613,Đình Lập,Dinh Lap,commune,9,Lạng Sơn
+06616,Thái Bình,Thai Binh,commune,9,Lạng Sơn
+06625,Kiên Mộc,Kien Moc,commune,9,Lạng Sơn
+06637,Châu Sơn,Chau Son,commune,9,Lạng Sơn
+06652,Hà Tu,Ha Tu,ward,10,Quảng Ninh
+06658,Cao Xanh,Cao Xanh,ward,10,Quảng Ninh
+06661,Việt Hưng,Viet Hung,ward,10,Quảng Ninh
+06673,Bãi Cháy,Bai Chay,ward,10,Quảng Ninh
+06676,Hà Lầm,Ha Lam,ward,10,Quảng Ninh
+06685,Hồng Gai,Hong Gai,ward,10,Quảng Ninh
+06688,Hạ Long,Ha Long,ward,10,Quảng Ninh
+06706,Tuần Châu,Tuan Chau,ward,10,Quảng Ninh
+06709,Móng Cái 2,Mong Cai 2,ward,10,Quảng Ninh
+06712,Móng Cái 1,Mong Cai 1,ward,10,Quảng Ninh
+06724,Hải Sơn,Hai Son,commune,10,Quảng Ninh
+06733,Hải Ninh,Hai Ninh,commune,10,Quảng Ninh
+06736,Móng Cái 3,Mong Cai 3,ward,10,Quảng Ninh
+06757,Vĩnh Thực,Vinh Thuc,commune,10,Quảng Ninh
+06760,Mông Dương,Mong Duong,ward,10,Quảng Ninh
+06778,Quang Hanh,Quang Hanh,ward,10,Quảng Ninh
+06781,Cửa Ông,Cua Ong,ward,10,Quảng Ninh
+06793,Cẩm Phả,Cam Pha,ward,10,Quảng Ninh
+06799,Hải Hoà,Hai Hoa,commune,10,Quảng Ninh
+06811,Uông Bí,Uong Bi,ward,10,Quảng Ninh
+06820,Vàng Danh,Vang Danh,ward,10,Quảng Ninh
+06832,Yên Tử,Yen Tu,ward,10,Quảng Ninh
+06838,Bình Liêu,Binh Lieu,commune,10,Quảng Ninh
+06841,Hoành Mô,Hoanh Mo,commune,10,Quảng Ninh
+06856,Lục Hồn,Luc Hon,commune,10,Quảng Ninh
+06862,Tiên Yên,Tien Yen,commune,10,Quảng Ninh
+06874,Điền Xá,Dien Xa,commune,10,Quảng Ninh
+06877,Đông Ngũ,Dong Ngu,commune,10,Quảng Ninh
+06886,Hải Lạng,Hai Lang,commune,10,Quảng Ninh
+06895,Đầm Hà,Dam Ha,commune,10,Quảng Ninh
+06913,Quảng Tân,Quang Tan,commune,10,Quảng Ninh
+06922,Quảng Hà,Quang Ha,commune,10,Quảng Ninh
+06931,Quảng Đức,Quang Duc,commune,10,Quảng Ninh
+06946,Đường Hoa,Duong Hoa,commune,10,Quảng Ninh
+06967,Cái Chiên,Cai Chien,commune,10,Quảng Ninh
+06970,Ba Chẽ,Ba Che,commune,10,Quảng Ninh
+06979,Kỳ Thượng,Ky Thuong,commune,10,Quảng Ninh
+06985,Lương Minh,Luong Minh,commune,10,Quảng Ninh
+06994,Vân Đồn,Van Don,special zone,10,Quảng Ninh
+07030,Hoành Bồ,Hoanh Bo,ward,10,Quảng Ninh
+07054,Quảng La,Quang La,commune,10,Quảng Ninh
+07060,Thống Nhất,Thong Nhat,commune,10,Quảng Ninh
+07069,Mạo Khê,Mao Khe,ward,10,Quảng Ninh
+07081,Bình Khê,Binh Khe,ward,10,Quảng Ninh
+07090,An Sinh,An Sinh,ward,10,Quảng Ninh
+07093,Đông Triều,Dong Trieu,ward,10,Quảng Ninh
+07114,Hoàng Quế,Hoang Que,ward,10,Quảng Ninh
+07132,Quảng Yên,Quang Yen,ward,10,Quảng Ninh
+07135,Đông Mai,Dong Mai,ward,10,Quảng Ninh
+07147,Hiệp Hoà,Hiep Hoa,ward,10,Quảng Ninh
+07168,Hà An,Ha An,ward,10,Quảng Ninh
+07180,Liên Hoà,Lien Hoa,ward,10,Quảng Ninh
+07183,Phong Cốc,Phong Coc,ward,10,Quảng Ninh
+07192,Cô Tô,Co To,special zone,10,Quảng Ninh
+07210,Bắc Giang,Bac Giang,ward,12,Bắc Ninh
+07228,Đa Mai,Da Mai,ward,12,Bắc Ninh
+07246,Xuân Lương,Xuan Luong,commune,12,Bắc Ninh
+07264,Tam Tiến,Tam Tien,commune,12,Bắc Ninh
+07282,Đồng Kỳ,Dong Ky,commune,12,Bắc Ninh
+07288,Yên Thế,Yen The,commune,12,Bắc Ninh
+07294,Bố Hạ,Bo Ha,ward,12,Bắc Ninh
+07306,Nhã Nam,Nha Nam,commune,12,Bắc Ninh
+07330,Phúc Hoà,Phuc Hoa,commune,12,Bắc Ninh
+07333,Quang Trung,Quang Trung,commune,12,Bắc Ninh
+07339,Tân Yên,Tan Yen,commune,12,Bắc Ninh
+07351,Ngọc Thiện,Ngoc Thien,commune,12,Bắc Ninh
+07375,Lạng Giang,Lang Giang,ward,12,Bắc Ninh
+07381,Tiên Lục,Tien Luc,commune,12,Bắc Ninh
+07399,Kép,Kep,ward,12,Bắc Ninh
+07420,Mỹ Thái,My Thai,commune,12,Bắc Ninh
+07432,Tân Dĩnh,Tan Dinh,commune,12,Bắc Ninh
+07444,Lục Nam,Luc Nam,ward,12,Bắc Ninh
+07450,Đông Phú,Dong Phu,commune,12,Bắc Ninh
+07462,Bảo Đài,Bao Dai,commune,12,Bắc Ninh
+07486,Nghĩa Phương,Nghia Phuong,commune,12,Bắc Ninh
+07489,Trường Sơn,Truong Son,commune,12,Bắc Ninh
+07492,Lục Sơn,Luc Son,commune,12,Bắc Ninh
+07498,Bắc Lũng,Bac Lung,commune,12,Bắc Ninh
+07519,Cẩm Lý,Cam Ly,commune,12,Bắc Ninh
+07525,Chũ,Chu,ward,12,Bắc Ninh
+07531,Tân Sơn,Tan Son,commune,12,Bắc Ninh
+07534,Sa Lý,Sa Ly,commune,12,Bắc Ninh
+07537,Biên Sơn,Bien Son,commune,12,Bắc Ninh
+07543,Sơn Hải,Son Hai,commune,12,Bắc Ninh
+07552,Kiên Lao,Kien Lao,commune,12,Bắc Ninh
+07573,Biển Động,Bien Dong,commune,12,Bắc Ninh
+07582,Lục Ngạn,Luc Ngan,commune,12,Bắc Ninh
+07594,Đèo Gia,Deo Gia,commune,12,Bắc Ninh
+07603,Nam Dương,Nam Duong,commune,12,Bắc Ninh
+07612,Phượng Sơn,Phuong Son,ward,12,Bắc Ninh
+07615,Sơn Động,Son Dong,commune,12,Bắc Ninh
+07616,Tây Yên Tử,Tay Yen Tu,commune,12,Bắc Ninh
+07621,Vân Sơn,Van Son,commune,12,Bắc Ninh
+07627,Đại Sơn,Dai Son,commune,12,Bắc Ninh
+07642,Yên Định,Yen Dinh,commune,12,Bắc Ninh
+07654,An Lạc,An Lac,commune,12,Bắc Ninh
+07663,Tuấn Đạo,Tuan Dao,commune,12,Bắc Ninh
+07672,Dương Hưu,Duong Huu,commune,12,Bắc Ninh
+07681,Yên Dũng,Yen Dung,ward,12,Bắc Ninh
+07682,Tân An,Tan An,ward,12,Bắc Ninh
+07696,Tiền Phong,Tien Phong,ward,12,Bắc Ninh
+07699,Tân Tiến,Tan Tien,ward,12,Bắc Ninh
+07735,Đồng Việt,Dong Viet,commune,12,Bắc Ninh
+07738,Cảnh Thuỵ,Canh Thuy,ward,12,Bắc Ninh
+07774,Tự Lạn,Tu Lan,ward,12,Bắc Ninh
+07777,Việt Yên,Viet Yen,ward,12,Bắc Ninh
+07795,Nếnh,Nenh,ward,12,Bắc Ninh
+07798,Vân Hà,Van Ha,ward,12,Bắc Ninh
+07822,Hoàng Vân,Hoang Van,commune,12,Bắc Ninh
+07840,Hiệp Hoà,Hiep Hoa,ward,12,Bắc Ninh
+07864,Hợp Thịnh,Hop Thinh,commune,12,Bắc Ninh
+07870,Xuân Cẩm,Xuan Cam,commune,12,Bắc Ninh
+07894,Nông Trang,Nong Trang,ward,11,Phú Thọ
+07900,Việt Trì,Viet Tri,ward,11,Phú Thọ
+07909,Thanh Miếu,Thanh Mieu,ward,11,Phú Thọ
+07918,Vân Phú,Van Phu,ward,11,Phú Thọ
+07942,Phú Thọ,Phu Tho,ward,11,Phú Thọ
+07948,Âu Cơ,Au Co,ward,11,Phú Thọ
+07954,Phong Châu,Phong Chau,ward,11,Phú Thọ
+07969,Đoan Hùng,Doan Hung,commune,11,Phú Thọ
+07996,Bằng Luân,Bang Luan,commune,11,Phú Thọ
+07999,Chí Đám,Chi Dam,commune,11,Phú Thọ
+08023,Tây Cốc,Tay Coc,commune,11,Phú Thọ
+08038,Chân Mộng,Chan Mong,commune,11,Phú Thọ
+08053,Hạ Hoà,Ha Hoa,commune,11,Phú Thọ
+08071,Đan Thượng,Dan Thuong,commune,11,Phú Thọ
+08110,Hiền Lương,Hien Luong,commune,11,Phú Thọ
+08113,Yên Kỳ,Yen Ky,commune,11,Phú Thọ
+08134,Văn Lang,Van Lang,commune,11,Phú Thọ
+08143,Vĩnh Chân,Vinh Chan,commune,11,Phú Thọ
+08152,Thanh Ba,Thanh Ba,commune,11,Phú Thọ
+08173,Quảng Yên,Quang Yen,commune,11,Phú Thọ
+08203,Hoàng Cương,Hoang Cuong,commune,11,Phú Thọ
+08209,Đông Thành,Dong Thanh,commune,11,Phú Thọ
+08218,Chí Tiên,Chi Tien,commune,11,Phú Thọ
+08227,Liên Minh,Lien Minh,commune,11,Phú Thọ
+08230,Phù Ninh,Phu Ninh,commune,11,Phú Thọ
+08236,Phú Mỹ,Phu My,commune,11,Phú Thọ
+08245,Trạm Thản,Tram Than,commune,11,Phú Thọ
+08254,Dân Chủ,Dan Chu,commune,11,Phú Thọ
+08275,Bình Phú,Binh Phu,commune,11,Phú Thọ
+08290,Yên Lập,Yen Lap,commune,11,Phú Thọ
+08296,Sơn Lương,Son Luong,commune,11,Phú Thọ
+08305,Xuân Viên,Xuan Vien,commune,11,Phú Thọ
+08311,Trung Sơn,Trung Son,commune,11,Phú Thọ
+08323,Thượng Long,Thuong Long,commune,11,Phú Thọ
+08338,Minh Hoà,Minh Hoa,commune,11,Phú Thọ
+08341,Cẩm Khê,Cam Khe,commune,11,Phú Thọ
+08344,Tiên Lương,Tien Luong,commune,11,Phú Thọ
+08377,Vân Bán,Van Ban,commune,11,Phú Thọ
+08398,Phú Khê,Phu Khe,commune,11,Phú Thọ
+08416,Hùng Việt,Hung Viet,commune,11,Phú Thọ
+08431,Đồng Lương,Dong Luong,commune,11,Phú Thọ
+08434,Tam Nông,Tam Nong,commune,11,Phú Thọ
+08443,Hiền Quan,Hien Quan,commune,11,Phú Thọ
+08467,Vạn Xuân,Van Xuan,commune,11,Phú Thọ
+08479,Thọ Văn,Tho Van,commune,11,Phú Thọ
+08494,Lâm Thao,Lam Thao,commune,11,Phú Thọ
+08500,Xuân Lũng,Xuan Lung,commune,11,Phú Thọ
+08515,Hy Cương,Hy Cuong,commune,11,Phú Thọ
+08521,Phùng Nguyên,Phung Nguyen,commune,11,Phú Thọ
+08527,Bản Nguyên,Ban Nguyen,commune,11,Phú Thọ
+08542,Thanh Sơn,Thanh Son,commune,11,Phú Thọ
+08545,Thu Cúc,Thu Cuc,commune,11,Phú Thọ
+08560,Lai Đồng,Lai Dong,commune,11,Phú Thọ
+08566,Tân Sơn,Tan Son,commune,11,Phú Thọ
+08584,Võ Miếu,Vo Mieu,commune,11,Phú Thọ
+08590,Xuân Đài,Xuan Dai,commune,11,Phú Thọ
+08593,Minh Đài,Minh Dai,commune,11,Phú Thọ
+08611,Văn Miếu,Van Mieu,commune,11,Phú Thọ
+08614,Cự Đồng,Cu Dong,commune,11,Phú Thọ
+08620,Long Cốc,Long Coc,commune,11,Phú Thọ
+08632,Hương Cần,Huong Can,commune,11,Phú Thọ
+08635,Khả Cửu,Kha Cuu,commune,11,Phú Thọ
+08656,Yên Sơn,Yen Son,commune,11,Phú Thọ
+08662,Đào Xá,Dao Xa,commune,11,Phú Thọ
+08674,Thanh Thuỷ,Thanh Thuy,commune,11,Phú Thọ
+08686,Tu Vũ,Tu Vu,commune,11,Phú Thọ
+08707,Vĩnh Yên,Vinh Yen,ward,11,Phú Thọ
+08716,Vĩnh Phúc,Vinh Phuc,ward,11,Phú Thọ
+08740,Phúc Yên,Phuc Yen,ward,11,Phú Thọ
+08746,Xuân Hoà,Xuan Hoa,ward,11,Phú Thọ
+08761,Lập Thạch,Lap Thach,commune,11,Phú Thọ
+08770,Hợp Lý,Hop Ly,commune,11,Phú Thọ
+08773,Yên Lãng,Yen Lang,commune,11,Phú Thọ
+08782,Hải Lựu,Hai Luu,commune,11,Phú Thọ
+08788,Thái Hoà,Thai Hoa,commune,11,Phú Thọ
+08812,Liên Hoà,Lien Hoa,commune,11,Phú Thọ
+08824,Tam Sơn,Tam Son,commune,11,Phú Thọ
+08842,Tiên Lữ,Tien Lu,commune,11,Phú Thọ
+08848,Sông Lô,Song Lo,commune,11,Phú Thọ
+08866,Sơn Đông,Son Dong,commune,11,Phú Thọ
+08869,Tam Dương,Tam Duong,commune,11,Phú Thọ
+08872,Tam Dương Bắc,Tam Duong Bac,commune,11,Phú Thọ
+08896,Hoàng An,Hoang An,commune,11,Phú Thọ
+08905,Hội Thịnh,Hoi Thinh,commune,11,Phú Thọ
+08911,Tam Đảo,Tam Dao,commune,11,Phú Thọ
+08914,Đạo Trù,Dao Tru,commune,11,Phú Thọ
+08923,Đại Đình,Dai Dinh,commune,11,Phú Thọ
+08935,Bình Nguyên,Binh Nguyen,commune,11,Phú Thọ
+08944,Bình Tuyền,Binh Tuyen,commune,11,Phú Thọ
+08950,Bình Xuyên,Binh Xuyen,commune,11,Phú Thọ
+08971,Xuân Lãng,Xuan Lang,commune,11,Phú Thọ
+08974,Quang Minh,Quang Minh,commune,1,Hà Nội
+08980,Yên Lãng,Yen Lang,commune,1,Hà Nội
+08995,Tiến Thắng,Tien Thang,commune,1,Hà Nội
+09022,Mê Linh,Me Linh,commune,1,Hà Nội
+09025,Yên Lạc,Yen Lac,commune,11,Phú Thọ
+09040,Tề Lỗ,Te Lo,commune,11,Phú Thọ
+09043,Tam Hồng,Tam Hong,commune,11,Phú Thọ
+09052,Nguyệt Đức,Nguyet Duc,commune,11,Phú Thọ
+09064,Liên Châu,Lien Chau,commune,11,Phú Thọ
+09076,Vĩnh Tường,Vinh Tuong,commune,11,Phú Thọ
+09079,Vĩnh An,Vinh An,commune,11,Phú Thọ
+09100,Vĩnh Hưng,Vinh Hung,commune,11,Phú Thọ
+09106,Vĩnh Thành,Vinh Thanh,commune,11,Phú Thọ
+09112,Thổ Tang,Tho Tang,commune,11,Phú Thọ
+09154,Vĩnh Phú,Vinh Phu,commune,11,Phú Thọ
+09169,Vũ Ninh,Vu Ninh,ward,12,Bắc Ninh
+09187,Kinh Bắc,Kinh Bac,ward,12,Bắc Ninh
+09190,Võ Cường,Vo Cuong,ward,12,Bắc Ninh
+09193,Yên Phong,Yen Phong,ward,12,Bắc Ninh
+09202,Tam Giang,Tam Giang,commune,12,Bắc Ninh
+09205,Yên Trung,Yen Trung,commune,12,Bắc Ninh
+09208,Tam Đa,Tam Da,commune,12,Bắc Ninh
+09238,Văn Môn,Van Mon,commune,12,Bắc Ninh
+09247,Quế Võ,Que Vo,ward,12,Bắc Ninh
+09253,Nhân Hoà,Nhan Hoa,ward,12,Bắc Ninh
+09265,Phương Liễu,Phuong Lieu,ward,12,Bắc Ninh
+09286,Nam Sơn,Nam Son,ward,12,Bắc Ninh
+09292,Phù Lãng,Phu Lang,ward,12,Bắc Ninh
+09295,Bồng Lai,Bong Lai,ward,12,Bắc Ninh
+09301,Đào Viên,Dao Vien,ward,12,Bắc Ninh
+09313,Chi Lăng,Chi Lang,ward,12,Bắc Ninh
+09319,Tiên Du,Tien Du,ward,12,Bắc Ninh
+09325,Hạp Lĩnh,Hap Linh,ward,12,Bắc Ninh
+09334,Liên Bão,Lien Bao,commune,12,Bắc Ninh
+09340,Đại Đồng,Dai Dong,commune,12,Bắc Ninh
+09343,Tân Chi,Tan Chi,commune,12,Bắc Ninh
+09349,Phật Tích,Phat Tich,commune,12,Bắc Ninh
+09367,Từ Sơn,Tu Son,ward,12,Bắc Ninh
+09370,Tam Sơn,Tam Son,ward,12,Bắc Ninh
+09379,Phù Khê,Phu Khe,ward,12,Bắc Ninh
+09385,Đồng Nguyên,Dong Nguyen,ward,12,Bắc Ninh
+09400,Thuận Thành,Thuan Thanh,ward,12,Bắc Ninh
+09409,Mão Điền,Mao Dien,ward,12,Bắc Ninh
+09427,Trí Quả,Tri Qua,ward,12,Bắc Ninh
+09430,Trạm Lộ,Tram Lo,ward,12,Bắc Ninh
+09433,Song Liễu,Song Lieu,ward,12,Bắc Ninh
+09445,Ninh Xá,Ninh Xa,ward,12,Bắc Ninh
+09454,Gia Bình,Gia Binh,ward,12,Bắc Ninh
+09466,Cao Đức,Cao Duc,commune,12,Bắc Ninh
+09469,Đại Lai,Dai Lai,commune,12,Bắc Ninh
+09475,Nhân Thắng,Nhan Thang,ward,12,Bắc Ninh
+09487,Đông Cứu,Dong Cuu,commune,12,Bắc Ninh
+09496,Lương Tài,Luong Tai,ward,12,Bắc Ninh
+09499,Trung Kênh,Trung Kenh,commune,12,Bắc Ninh
+09523,Trung Chính,Trung Chinh,commune,12,Bắc Ninh
+09529,Lâm Thao,Lam Thao,commune,12,Bắc Ninh
+09552,Kiến Hưng,Kien Hung,ward,1,Hà Nội
+09556,Hà Đông,Ha Dong,ward,1,Hà Nội
+09562,Yên Nghĩa,Yen Nghia,ward,1,Hà Nội
+09568,Phú Lương,Phu Luong,ward,1,Hà Nội
+09574,Sơn Tây,Son Tay,ward,1,Hà Nội
+09604,Tùng Thiện,Tung Thien,ward,1,Hà Nội
+09616,Đoài Phương,Doai Phuong,commune,1,Hà Nội
+09619,Quảng Oai,Quang Oai,commune,1,Hà Nội
+09634,Cổ Đô,Co Do,commune,1,Hà Nội
+09661,Minh Châu,Minh Chau,commune,1,Hà Nội
+09664,Vật Lại,Vat Lai,commune,1,Hà Nội
+09676,Bất Bạt,Bat Bat,commune,1,Hà Nội
+09694,Suối Hai,Suoi Hai,commune,1,Hà Nội
+09700,Ba Vì,Ba Vi,commune,1,Hà Nội
+09706,Yên Bài,Yen Bai,commune,1,Hà Nội
+09715,Phúc Thọ,Phuc Tho,commune,1,Hà Nội
+09739,Phúc Lộc,Phuc Loc,commune,1,Hà Nội
+09772,Hát Môn,Hat Mon,commune,1,Hà Nội
+09784,Đan Phượng,Dan Phuong,commune,1,Hà Nội
+09787,Liên Minh,Lien Minh,commune,1,Hà Nội
+09817,Ô Diên,O Dien,commune,1,Hà Nội
+09832,Hoài Đức,Hoai Duc,commune,1,Hà Nội
+09856,Dương Hoà,Duong Hoa,commune,1,Hà Nội
+09871,Sơn Đồng,Son Dong,commune,1,Hà Nội
+09877,An Khánh,An Khanh,commune,1,Hà Nội
+09886,Dương Nội,Duong Noi,ward,1,Hà Nội
+09895,Quốc Oai,Quoc Oai,commune,1,Hà Nội
+09910,Kiều Phú,Kieu Phu,commune,1,Hà Nội
+09931,Hưng Đạo,Hung Dao,commune,1,Hà Nội
+09952,Phú Cát,Phu Cat,commune,1,Hà Nội
+09955,Thạch Thất,Thach That,commune,1,Hà Nội
+09982,Hạ Bằng,Ha Bang,commune,1,Hà Nội
+09988,Hoà Lạc,Hoa Lac,commune,1,Hà Nội
+10003,Tây Phương,Tay Phuong,commune,1,Hà Nội
+10015,Chương Mỹ,Chuong My,ward,1,Hà Nội
+10030,Phú Nghĩa,Phu Nghia,commune,1,Hà Nội
+10045,Xuân Mai,Xuan Mai,commune,1,Hà Nội
+10072,Quảng Bị,Quang Bi,commune,1,Hà Nội
+10081,Trần Phú,Tran Phu,commune,1,Hà Nội
+10096,Hoà Phú,Hoa Phu,commune,1,Hà Nội
+10114,Thanh Oai,Thanh Oai,commune,1,Hà Nội
+10126,Bình Minh,Binh Minh,commune,1,Hà Nội
+10144,Tam Hưng,Tam Hung,commune,1,Hà Nội
+10180,Dân Hoà,Dan Hoa,commune,1,Hà Nội
+10183,Thường Tín,Thuong Tin,commune,1,Hà Nội
+10210,Hồng Vân,Hong Van,commune,1,Hà Nội
+10231,Thượng Phúc,Thuong Phuc,commune,1,Hà Nội
+10237,Chương Dương,Chuong Duong,commune,1,Hà Nội
+10273,Phú Xuyên,Phu Xuyen,commune,1,Hà Nội
+10279,Phượng Dực,Phuong Duc,commune,1,Hà Nội
+10330,Chuyên Mỹ,Chuyen My,commune,1,Hà Nội
+10342,Đại Xuyên,Dai Xuyen,commune,1,Hà Nội
+10354,Vân Đình,Van Dinh,commune,1,Hà Nội
+10369,Ứng Thiên,Ung Thien,commune,1,Hà Nội
+10402,Ứng Hoà,Ung Hoa,commune,1,Hà Nội
+10417,Hoà Xá,Hoa Xa,commune,1,Hà Nội
+10441,Mỹ Đức,My Duc,commune,1,Hà Nội
+10459,Phúc Sơn,Phuc Son,commune,1,Hà Nội
+10465,Hồng Sơn,Hong Son,commune,1,Hà Nội
+10489,Hương Sơn,Huong Son,commune,1,Hà Nội
+10507,Thành Đông,Thanh Dong,ward,13,Hải Phòng
+10525,Hải Dương,Hai Duong,ward,13,Hải Phòng
+10532,Lê Thanh Nghị,Le Thanh Nghi,ward,13,Hải Phòng
+10537,Tân Hưng,Tan Hung,ward,13,Hải Phòng
+10543,Việt Hoà,Viet Hoa,ward,13,Hải Phòng
+10546,Chí Linh,Chi Linh,ward,13,Hải Phòng
+10549,Chu Văn An,Chu Van An,ward,13,Hải Phòng
+10552,Nguyễn Trãi,Nguyen Trai,ward,13,Hải Phòng
+10570,Trần Hưng Đạo,Tran Hung Dao,ward,13,Hải Phòng
+10573,Trần Nhân Tông,Tran Nhan Tong,ward,13,Hải Phòng
+10603,Lê Đại Hành,Le Dai Hanh,ward,13,Hải Phòng
+10606,Nam Sách,Nam Sach,commune,13,Hải Phòng
+10615,Hợp Tiến,Hop Tien,commune,13,Hải Phòng
+10633,Trần Phú,Tran Phu,commune,13,Hải Phòng
+10642,Thái Tân,Thai Tan,commune,13,Hải Phòng
+10645,An Phú,An Phu,commune,13,Hải Phòng
+10660,Ái Quốc,Ai Quoc,ward,13,Hải Phòng
+10675,Kinh Môn,Kinh Mon,ward,13,Hải Phòng
+10678,Bắc An Phụ,Bac An Phu,ward,13,Hải Phòng
+10705,Nam An Phụ,Nam An Phu,commune,13,Hải Phòng
+10714,Nhị Chiểu,Nhi Chieu,ward,13,Hải Phòng
+10726,Phạm Sư Mạnh,Pham Su Manh,ward,13,Hải Phòng
+10729,Trần Liễu,Tran Lieu,ward,13,Hải Phòng
+10744,Nguyễn Đại Năng,Nguyen Dai Nang,ward,13,Hải Phòng
+10750,Phú Thái,Phu Thai,commune,13,Hải Phòng
+10756,Lai Khê,Lai Khe,commune,13,Hải Phòng
+10792,An Thành,An Thanh,commune,13,Hải Phòng
+10804,Kim Thành,Kim Thanh,commune,13,Hải Phòng
+10813,Thanh Hà,Thanh Ha,commune,13,Hải Phòng
+10816,Hà Bắc,Ha Bac,commune,13,Hải Phòng
+10837,Nam Đồng,Nam Dong,ward,13,Hải Phòng
+10843,Hà Nam,Ha Nam,commune,13,Hải Phòng
+10846,Hà Tây,Ha Tay,commune,13,Hải Phòng
+10882,Hà Đông,Ha Dong,commune,13,Hải Phòng
+10888,Cẩm Giang,Cam Giang,commune,13,Hải Phòng
+10891,Tứ Minh,Tu Minh,ward,13,Hải Phòng
+10903,Cẩm Giàng,Cam Giang,commune,13,Hải Phòng
+10909,Tuệ Tĩnh,Tue Tinh,commune,13,Hải Phòng
+10930,Mao Điền,Mao Dien,commune,13,Hải Phòng
+10945,Kẻ Sặt,Ke Sat,commune,13,Hải Phòng
+10966,Bình Giang,Binh Giang,commune,13,Hải Phòng
+10972,Đường An,Duong An,commune,13,Hải Phòng
+10993,Thượng Hồng,Thuong Hong,commune,13,Hải Phòng
+10999,Gia Lộc,Gia Loc,commune,13,Hải Phòng
+11002,Thạch Khôi,Thach Khoi,ward,13,Hải Phòng
+11020,Yết Kiêu,Yet Kieu,commune,13,Hải Phòng
+11050,Gia Phúc,Gia Phuc,commune,13,Hải Phòng
+11065,Trường Tân,Truong Tan,commune,13,Hải Phòng
+11074,Tứ Kỳ,Tu Ky,commune,13,Hải Phòng
+11086,Đại Sơn,Dai Son,commune,13,Hải Phòng
+11113,Tân Kỳ,Tan Ky,commune,13,Hải Phòng
+11131,Chí Minh,Chi Minh,commune,13,Hải Phòng
+11140,Lạc Phượng,Lac Phuong,commune,13,Hải Phòng
+11146,Nguyên Giáp,Nguyen Giap,commune,13,Hải Phòng
+11164,Vĩnh Lại,Vinh Lai,commune,13,Hải Phòng
+11167,Tân An,Tan An,commune,13,Hải Phòng
+11203,Ninh Giang,Ninh Giang,commune,13,Hải Phòng
+11218,Hồng Châu,Hong Chau,commune,13,Hải Phòng
+11224,Khúc Thừa Dụ,Khuc Thua Du,commune,13,Hải Phòng
+11239,Thanh Miện,Thanh Mien,commune,13,Hải Phòng
+11242,Nguyễn Lương Bằng,Nguyen Luong Bang,commune,13,Hải Phòng
+11254,Bắc Thanh Miện,Bac Thanh Mien,commune,13,Hải Phòng
+11257,Hải Hưng,Hai Hung,commune,13,Hải Phòng
+11284,Nam Thanh Miện,Nam Thanh Mien,commune,13,Hải Phòng
+11311,Hồng Bàng,Hong Bang,ward,13,Hải Phòng
+11329,Ngô Quyền,Ngo Quyen,ward,13,Hải Phòng
+11359,Gia Viên,Gia Vien,ward,13,Hải Phòng
+11383,Lê Chân,Le Chan,ward,13,Hải Phòng
+11407,An Biên,An Bien,ward,13,Hải Phòng
+11411,Đông Hải,Dong Hai,ward,13,Hải Phòng
+11413,Hải An,Hai An,ward,13,Hải Phòng
+11443,Kiến An,Kien An,ward,13,Hải Phòng
+11446,Phù Liễn,Phu Lien,ward,13,Hải Phòng
+11455,Đồ Sơn,Do Son,ward,13,Hải Phòng
+11473,Bạch Đằng,Bach Dang,ward,13,Hải Phòng
+11488,Lưu Kiếm,Luu Kiem,ward,13,Hải Phòng
+11503,Việt Khê,Viet Khe,commune,13,Hải Phòng
+11506,Lê Ích Mộc,Le Ich Moc,ward,13,Hải Phòng
+11533,Hoà Bình,Hoa Binh,ward,13,Hải Phòng
+11542,Nam Triệu,Nam Trieu,ward,13,Hải Phòng
+11557,Thiên Hương,Thien Huong,ward,13,Hải Phòng
+11560,Thuỷ Nguyên,Thuy Nguyen,ward,13,Hải Phòng
+11581,An Dương,An Duong,ward,13,Hải Phòng
+11593,An Phong,An Phong,ward,13,Hải Phòng
+11602,Hồng An,Hong An,ward,13,Hải Phòng
+11617,An Hải,An Hai,ward,13,Hải Phòng
+11629,An Lão,An Lao,commune,13,Hải Phòng
+11635,An Trường,An Truong,commune,13,Hải Phòng
+11647,An Quang,An Quang,commune,13,Hải Phòng
+11668,An Khánh,An Khanh,commune,13,Hải Phòng
+11674,An Hưng,An Hung,commune,13,Hải Phòng
+11680,Kiến Thuỵ,Kien Thuy,commune,13,Hải Phòng
+11689,Hưng Đạo,Hung Dao,ward,13,Hải Phòng
+11692,Dương Kinh,Duong Kinh,ward,13,Hải Phòng
+11713,Nghi Dương,Nghi Duong,commune,13,Hải Phòng
+11725,Kiến Minh,Kien Minh,commune,13,Hải Phòng
+11728,Kiến Hưng,Kien Hung,commune,13,Hải Phòng
+11737,Nam Đồ Sơn,Nam Do Son,ward,13,Hải Phòng
+11749,Kiến Hải,Kien Hai,commune,13,Hải Phòng
+11755,Tiên Lãng,Tien Lang,commune,13,Hải Phòng
+11761,Quyết Thắng,Quyet Thang,commune,13,Hải Phòng
+11779,Tân Minh,Tan Minh,commune,13,Hải Phòng
+11791,Tiên Minh,Tien Minh,commune,13,Hải Phòng
+11806,Chấn Hưng,Chan Hung,commune,13,Hải Phòng
+11809,Hùng Thắng,Hung Thang,commune,13,Hải Phòng
+11824,Vĩnh Bảo,Vinh Bao,commune,13,Hải Phòng
+11836,Vĩnh Thịnh,Vinh Thinh,commune,13,Hải Phòng
+11842,Vĩnh Thuận,Vinh Thuan,commune,13,Hải Phòng
+11848,Vĩnh Hoà,Vinh Hoa,commune,13,Hải Phòng
+11875,Vĩnh Hải,Vinh Hai,commune,13,Hải Phòng
+11887,Vĩnh Am,Vinh Am,commune,13,Hải Phòng
+11911,Nguyễn Bỉnh Khiêm,Nguyen Binh Khiem,commune,13,Hải Phòng
+11914,Cát Hải,Cat Hai,special zone,13,Hải Phòng
+11948,Bạch Long Vĩ,Bach Long Vi,special zone,13,Hải Phòng
+11953,Phố Hiến,Pho Hien,ward,14,Hưng Yên
+11977,Tân Hưng,Tan Hung,commune,14,Hưng Yên
+11980,Hồng Châu,Hong Chau,ward,14,Hưng Yên
+11983,Sơn Nam,Son Nam,ward,14,Hưng Yên
+11992,Lạc Đạo,Lac Dao,commune,14,Hưng Yên
+11995,Đại Đồng,Dai Dong,commune,14,Hưng Yên
+12004,Như Quỳnh,Nhu Quynh,commune,14,Hưng Yên
+12019,Văn Giang,Van Giang,commune,14,Hưng Yên
+12025,Phụng Công,Phung Cong,commune,14,Hưng Yên
+12031,Nghĩa Trụ,Nghia Tru,commune,14,Hưng Yên
+12049,Mễ Sở,Me So,commune,14,Hưng Yên
+12064,Nguyễn Văn Linh,Nguyen Van Linh,commune,14,Hưng Yên
+12070,Hoàn Long,Hoan Long,commune,14,Hưng Yên
+12073,Yên Mỹ,Yen My,commune,14,Hưng Yên
+12091,Việt Yên,Viet Yen,commune,14,Hưng Yên
+12103,Mỹ Hào,My Hao,ward,14,Hưng Yên
+12127,Thượng Hồng,Thuong Hong,ward,14,Hưng Yên
+12133,Đường Hào,Duong Hao,ward,14,Hưng Yên
+12142,Ân Thi,An Thi,commune,14,Hưng Yên
+12148,Phạm Ngũ Lão,Pham Ngu Lao,commune,14,Hưng Yên
+12166,Xuân Trúc,Xuan Truc,commune,14,Hưng Yên
+12184,Nguyễn Trãi,Nguyen Trai,commune,14,Hưng Yên
+12196,Hồng Quang,Hong Quang,commune,14,Hưng Yên
+12205,Khoái Châu,Khoai Chau,commune,14,Hưng Yên
+12223,Triệu Việt Vương,Trieu Viet Vuong,commune,14,Hưng Yên
+12238,Việt Tiến,Viet Tien,commune,14,Hưng Yên
+12247,Châu Ninh,Chau Ninh,commune,14,Hưng Yên
+12271,Chí Minh,Chi Minh,commune,14,Hưng Yên
+12280,Lương Bằng,Luong Bang,commune,14,Hưng Yên
+12286,Nghĩa Dân,Nghia Dan,commune,14,Hưng Yên
+12313,Đức Hợp,Duc Hop,commune,14,Hưng Yên
+12322,Hiệp Cường,Hiep Cuong,commune,14,Hưng Yên
+12337,Hoàng Hoa Thám,Hoang Hoa Tham,commune,14,Hưng Yên
+12361,Tiên Hoa,Tien Hoa,commune,14,Hưng Yên
+12364,Tiên Lữ,Tien Lu,commune,14,Hưng Yên
+12391,Quang Hưng,Quang Hung,commune,14,Hưng Yên
+12406,Đoàn Đào,Doan Dao,commune,14,Hưng Yên
+12424,Tiên Tiến,Tien Tien,commune,14,Hưng Yên
+12427,Tống Trân,Tong Tran,commune,14,Hưng Yên
+12452,Trần Hưng Đạo,Tran Hung Dao,ward,14,Hưng Yên
+12454,Trần Lãm,Tran Lam,ward,14,Hưng Yên
+12466,Vũ Phúc,Vu Phuc,ward,14,Hưng Yên
+12472,Quỳnh Phụ,Quynh Phu,commune,14,Hưng Yên
+12499,A Sào,A Sao,commune,14,Hưng Yên
+12511,Minh Thọ,Minh Tho,commune,14,Hưng Yên
+12517,Ngọc Lâm,Ngoc Lam,commune,14,Hưng Yên
+12523,Phụ Dực,Phu Duc,commune,14,Hưng Yên
+12526,Đồng Bằng,Dong Bang,commune,14,Hưng Yên
+12532,Nguyễn Du,Nguyen Du,commune,14,Hưng Yên
+12577,Quỳnh An,Quynh An,commune,14,Hưng Yên
+12583,Tân Tiến,Tan Tien,commune,14,Hưng Yên
+12586,Hưng Hà,Hung Ha,commune,14,Hưng Yên
+12595,Ngự Thiên,Ngu Thien,commune,14,Hưng Yên
+12613,Long Hưng,Long Hung,commune,14,Hưng Yên
+12619,Diên Hà,Dien Ha,commune,14,Hưng Yên
+12631,Thần Khê,Than Khe,commune,14,Hưng Yên
+12634,Tiên La,Tien La,commune,14,Hưng Yên
+12676,Lê Quý Đôn,Le Quy Don,commune,14,Hưng Yên
+12685,Hồng Minh,Hong Minh,commune,14,Hưng Yên
+12688,Đông Hưng,Dong Hung,commune,14,Hưng Yên
+12694,Bắc Đông Hưng,Bac Dong Hung,commune,14,Hưng Yên
+12700,Bắc Tiên Hưng,Bac Tien Hung,commune,14,Hưng Yên
+12736,Đông Tiên Hưng,Dong Tien Hung,commune,14,Hưng Yên
+12745,Bắc Đông Quan,Bac Dong Quan,commune,14,Hưng Yên
+12754,Tiên Hưng,Tien Hung,commune,14,Hưng Yên
+12763,Nam Tiên Hưng,Nam Tien Hung,commune,14,Hưng Yên
+12775,Nam Đông Hưng,Nam Dong Hung,commune,14,Hưng Yên
+12793,Đông Quan,Dong Quan,commune,14,Hưng Yên
+12817,Trà Lý,Tra Ly,ward,14,Hưng Yên
+12826,Thái Thuỵ,Thai Thuy,commune,14,Hưng Yên
+12850,Tây Thuỵ Anh,Tay Thuy Anh,commune,14,Hưng Yên
+12859,Bắc Thuỵ Anh,Bac Thuy Anh,commune,14,Hưng Yên
+12862,Đông Thuỵ Anh,Dong Thuy Anh,commune,14,Hưng Yên
+12865,Thuỵ Anh,Thuy Anh,commune,14,Hưng Yên
+12904,Nam Thuỵ Anh,Nam Thuy Anh,commune,14,Hưng Yên
+12916,Bắc Thái Ninh,Bac Thai Ninh,commune,14,Hưng Yên
+12919,Tây Thái Ninh,Tay Thai Ninh,commune,14,Hưng Yên
+12922,Thái Ninh,Thai Ninh,commune,14,Hưng Yên
+12943,Đông Thái Ninh,Dong Thai Ninh,commune,14,Hưng Yên
+12961,Nam Thái Ninh,Nam Thai Ninh,commune,14,Hưng Yên
+12970,Tiền Hải,Tien Hai,commune,14,Hưng Yên
+12988,Đông Tiền Hải,Dong Tien Hai,commune,14,Hưng Yên
+13003,Đồng Châu,Dong Chau,commune,14,Hưng Yên
+13021,Ái Quốc,Ai Quoc,commune,14,Hưng Yên
+13039,Tây Tiền Hải,Tay Tien Hai,commune,14,Hưng Yên
+13057,Nam Cường,Nam Cuong,commune,14,Hưng Yên
+13063,Nam Tiền Hải,Nam Tien Hai,commune,14,Hưng Yên
+13066,Hưng Phú,Hung Phu,commune,14,Hưng Yên
+13075,Kiến Xương,Kien Xuong,commune,14,Hưng Yên
+13093,Trà Giang,Tra Giang,commune,14,Hưng Yên
+13096,Bình Nguyên,Binh Nguyen,commune,14,Hưng Yên
+13120,Lê Lợi,Le Loi,commune,14,Hưng Yên
+13132,Quang Lịch,Quang Lich,commune,14,Hưng Yên
+13141,Vũ Quý,Vu Quy,commune,14,Hưng Yên
+13159,Hồng Vũ,Hong Vu,commune,14,Hưng Yên
+13183,Bình Thanh,Binh Thanh,commune,14,Hưng Yên
+13186,Bình Định,Binh Dinh,commune,14,Hưng Yên
+13192,Vũ Thư,Vu Thu,commune,14,Hưng Yên
+13219,Vạn Xuân,Van Xuan,commune,14,Hưng Yên
+13222,Thư Trì,Thu Tri,commune,14,Hưng Yên
+13225,Thái Bình,Thai Binh,ward,14,Hưng Yên
+13246,Tân Thuận,Tan Thuan,commune,14,Hưng Yên
+13264,Thư Vũ,Thu Vu,commune,14,Hưng Yên
+13279,Vũ Tiên,Vu Tien,commune,14,Hưng Yên
+13285,Phủ Lý,Phu Ly,ward,15,Ninh Bình
+13291,Phù Vân,Phu Van,ward,15,Ninh Bình
+13318,Châu Sơn,Chau Son,ward,15,Ninh Bình
+13324,Duy Tiên,Duy Tien,ward,15,Ninh Bình
+13330,Duy Tân,Duy Tan,ward,15,Ninh Bình
+13336,Duy Hà,Duy Ha,ward,15,Ninh Bình
+13348,Đồng Văn,Dong Van,ward,15,Ninh Bình
+13363,Tiên Sơn,Tien Son,ward,15,Ninh Bình
+13366,Hà Nam,Ha Nam,ward,15,Ninh Bình
+13384,Kim Bảng,Kim Bang,ward,15,Ninh Bình
+13393,Lê Hồ,Le Ho,ward,15,Ninh Bình
+13396,Nguyễn Úy,Nguyen Uy,ward,15,Ninh Bình
+13402,Kim Thanh,Kim Thanh,ward,15,Ninh Bình
+13420,Tam Chúc,Tam Chuc,ward,15,Ninh Bình
+13435,Lý Thường Kiệt,Ly Thuong Kiet,ward,15,Ninh Bình
+13444,Liêm Tuyền,Liem Tuyen,ward,15,Ninh Bình
+13456,Liêm Hà,Liem Ha,commune,15,Ninh Bình
+13474,Tân Thanh,Tan Thanh,commune,15,Ninh Bình
+13483,Thanh Bình,Thanh Binh,commune,15,Ninh Bình
+13489,Thanh Lâm,Thanh Lam,commune,15,Ninh Bình
+13495,Thanh Liêm,Thanh Liem,commune,15,Ninh Bình
+13501,Bình Mỹ,Binh My,commune,15,Ninh Bình
+13504,Bình Lục,Binh Luc,commune,15,Ninh Bình
+13531,Bình Giang,Binh Giang,commune,15,Ninh Bình
+13540,Bình An,Binh An,commune,15,Ninh Bình
+13558,Bình Sơn,Binh Son,commune,15,Ninh Bình
+13573,Lý Nhân,Ly Nhan,commune,15,Ninh Bình
+13579,Bắc Lý,Bac Ly,commune,15,Ninh Bình
+13591,Nam Xang,Nam Xang,commune,15,Ninh Bình
+13594,Trần Thương,Tran Thuong,commune,15,Ninh Bình
+13597,Vĩnh Trụ,Vinh Tru,commune,15,Ninh Bình
+13609,Nhân Hà,Nhan Ha,commune,15,Ninh Bình
+13627,Nam Lý,Nam Ly,commune,15,Ninh Bình
+13669,Nam Định,Nam Dinh,ward,15,Ninh Bình
+13684,Thiên Trường,Thien Truong,ward,15,Ninh Bình
+13693,Đông A,Dong A,ward,15,Ninh Bình
+13699,Thành Nam,Thanh Nam,ward,15,Ninh Bình
+13708,Mỹ Lộc,My Loc,ward,15,Ninh Bình
+13741,Vụ Bản,Vu Ban,commune,15,Ninh Bình
+13750,Minh Tân,Minh Tan,commune,15,Ninh Bình
+13753,Hiển Khánh,Hien Khanh,commune,15,Ninh Bình
+13777,Trường Thi,Truong Thi,ward,15,Ninh Bình
+13786,Liên Minh,Lien Minh,commune,15,Ninh Bình
+13795,Ý Yên,Y Yen,commune,15,Ninh Bình
+13807,Tân Minh,Tan Minh,commune,15,Ninh Bình
+13822,Phong Doanh,Phong Doanh,commune,15,Ninh Bình
+13834,Vũ Dương,Vu Duong,commune,15,Ninh Bình
+13864,Vạn Thắng,Van Thang,commune,15,Ninh Bình
+13870,Yên Cường,Yen Cuong,commune,15,Ninh Bình
+13879,Yên Đồng,Yen Dong,commune,15,Ninh Bình
+13891,Nghĩa Hưng,Nghia Hung,commune,15,Ninh Bình
+13894,Rạng Đông,Rang Dong,commune,15,Ninh Bình
+13900,Đồng Thịnh,Dong Thinh,commune,15,Ninh Bình
+13918,Nghĩa Sơn,Nghia Son,commune,15,Ninh Bình
+13927,Hồng Phong,Hong Phong,commune,15,Ninh Bình
+13939,Quỹ Nhất,Quy Nhat,commune,15,Ninh Bình
+13957,Nghĩa Lâm,Nghia Lam,commune,15,Ninh Bình
+13966,Nam Trực,Nam Truc,commune,15,Ninh Bình
+13972,Vị Khê,Vi Khe,ward,15,Ninh Bình
+13984,Hồng Quang,Hong Quang,ward,15,Ninh Bình
+13987,Nam Hồng,Nam Hong,commune,15,Ninh Bình
+14005,Nam Ninh,Nam Ninh,commune,15,Ninh Bình
+14011,Nam Minh,Nam Minh,commune,15,Ninh Bình
+14014,Nam Đồng,Nam Dong,commune,15,Ninh Bình
+14026,Cổ Lễ,Co Le,commune,15,Ninh Bình
+14038,Ninh Giang,Ninh Giang,commune,15,Ninh Bình
+14053,Trực Ninh,Truc Ninh,commune,15,Ninh Bình
+14056,Cát Thành,Cat Thanh,commune,15,Ninh Bình
+14062,Quang Hưng,Quang Hung,commune,15,Ninh Bình
+14071,Minh Thái,Minh Thai,commune,15,Ninh Bình
+14077,Ninh Cường,Ninh Cuong,commune,15,Ninh Bình
+14089,Xuân Trường,Xuan Truong,commune,15,Ninh Bình
+14095,Xuân Hồng,Xuan Hong,commune,15,Ninh Bình
+14104,Xuân Giang,Xuan Giang,commune,15,Ninh Bình
+14122,Xuân Hưng,Xuan Hung,commune,15,Ninh Bình
+14161,Giao Minh,Giao Minh,commune,15,Ninh Bình
+14167,Giao Thuỷ,Giao Thuy,commune,15,Ninh Bình
+14179,Giao Hưng,Giao Hung,commune,15,Ninh Bình
+14182,Giao Hoà,Giao Hoa,commune,15,Ninh Bình
+14194,Giao Bình,Giao Binh,commune,15,Ninh Bình
+14203,Giao Phúc,Giao Phuc,commune,15,Ninh Bình
+14212,Giao Ninh,Giao Ninh,commune,15,Ninh Bình
+14215,Hải Hậu,Hai Hau,commune,15,Ninh Bình
+14218,Hải Tiến,Hai Tien,commune,15,Ninh Bình
+14221,Hải Thịnh,Hai Thinh,commune,15,Ninh Bình
+14236,Hải Anh,Hai Anh,commune,15,Ninh Bình
+14248,Hải Hưng,Hai Hung,commune,15,Ninh Bình
+14281,Hải An,Hai An,commune,15,Ninh Bình
+14287,Hải Quang,Hai Quang,commune,15,Ninh Bình
+14308,Hải Xuân,Hai Xuan,commune,15,Ninh Bình
+14329,Hoa Lư,Hoa Lu,ward,15,Ninh Bình
+14359,Nam Hoa Lư,Nam Hoa Lu,ward,15,Ninh Bình
+14362,Tam Điệp,Tam Diep,ward,15,Ninh Bình
+14365,Trung Sơn,Trung Son,ward,15,Ninh Bình
+14371,Yên Sơn,Yen Son,ward,15,Ninh Bình
+14389,Gia Lâm,Gia Lam,commune,15,Ninh Bình
+14401,Gia Tường,Gia Tuong,commune,15,Ninh Bình
+14404,Cúc Phương,Cuc Phuong,commune,15,Ninh Bình
+14407,Phú Sơn,Phu Son,commune,15,Ninh Bình
+14428,Nho Quan,Nho Quan,commune,15,Ninh Bình
+14434,Thanh Sơn,Thanh Son,commune,15,Ninh Bình
+14452,Quỳnh Lưu,Quynh Luu,commune,15,Ninh Bình
+14458,Phú Long,Phu Long,commune,15,Ninh Bình
+14464,Gia Viễn,Gia Vien,commune,15,Ninh Bình
+14482,Gia Hưng,Gia Hung,commune,15,Ninh Bình
+14488,Gia Vân,Gia Van,commune,15,Ninh Bình
+14494,Gia Trấn,Gia Tran,commune,15,Ninh Bình
+14500,Đại Hoàng,Dai Hoang,commune,15,Ninh Bình
+14524,Gia Phong,Gia Phong,commune,15,Ninh Bình
+14533,Tây Hoa Lư,Tay Hoa Lu,ward,15,Ninh Bình
+14560,Yên Khánh,Yen Khanh,commune,15,Ninh Bình
+14563,Khánh Thiện,Khanh Thien,commune,15,Ninh Bình
+14566,Đông Hoa Lư,Dong Hoa Lu,ward,15,Ninh Bình
+14608,Khánh Trung,Khanh Trung,commune,15,Ninh Bình
+14611,Khánh Nhạc,Khanh Nhac,commune,15,Ninh Bình
+14614,Khánh Hội,Khanh Hoi,commune,15,Ninh Bình
+14620,Phát Diệm,Phat Diem,commune,15,Ninh Bình
+14623,Bình Minh,Binh Minh,commune,15,Ninh Bình
+14638,Kim Sơn,Kim Son,commune,15,Ninh Bình
+14647,Quang Thiện,Quang Thien,commune,15,Ninh Bình
+14653,Chất Bình,Chat Binh,commune,15,Ninh Bình
+14674,Lai Thành,Lai Thanh,commune,15,Ninh Bình
+14677,Định Hoá,Dinh Hoa,commune,15,Ninh Bình
+14698,Kim Đông,Kim Dong,commune,15,Ninh Bình
+14701,Yên Mô,Yen Mo,commune,15,Ninh Bình
+14725,Yên Thắng,Yen Thang,ward,15,Ninh Bình
+14728,Yên Từ,Yen Tu,commune,15,Ninh Bình
+14743,Yên Mạc,Yen Mac,commune,15,Ninh Bình
+14746,Đồng Thái,Dong Thai,commune,15,Ninh Bình
+14758,Hàm Rồng,Ham Rong,ward,16,Thanh Hóa
+14797,Hạc Thành,Hac Thanh,ward,16,Thanh Hóa
+14812,Bỉm Sơn,Bim Son,ward,16,Thanh Hóa
+14818,Quang Trung,Quang Trung,ward,16,Thanh Hóa
+14845,Mường Lát,Muong Lat,commune,16,Thanh Hóa
+14848,Tam Chung,Tam Chung,commune,16,Thanh Hóa
+14854,Mường Lý,Muong Ly,commune,16,Thanh Hóa
+14857,Trung Lý,Trung Ly,commune,16,Thanh Hóa
+14860,Quang Chiểu,Quang Chieu,commune,16,Thanh Hóa
+14863,Pù Nhi,Pu Nhi,commune,16,Thanh Hóa
+14864,Nhi Sơn,Nhi Son,commune,16,Thanh Hóa
+14866,Mường Chanh,Muong Chanh,commune,16,Thanh Hóa
+14869,Hồi Xuân,Hoi Xuan,commune,16,Thanh Hóa
+14872,Trung Thành,Trung Thanh,commune,16,Thanh Hóa
+14875,Trung Sơn,Trung Son,commune,16,Thanh Hóa
+14878,Phú Lệ,Phu Le,commune,16,Thanh Hóa
+14890,Phú Xuân,Phu Xuan,commune,16,Thanh Hóa
+14896,Hiền Kiệt,Hien Kiet,commune,16,Thanh Hóa
+14902,Nam Xuân,Nam Xuan,commune,16,Thanh Hóa
+14908,Thiên Phủ,Thien Phu,commune,16,Thanh Hóa
+14923,Bá Thước,Ba Thuoc,commune,16,Thanh Hóa
+14932,Điền Quang,Dien Quang,commune,16,Thanh Hóa
+14950,Điền Lư,Dien Lu,commune,16,Thanh Hóa
+14953,Quý Lương,Quy Luong,commune,16,Thanh Hóa
+14956,Pù Luông,Pu Luong,commune,16,Thanh Hóa
+14959,Cổ Lũng,Co Lung,commune,16,Thanh Hóa
+14974,Văn Nho,Van Nho,commune,16,Thanh Hóa
+14980,Thiết Ống,Thiet Ong,commune,16,Thanh Hóa
+15001,Trung Hạ,Trung Ha,commune,16,Thanh Hóa
+15007,Tam Thanh,Tam Thanh,commune,16,Thanh Hóa
+15010,Sơn Thuỷ,Son Thuy,commune,16,Thanh Hóa
+15013,Na Mèo,Na Meo,commune,16,Thanh Hóa
+15016,Quan Sơn,Quan Son,commune,16,Thanh Hóa
+15019,Tam Lư,Tam Lu,commune,16,Thanh Hóa
+15022,Sơn Điện,Son Dien,commune,16,Thanh Hóa
+15025,Mường Mìn,Muong Min,commune,16,Thanh Hóa
+15031,Yên Khương,Yen Khuong,commune,16,Thanh Hóa
+15034,Yên Thắng,Yen Thang,commune,16,Thanh Hóa
+15043,Giao An,Giao An,commune,16,Thanh Hóa
+15049,Văn Phú,Van Phu,commune,16,Thanh Hóa
+15055,Linh Sơn,Linh Son,commune,16,Thanh Hóa
+15058,Đồng Lương,Dong Luong,commune,16,Thanh Hóa
+15061,Ngọc Lặc,Ngoc Lac,commune,16,Thanh Hóa
+15085,Thạch Lập,Thach Lap,commune,16,Thanh Hóa
+15091,Ngọc Liên,Ngoc Lien,commune,16,Thanh Hóa
+15106,Nguyệt Ấn,Nguyet An,commune,16,Thanh Hóa
+15112,Kiên Thọ,Kien Tho,commune,16,Thanh Hóa
+15124,Minh Sơn,Minh Son,commune,16,Thanh Hóa
+15127,Cẩm Thuỷ,Cam Thuy,commune,16,Thanh Hóa
+15142,Cẩm Thạch,Cam Thach,commune,16,Thanh Hóa
+15148,Cẩm Tú,Cam Tu,commune,16,Thanh Hóa
+15163,Cẩm Vân,Cam Van,commune,16,Thanh Hóa
+15178,Cẩm Tân,Cam Tan,commune,16,Thanh Hóa
+15187,Kim Tân,Kim Tan,commune,16,Thanh Hóa
+15190,Vân Du,Van Du,commune,16,Thanh Hóa
+15199,Thạch Quảng,Thach Quang,commune,16,Thanh Hóa
+15211,Thạch Bình,Thach Binh,commune,16,Thanh Hóa
+15229,Thành Vinh,Thanh Vinh,commune,16,Thanh Hóa
+15250,Ngọc Trạo,Ngoc Trao,commune,16,Thanh Hóa
+15271,Hà Trung,Ha Trung,commune,16,Thanh Hóa
+15274,Hà Long,Ha Long,commune,16,Thanh Hóa
+15286,Hoạt Giang,Hoat Giang,commune,16,Thanh Hóa
+15298,Lĩnh Toại,Linh Toai,commune,16,Thanh Hóa
+15316,Tống Sơn,Tong Son,commune,16,Thanh Hóa
+15349,Vĩnh Lộc,Vinh Loc,commune,16,Thanh Hóa
+15361,Tây Đô,Tay Do,commune,16,Thanh Hóa
+15382,Biện Thượng,Bien Thuong,commune,16,Thanh Hóa
+15409,Yên Phú,Yen Phu,commune,16,Thanh Hóa
+15412,Quý Lộc,Quy Loc,commune,16,Thanh Hóa
+15421,Yên Trường,Yen Truong,commune,16,Thanh Hóa
+15442,Yên Ninh,Yen Ninh,commune,16,Thanh Hóa
+15448,Định Hoà,Dinh Hoa,commune,16,Thanh Hóa
+15457,Định Tân,Dinh Tan,commune,16,Thanh Hóa
+15469,Yên Định,Yen Dinh,commune,16,Thanh Hóa
+15499,Thọ Xuân,Tho Xuan,commune,16,Thanh Hóa
+15505,Thọ Long,Tho Long,commune,16,Thanh Hóa
+15520,Xuân Hoà,Xuan Hoa,commune,16,Thanh Hóa
+15544,Lam Sơn,Lam Son,commune,16,Thanh Hóa
+15553,Sao Vàng,Sao Vang,commune,16,Thanh Hóa
+15568,Thọ Lập,Tho Lap,commune,16,Thanh Hóa
+15574,Xuân Tín,Xuan Tin,commune,16,Thanh Hóa
+15592,Xuân Lập,Xuan Lap,commune,16,Thanh Hóa
+15607,Bát Mọt,Bat Mot,commune,16,Thanh Hóa
+15610,Yên Nhân,Yen Nhan,commune,16,Thanh Hóa
+15622,Vạn Xuân,Van Xuan,commune,16,Thanh Hóa
+15628,Lương Sơn,Luong Son,commune,16,Thanh Hóa
+15634,Luận Thành,Luan Thanh,commune,16,Thanh Hóa
+15643,Thắng Lộc,Thang Loc,commune,16,Thanh Hóa
+15646,Thường Xuân,Thuong Xuan,commune,16,Thanh Hóa
+15658,Xuân Chinh,Xuan Chinh,commune,16,Thanh Hóa
+15661,Tân Thành,Tan Thanh,commune,16,Thanh Hóa
+15664,Triệu Sơn,Trieu Son,commune,16,Thanh Hóa
+15667,Thọ Bình,Tho Binh,commune,16,Thanh Hóa
+15682,Hợp Tiến,Hop Tien,commune,16,Thanh Hóa
+15715,Tân Ninh,Tan Ninh,commune,16,Thanh Hóa
+15724,Đồng Tiến,Dong Tien,commune,16,Thanh Hóa
+15754,Thọ Ngọc,Tho Ngoc,commune,16,Thanh Hóa
+15763,Thọ Phú,Tho Phu,commune,16,Thanh Hóa
+15766,An Nông,An Nong,commune,16,Thanh Hóa
+15772,Thiệu Hoá,Thieu Hoa,commune,16,Thanh Hóa
+15778,Thiệu Tiến,Thieu Tien,commune,16,Thanh Hóa
+15796,Thiệu Quang,Thieu Quang,commune,16,Thanh Hóa
+15820,Thiệu Toán,Thieu Toan,commune,16,Thanh Hóa
+15835,Thiệu Trung,Thieu Trung,commune,16,Thanh Hóa
+15853,Đông Tiến,Dong Tien,ward,16,Thanh Hóa
+15865,Hoằng Hoá,Hoang Hoa,commune,16,Thanh Hóa
+15880,Hoằng Giang,Hoang Giang,commune,16,Thanh Hóa
+15889,Hoằng Phú,Hoang Phu,commune,16,Thanh Hóa
+15910,Hoằng Sơn,Hoang Son,commune,16,Thanh Hóa
+15925,Nguyệt Viên,Nguyet Vien,ward,16,Thanh Hóa
+15961,Hoằng Lộc,Hoang Loc,commune,16,Thanh Hóa
+15976,Hoằng Châu,Hoang Chau,commune,16,Thanh Hóa
+15991,Hoằng Tiến,Hoang Tien,commune,16,Thanh Hóa
+16000,Hoằng Thanh,Hoang Thanh,commune,16,Thanh Hóa
+16012,Hậu Lộc,Hau Loc,commune,16,Thanh Hóa
+16021,Triệu Lộc,Trieu Loc,commune,16,Thanh Hóa
+16033,Đông Thành,Dong Thanh,commune,16,Thanh Hóa
+16072,Hoa Lộc,Hoa Loc,commune,16,Thanh Hóa
+16078,Vạn Lộc,Van Loc,commune,16,Thanh Hóa
+16093,Nga Sơn,Nga Son,commune,16,Thanh Hóa
+16108,Tân Tiến,Tan Tien,commune,16,Thanh Hóa
+16114,Nga Thắng,Nga Thang,commune,16,Thanh Hóa
+16138,Hồ Vương,Ho Vuong,commune,16,Thanh Hóa
+16144,Nga An,Nga An,commune,16,Thanh Hóa
+16171,Ba Đình,Ba Dinh,commune,16,Thanh Hóa
+16174,Như Xuân,Nhu Xuan,commune,16,Thanh Hóa
+16177,Xuân Bình,Xuan Binh,commune,16,Thanh Hóa
+16186,Hoá Quỳ,Hoa Quy,commune,16,Thanh Hóa
+16213,Thanh Phong,Thanh Phong,commune,16,Thanh Hóa
+16222,Thanh Quân,Thanh Quan,commune,16,Thanh Hóa
+16225,Thượng Ninh,Thuong Ninh,commune,16,Thanh Hóa
+16228,Như Thanh,Nhu Thanh,commune,16,Thanh Hóa
+16234,Xuân Du,Xuan Du,commune,16,Thanh Hóa
+16249,Mậu Lâm,Mau Lam,commune,16,Thanh Hóa
+16258,Xuân Thái,Xuan Thai,commune,16,Thanh Hóa
+16264,Yên Thọ,Yen Tho,commune,16,Thanh Hóa
+16273,Thanh Kỳ,Thanh Ky,commune,16,Thanh Hóa
+16279,Nông Cống,Nong Cong,commune,16,Thanh Hóa
+16297,Trung Chính,Trung Chinh,commune,16,Thanh Hóa
+16309,Thắng Lợi,Thang Loi,commune,16,Thanh Hóa
+16342,Thăng Bình,Thang Binh,commune,16,Thanh Hóa
+16348,Trường Văn,Truong Van,commune,16,Thanh Hóa
+16363,Tượng Lĩnh,Tuong Linh,commune,16,Thanh Hóa
+16369,Công Chính,Cong Chinh,commune,16,Thanh Hóa
+16378,Đông Sơn,Dong Son,ward,16,Thanh Hóa
+16417,Đông Quang,Dong Quang,ward,16,Thanh Hóa
+16438,Lưu Vệ,Luu Ve,commune,16,Thanh Hóa
+16480,Quảng Yên,Quang Yen,commune,16,Thanh Hóa
+16489,Quảng Chính,Quang Chinh,commune,16,Thanh Hóa
+16498,Quảng Ngọc,Quang Ngoc,commune,16,Thanh Hóa
+16516,Nam Sầm Sơn,Nam Sam Son,ward,16,Thanh Hóa
+16522,Quảng Phú,Quang Phu,ward,16,Thanh Hóa
+16531,Sầm Sơn,Sam Son,ward,16,Thanh Hóa
+16540,Quảng Ninh,Quang Ninh,commune,16,Thanh Hóa
+16543,Quảng Bình,Quang Binh,commune,16,Thanh Hóa
+16549,Tiên Trang,Tien Trang,commune,16,Thanh Hóa
+16561,Tĩnh Gia,Tinh Gia,ward,16,Thanh Hóa
+16576,Ngọc Sơn,Ngoc Son,ward,16,Thanh Hóa
+16591,Các Sơn,Cac Son,commune,16,Thanh Hóa
+16594,Tân Dân,Tan Dan,ward,16,Thanh Hóa
+16597,Hải Lĩnh,Hai Linh,ward,16,Thanh Hóa
+16609,Đào Duy Từ,Dao Duy Tu,ward,16,Thanh Hóa
+16624,Trúc Lâm,Truc Lam,ward,16,Thanh Hóa
+16636,Trường Lâm,Truong Lam,commune,16,Thanh Hóa
+16645,Hải Bình,Hai Binh,ward,16,Thanh Hóa
+16654,Nghi Sơn,Nghi Son,ward,16,Thanh Hóa
+16681,Thành Vinh,Thanh Vinh,ward,17,Nghệ An
+16690,Trường Vinh,Truong Vinh,ward,17,Nghệ An
+16702,Vinh Phú,Vinh Phu,ward,17,Nghệ An
+16708,Vinh Lộc,Vinh Loc,ward,17,Nghệ An
+16732,Cửa Lò,Cua Lo,ward,17,Nghệ An
+16738,Quế Phong,Que Phong,commune,17,Nghệ An
+16744,Thông Thụ,Thong Thu,commune,17,Nghệ An
+16750,Tiền Phong,Tien Phong,commune,17,Nghệ An
+16756,Tri Lễ,Tri Le,commune,17,Nghệ An
+16774,Mường Quàng,Muong Quang,commune,17,Nghệ An
+16777,Quỳ Châu,Quy Chau,commune,17,Nghệ An
+16792,Châu Tiến,Chau Tien,commune,17,Nghệ An
+16801,Hùng Chân,Hung Chan,commune,17,Nghệ An
+16804,Châu Bình,Chau Binh,commune,17,Nghệ An
+16813,Mường Xén,Muong Xen,commune,17,Nghệ An
+16816,Mỹ Lý,My Ly,commune,17,Nghệ An
+16819,Bắc Lý,Bac Ly,commune,17,Nghệ An
+16822,Keng Đu,Keng Du,commune,17,Nghệ An
+16828,Huồi Tụ,Huoi Tu,commune,17,Nghệ An
+16831,Mường Lống,Muong Long,commune,17,Nghệ An
+16834,Na Loi,Na Loi,commune,17,Nghệ An
+16837,Nậm Cắn,Nam Can,commune,17,Nghệ An
+16849,Hữu Kiệm,Huu Kiem,commune,17,Nghệ An
+16855,Chiêu Lưu,Chieu Luu,commune,17,Nghệ An
+16858,Mường Típ,Muong Tip,commune,17,Nghệ An
+16870,Na Ngoi,Na Ngoi,commune,17,Nghệ An
+16876,Tương Dương,Tuong Duong,commune,17,Nghệ An
+16882,Nhôn Mai,Nhon Mai,commune,17,Nghệ An
+16885,Hữu Khuông,Huu Khuong,commune,17,Nghệ An
+16903,Nga My,Nga My,commune,17,Nghệ An
+16906,Lượng Minh,Luong Minh,commune,17,Nghệ An
+16909,Yên Hoà,Yen Hoa,commune,17,Nghệ An
+16912,Yên Na,Yen Na,commune,17,Nghệ An
+16933,Tam Quang,Tam Quang,commune,17,Nghệ An
+16936,Tam Thái,Tam Thai,commune,17,Nghệ An
+16939,Thái Hoà,Thai Hoa,ward,17,Nghệ An
+16941,Nghĩa Đàn,Nghia Dan,commune,17,Nghệ An
+16951,Nghĩa Lâm,Nghia Lam,commune,17,Nghệ An
+16969,Nghĩa Thọ,Nghia Tho,commune,17,Nghệ An
+16972,Nghĩa Hưng,Nghia Hung,commune,17,Nghệ An
+16975,Nghĩa Mai,Nghia Mai,commune,17,Nghệ An
+17011,Tây Hiếu,Tay Hieu,ward,17,Nghệ An
+17017,Đông Hiếu,Dong Hieu,commune,17,Nghệ An
+17029,Nghĩa Lộc,Nghia Loc,commune,17,Nghệ An
+17032,Nghĩa Khánh,Nghia Khanh,commune,17,Nghệ An
+17035,Quỳ Hợp,Quy Hop,commune,17,Nghệ An
+17044,Châu Hồng,Chau Hong,commune,17,Nghệ An
+17056,Châu Lộc,Chau Loc,commune,17,Nghệ An
+17059,Tam Hợp,Tam Hop,commune,17,Nghệ An
+17071,Minh Hợp,Minh Hop,commune,17,Nghệ An
+17077,Mường Ham,Muong Ham,commune,17,Nghệ An
+17089,Mường Chọng,Muong Chong,commune,17,Nghệ An
+17110,Hoàng Mai,Hoang Mai,ward,17,Nghệ An
+17125,Quỳnh Mai,Quynh Mai,ward,17,Nghệ An
+17128,Tân Mai,Tan Mai,ward,17,Nghệ An
+17143,Quỳnh Văn,Quynh Van,commune,17,Nghệ An
+17149,Quỳnh Tam,Quynh Tam,commune,17,Nghệ An
+17170,Quỳnh Sơn,Quynh Son,commune,17,Nghệ An
+17176,Quỳnh Anh,Quynh Anh,commune,17,Nghệ An
+17179,Quỳnh Lưu,Quynh Luu,commune,17,Nghệ An
+17212,Quỳnh Phú,Quynh Phu,commune,17,Nghệ An
+17224,Quỳnh Thắng,Quynh Thang,commune,17,Nghệ An
+17230,Bình Chuẩn,Binh Chuan,commune,17,Nghệ An
+17239,Mậu Thạch,Mau Thach,commune,17,Nghệ An
+17242,Cam Phục,Cam Phuc,commune,17,Nghệ An
+17248,Châu Khê,Chau Khe,commune,17,Nghệ An
+17254,Con Cuông,Con Cuong,commune,17,Nghệ An
+17263,Môn Sơn,Mon Son,commune,17,Nghệ An
+17266,Tân Kỳ,Tan Ky,commune,17,Nghệ An
+17272,Tân Phú,Tan Phu,commune,17,Nghệ An
+17278,Giai Xuân,Giai Xuan,commune,17,Nghệ An
+17284,Nghĩa Đồng,Nghia Dong,commune,17,Nghệ An
+17287,Tiên Đồng,Tien Dong,commune,17,Nghệ An
+17305,Tân An,Tan An,commune,17,Nghệ An
+17326,Nghĩa Hành,Nghia Hanh,commune,17,Nghệ An
+17329,Anh Sơn,Anh Son,commune,17,Nghệ An
+17335,Thành Bình Thọ,Thanh Binh Tho,commune,17,Nghệ An
+17344,Nhân Hoà,Nhan Hoa,commune,17,Nghệ An
+17357,Vĩnh Tường,Vinh Tuong,commune,17,Nghệ An
+17365,Anh Sơn Đông,Anh Son Dong,commune,17,Nghệ An
+17380,Yên Xuân,Yen Xuan,commune,17,Nghệ An
+17395,Hùng Châu,Hung Chau,commune,17,Nghệ An
+17416,Đức Châu,Duc Chau,commune,17,Nghệ An
+17419,Hải Châu,Hai Chau,commune,17,Nghệ An
+17443,Quảng Châu,Quang Chau,commune,17,Nghệ An
+17464,Diễn Châu,Dien Chau,commune,17,Nghệ An
+17476,Minh Châu,Minh Chau,commune,17,Nghệ An
+17479,An Châu,An Chau,commune,17,Nghệ An
+17488,Tân Châu,Tan Chau,commune,17,Nghệ An
+17506,Yên Thành,Yen Thanh,commune,17,Nghệ An
+17515,Bình Minh,Binh Minh,commune,17,Nghệ An
+17521,Quang Đồng,Quang Dong,commune,17,Nghệ An
+17524,Giai Lạc,Giai Lac,commune,17,Nghệ An
+17530,Đông Thành,Dong Thanh,commune,17,Nghệ An
+17560,Vân Du,Van Du,commune,17,Nghệ An
+17569,Quan Thành,Quan Thanh,commune,17,Nghệ An
+17605,Hợp Minh,Hop Minh,commune,17,Nghệ An
+17611,Vân Tụ,Van Tu,commune,17,Nghệ An
+17623,Bạch Ngọc,Bach Ngoc,commune,17,Nghệ An
+17641,Lương Sơn,Luong Son,commune,17,Nghệ An
+17662,Đô Lương,Do Luong,commune,17,Nghệ An
+17677,Văn Hiến,Van Hien,commune,17,Nghệ An
+17689,Thuần Trung,Thuan Trung,commune,17,Nghệ An
+17707,Bạch Hà,Bach Ha,commune,17,Nghệ An
+17713,Đại Đồng,Dai Dong,commune,17,Nghệ An
+17722,Hạnh Lâm,Hanh Lam,commune,17,Nghệ An
+17728,Cát Ngạn,Cat Ngan,commune,17,Nghệ An
+17743,Tam Đồng,Tam Dong,commune,17,Nghệ An
+17759,Sơn Lâm,Son Lam,commune,17,Nghệ An
+17770,Hoa Quân,Hoa Quan,commune,17,Nghệ An
+17779,Xuân Lâm,Xuan Lam,commune,17,Nghệ An
+17791,Kim Bảng,Kim Bang,commune,17,Nghệ An
+17818,Bích Hào,Bich Hao,commune,17,Nghệ An
+17827,Nghi Lộc,Nghi Loc,commune,17,Nghệ An
+17833,Hải Lộc,Hai Loc,commune,17,Nghệ An
+17842,Thần Lĩnh,Than Linh,commune,17,Nghệ An
+17854,Văn Kiều,Van Kieu,commune,17,Nghệ An
+17857,Phúc Lộc,Phuc Loc,commune,17,Nghệ An
+17866,Trung Lộc,Trung Loc,commune,17,Nghệ An
+17878,Đông Lộc,Dong Loc,commune,17,Nghệ An
+17920,Vinh Hưng,Vinh Hung,ward,17,Nghệ An
+17935,Nam Đàn,Nam Dan,commune,17,Nghệ An
+17944,Đại Huệ,Dai Hue,commune,17,Nghệ An
+17950,Vạn An,Van An,commune,17,Nghệ An
+17971,Kim Liên,Kim Lien,commune,17,Nghệ An
+17989,Thiên Nhẫn,Thien Nhan,commune,17,Nghệ An
+18001,Hưng Nguyên,Hung Nguyen,commune,17,Nghệ An
+18007,Yên Trung,Yen Trung,commune,17,Nghệ An
+18028,Hưng Nguyên Nam,Hung Nguyen Nam,commune,17,Nghệ An
+18040,Lam Thành,Lam Thanh,commune,17,Nghệ An
+18073,Thành Sen,Thanh Sen,ward,18,Hà Tĩnh
+18100,Trần Phú,Tran Phu,ward,18,Hà Tĩnh
+18115,Bắc Hồng Lĩnh,Bac Hong Linh,ward,18,Hà Tĩnh
+18118,Nam Hồng Lĩnh,Nam Hong Linh,ward,18,Hà Tĩnh
+18133,Hương Sơn,Huong Son,commune,18,Hà Tĩnh
+18160,Sơn Hồng,Son Hong,commune,18,Hà Tĩnh
+18163,Sơn Tiến,Son Tien,commune,18,Hà Tĩnh
+18172,Sơn Tây,Son Tay,commune,18,Hà Tĩnh
+18184,Sơn Giang,Son Giang,commune,18,Hà Tĩnh
+18196,Sơn Kim 1,Son Kim 1,commune,18,Hà Tĩnh
+18199,Sơn Kim 2,Son Kim 2,commune,18,Hà Tĩnh
+18202,Tứ Mỹ,Tu My,commune,18,Hà Tĩnh
+18223,Kim Hoa,Kim Hoa,commune,18,Hà Tĩnh
+18229,Đức Thọ,Duc Tho,commune,18,Hà Tĩnh
+18244,Đức Minh,Duc Minh,commune,18,Hà Tĩnh
+18262,Đức Quang,Duc Quang,commune,18,Hà Tĩnh
+18277,Đức Thịnh,Duc Thinh,commune,18,Hà Tĩnh
+18304,Đức Đồng,Duc Dong,commune,18,Hà Tĩnh
+18313,Vũ Quang,Vu Quang,commune,18,Hà Tĩnh
+18322,Mai Hoa,Mai Hoa,commune,18,Hà Tĩnh
+18328,Thượng Đức,Thuong Duc,commune,18,Hà Tĩnh
+18352,Nghi Xuân,Nghi Xuan,commune,18,Hà Tĩnh
+18364,Đan Hải,Dan Hai,commune,18,Hà Tĩnh
+18373,Tiên Điền,Tien Dien,commune,18,Hà Tĩnh
+18394,Cổ Đạm,Co Dam,commune,18,Hà Tĩnh
+18406,Can Lộc,Can Loc,commune,18,Hà Tĩnh
+18409,Hồng Lộc,Hong Loc,commune,18,Hà Tĩnh
+18418,Tùng Lộc,Tung Loc,commune,18,Hà Tĩnh
+18436,Trường Lưu,Truong Luu,commune,18,Hà Tĩnh
+18466,Gia Hanh,Gia Hanh,commune,18,Hà Tĩnh
+18481,Xuân Lộc,Xuan Loc,commune,18,Hà Tĩnh
+18484,Đồng Lộc,Dong Loc,commune,18,Hà Tĩnh
+18496,Hương Khê,Huong Khe,commune,18,Hà Tĩnh
+18502,Hà Linh,Ha Linh,commune,18,Hà Tĩnh
+18523,Hương Bình,Huong Binh,commune,18,Hà Tĩnh
+18532,Hương Phố,Huong Pho,commune,18,Hà Tĩnh
+18544,Hương Xuân,Huong Xuan,commune,18,Hà Tĩnh
+18547,Phúc Trạch,Phuc Trach,commune,18,Hà Tĩnh
+18550,Hương Đô,Huong Do,commune,18,Hà Tĩnh
+18562,Thạch Hà,Thach Ha,commune,18,Hà Tĩnh
+18568,Lộc Hà,Loc Ha,commune,18,Hà Tĩnh
+18583,Mai Phụ,Mai Phu,commune,18,Hà Tĩnh
+18586,Đông Kinh,Dong Kinh,commune,18,Hà Tĩnh
+18601,Việt Xuyên,Viet Xuyen,commune,18,Hà Tĩnh
+18604,Thạch Khê,Thach Khe,commune,18,Hà Tĩnh
+18619,Đồng Tiến,Dong Tien,commune,18,Hà Tĩnh
+18628,Thạch Lạc,Thach Lac,commune,18,Hà Tĩnh
+18634,Toàn Lưu,Toan Luu,commune,18,Hà Tĩnh
+18652,Hà Huy Tập,Ha Huy Tap,ward,18,Hà Tĩnh
+18667,Thạch Xuân,Thach Xuan,commune,18,Hà Tĩnh
+18673,Cẩm Xuyên,Cam Xuyen,commune,18,Hà Tĩnh
+18676,Thiên Cầm,Thien Cam,commune,18,Hà Tĩnh
+18682,Yên Hoà,Yen Hoa,commune,18,Hà Tĩnh
+18685,Cẩm Bình,Cam Binh,commune,18,Hà Tĩnh
+18736,Cẩm Hưng,Cam Hung,commune,18,Hà Tĩnh
+18739,Cẩm Duệ,Cam Due,commune,18,Hà Tĩnh
+18742,Cẩm Trung,Cam Trung,commune,18,Hà Tĩnh
+18748,Cẩm Lạc,Cam Lac,commune,18,Hà Tĩnh
+18754,Sông Trí,Song Tri,ward,18,Hà Tĩnh
+18766,Kỳ Xuân,Ky Xuan,commune,18,Hà Tĩnh
+18775,Kỳ Anh,Ky Anh,commune,18,Hà Tĩnh
+18781,Hải Ninh,Hai Ninh,ward,18,Hà Tĩnh
+18787,Kỳ Văn,Ky Van,commune,18,Hà Tĩnh
+18790,Kỳ Khang,Ky Khang,commune,18,Hà Tĩnh
+18814,Kỳ Hoa,Ky Hoa,commune,18,Hà Tĩnh
+18823,Vũng Áng,Vung Ang,ward,18,Hà Tĩnh
+18832,Hoành Sơn,Hoanh Son,ward,18,Hà Tĩnh
+18838,Kỳ Lạc,Ky Lac,commune,18,Hà Tĩnh
+18844,Kỳ Thượng,Ky Thuong,commune,18,Hà Tĩnh
+18859,Đồng Thuận,Dong Thuan,ward,19,Quảng Trị
+18871,Đồng Sơn,Dong Son,ward,19,Quảng Trị
+18880,Đồng Hới,Dong Hoi,ward,19,Quảng Trị
+18901,Minh Hoá,Minh Hoa,commune,19,Quảng Trị
+18904,Dân Hoá,Dan Hoa,commune,19,Quảng Trị
+18919,Tân Thành,Tan Thanh,commune,19,Quảng Trị
+18922,Kim Điền,Kim Dien,commune,19,Quảng Trị
+18943,Kim Phú,Kim Phu,commune,19,Quảng Trị
+18949,Đồng Lê,Dong Le,commune,19,Quảng Trị
+18952,Tuyên Sơn,Tuyen Son,commune,19,Quảng Trị
+18958,Tuyên Lâm,Tuyen Lam,commune,19,Quảng Trị
+18985,Tuyên Phú,Tuyen Phu,commune,19,Quảng Trị
+18991,Tuyên Bình,Tuyen Binh,commune,19,Quảng Trị
+18997,Tuyên Hoá,Tuyen Hoa,commune,19,Quảng Trị
+19009,Ba Đồn,Ba Don,ward,19,Quảng Trị
+19021,Phú Trạch,Phu Trach,commune,19,Quảng Trị
+19030,Trung Thuần,Trung Thuan,commune,19,Quảng Trị
+19033,Hoà Trạch,Hoa Trach,commune,19,Quảng Trị
+19051,Tân Gianh,Tan Gianh,commune,19,Quảng Trị
+19057,Quảng Trạch,Quang Trach,commune,19,Quảng Trị
+19066,Bắc Gianh,Bac Gianh,ward,19,Quảng Trị
+19075,Nam Ba Đồn,Nam Ba Don,commune,19,Quảng Trị
+19093,Nam Gianh,Nam Gianh,commune,19,Quảng Trị
+19111,Hoàn Lão,Hoan Lao,commune,19,Quảng Trị
+19126,Bắc Trạch,Bac Trach,commune,19,Quảng Trị
+19138,Phong Nha,Phong Nha,commune,19,Quảng Trị
+19141,Bố Trạch,Bo Trach,commune,19,Quảng Trị
+19147,Thượng Trạch,Thuong Trach,commune,19,Quảng Trị
+19159,Đông Trạch,Dong Trach,commune,19,Quảng Trị
+19198,Nam Trạch,Nam Trach,commune,19,Quảng Trị
+19204,Trường Sơn,Truong Son,commune,19,Quảng Trị
+19207,Quảng Ninh,Quang Ninh,commune,19,Quảng Trị
+19225,Ninh Châu,Ninh Chau,commune,19,Quảng Trị
+19237,Trường Ninh,Truong Ninh,commune,19,Quảng Trị
+19246,Lệ Ninh,Le Ninh,commune,19,Quảng Trị
+19249,Lệ Thuỷ,Le Thuy,commune,19,Quảng Trị
+19255,Cam Hồng,Cam Hong,commune,19,Quảng Trị
+19288,Sen Ngư,Sen Ngu,commune,19,Quảng Trị
+19291,Tân Mỹ,Tan My,commune,19,Quảng Trị
+19309,Trường Phú,Truong Phu,commune,19,Quảng Trị
+19318,Kim Ngân,Kim Ngan,commune,19,Quảng Trị
+19333,Đông Hà,Dong Ha,ward,19,Quảng Trị
+19351,Nam Đông Hà,Nam Dong Ha,ward,19,Quảng Trị
+19360,Quảng Trị,Quang Tri,ward,19,Quảng Trị
+19363,Vĩnh Linh,Vinh Linh,commune,19,Quảng Trị
+19366,Bến Quan,Ben Quan,commune,19,Quảng Trị
+19372,Vĩnh Hoàng,Vinh Hoang,commune,19,Quảng Trị
+19405,Vĩnh Thuỷ,Vinh Thuy,commune,19,Quảng Trị
+19414,Cửa Tùng,Cua Tung,commune,19,Quảng Trị
+19429,Khe Sanh,Khe Sanh,commune,19,Quảng Trị
+19432,Lao Bảo,Lao Bao,commune,19,Quảng Trị
+19435,Hướng Lập,Huong Lap,commune,19,Quảng Trị
+19441,Hướng Phùng,Huong Phung,commune,19,Quảng Trị
+19462,Tân Lập,Tan Lap,commune,19,Quảng Trị
+19483,A Dơi,A Doi,commune,19,Quảng Trị
+19489,Lìa,Lia,commune,19,Quảng Trị
+19495,Gio Linh,Gio Linh,commune,19,Quảng Trị
+19496,Cửa Việt,Cua Viet,commune,19,Quảng Trị
+19501,Bến Hải,Ben Hai,commune,19,Quảng Trị
+19537,Cồn Tiên,Con Tien,commune,19,Quảng Trị
+19555,Hướng Hiệp,Huong Hiep,commune,19,Quảng Trị
+19564,Đakrông,Dakrong,commune,19,Quảng Trị
+19567,Ba Lòng,Ba Long,commune,19,Quảng Trị
+19588,Tà Rụt,Ta Rut,commune,19,Quảng Trị
+19594,La Lay,La Lay,commune,19,Quảng Trị
+19597,Cam Lộ,Cam Lo,commune,19,Quảng Trị
+19603,Hiếu Giang,Hieu Giang,commune,19,Quảng Trị
+19624,Triệu Phong,Trieu Phong,commune,19,Quảng Trị
+19639,Nam Cửa Việt,Nam Cua Viet,commune,19,Quảng Trị
+19645,Triệu Bình,Trieu Binh,commune,19,Quảng Trị
+19654,Triệu Cơ,Trieu Co,commune,19,Quảng Trị
+19669,Ái Tử,Ai Tu,commune,19,Quảng Trị
+19681,Diên Sanh,Dien Sanh,commune,19,Quảng Trị
+19699,Vĩnh Định,Vinh Dinh,commune,19,Quảng Trị
+19702,Hải Lăng,Hai Lang,commune,19,Quảng Trị
+19735,Nam Hải Lăng,Nam Hai Lang,commune,19,Quảng Trị
+19741,Mỹ Thuỷ,My Thuy,commune,19,Quảng Trị
+19742,Cồn Cỏ,Con Co,special zone,19,Quảng Trị
+19753,Phú Xuân,Phu Xuan,ward,20,Huế
+19774,Kim Long,Kim Long,ward,20,Huế
+19777,Vỹ Dạ,Vy Da,ward,20,Huế
+19789,Thuận Hoá,Thuan Hoa,ward,20,Huế
+19804,Hương An,Huong An,ward,20,Huế
+19813,Thuỷ Xuân,Thuy Xuan,ward,20,Huế
+19815,An Cựu,An Cuu,ward,20,Huế
+19819,Phong Điền,Phong Dien,ward,20,Huế
+19828,Phong Phú,Phong Phu,ward,20,Huế
+19831,Phong Dinh,Phong Dinh,ward,20,Huế
+19858,Phong Thái,Phong Thai,ward,20,Huế
+19867,Quảng Điền,Quang Dien,commune,20,Huế
+19873,Phong Quảng,Phong Quang,ward,20,Huế
+19885,Đan Điền,Dan Dien,commune,20,Huế
+19900,Thuận An,Thuan An,ward,20,Huế
+19909,Dương Nỗ,Duong No,ward,20,Huế
+19918,Phú Hồ,Phu Ho,commune,20,Huế
+19930,Mỹ Thượng,My Thuong,ward,20,Huế
+19942,Phú Vang,Phu Vang,commune,20,Huế
+19945,Phú Vinh,Phu Vinh,commune,20,Huế
+19960,Phú Bài,Phu Bai,ward,20,Huế
+19969,Thanh Thuỷ,Thanh Thuy,ward,20,Huế
+19975,Hương Thuỷ,Huong Thuy,ward,20,Huế
+19996,Hương Trà,Huong Tra,ward,20,Huế
+20014,Hoá Châu,Hoa Chau,ward,20,Huế
+20017,Kim Trà,Kim Tra,ward,20,Huế
+20035,Bình Điền,Binh Dien,commune,20,Huế
+20044,A Lưới 2,A Luoi 2,commune,20,Huế
+20050,A Lưới 5,A Luoi 5,commune,20,Huế
+20056,A Lưới 1,A Luoi 1,commune,20,Huế
+20071,A Lưới 3,A Luoi 3,commune,20,Huế
+20101,A Lưới 4,A Luoi 4,commune,20,Huế
+20107,Phú Lộc,Phu Loc,commune,20,Huế
+20122,Vinh Lộc,Vinh Loc,commune,20,Huế
+20131,Hưng Lộc,Hung Loc,commune,20,Huế
+20137,Chân Mây - Lăng Cô,Chan May - Lang Co,commune,20,Huế
+20140,Lộc An,Loc An,commune,20,Huế
+20161,Khe Tre,Khe Tre,commune,20,Huế
+20179,Nam Đông,Nam Dong,commune,20,Huế
+20182,Long Quảng,Long Quang,commune,20,Huế
+20194,Hải Vân,Hai Van,ward,21,Đà Nẵng
+20197,Liên Chiểu,Lien Chieu,ward,21,Đà Nẵng
+20200,Hoà Khánh,Hoa Khanh,ward,21,Đà Nẵng
+20209,Thanh Khê,Thanh Khe,ward,21,Đà Nẵng
+20242,Hải Châu,Hai Chau,ward,21,Đà Nẵng
+20257,Hoà Cường,Hoa Cuong,ward,21,Đà Nẵng
+20260,Cẩm Lệ,Cam Le,ward,21,Đà Nẵng
+20263,Sơn Trà,Son Tra,ward,21,Đà Nẵng
+20275,An Hải,An Hai,ward,21,Đà Nẵng
+20285,Ngũ Hành Sơn,Ngu Hanh Son,ward,21,Đà Nẵng
+20305,An Khê,An Khe,ward,21,Đà Nẵng
+20308,Bà Nà,Ba Na,commune,21,Đà Nẵng
+20314,Hoà Xuân,Hoa Xuan,ward,21,Đà Nẵng
+20320,Hoà Vang,Hoa Vang,commune,21,Đà Nẵng
+20332,Hoà Tiến,Hoa Tien,commune,21,Đà Nẵng
+20333,Hoàng Sa,Hoang Sa,special zone,21,Đà Nẵng
+20335,Bàn Thạch,Ban Thach,ward,21,Đà Nẵng
+20341,Tam Kỳ,Tam Ky,ward,21,Đà Nẵng
+20350,Hương Trà,Huong Tra,ward,21,Đà Nẵng
+20356,Quảng Phú,Quang Phu,ward,21,Đà Nẵng
+20364,Chiên Đàn,Chien Dan,commune,21,Đà Nẵng
+20380,Tây Hồ,Tay Ho,commune,21,Đà Nẵng
+20392,Phú Ninh,Phu Ninh,commune,21,Đà Nẵng
+20401,Hội An Tây,Hoi An Tay,ward,21,Đà Nẵng
+20410,Hội An,Hoi An,ward,21,Đà Nẵng
+20413,Hội An Đông,Hoi An Dong,ward,21,Đà Nẵng
+20434,Tân Hiệp,Tan Hiep,commune,21,Đà Nẵng
+20443,Hùng Sơn,Hung Son,commune,21,Đà Nẵng
+20455,Tây Giang,Tay Giang,commune,21,Đà Nẵng
+20458,Avương,Avuong,commune,21,Đà Nẵng
+20467,Đông Giang,Dong Giang,commune,21,Đà Nẵng
+20476,Sông Kôn,Song Kon,commune,21,Đà Nẵng
+20485,Sông Vàng,Song Vang,commune,21,Đà Nẵng
+20494,Bến Hiên,Ben Hien,commune,21,Đà Nẵng
+20500,Đại Lộc,Dai Loc,commune,21,Đà Nẵng
+20506,Thượng Đức,Thuong Duc,commune,21,Đà Nẵng
+20515,Hà Nha,Ha Nha,commune,21,Đà Nẵng
+20539,Vu Gia,Vu Gia,commune,21,Đà Nẵng
+20542,Phú Thuận,Phu Thuan,commune,21,Đà Nẵng
+20551,Điện Bàn,Dien Ban,ward,21,Đà Nẵng
+20557,Điện Bàn Bắc,Dien Ban Bac,ward,21,Đà Nẵng
+20569,Điện Bàn Tây,Dien Ban Tay,commune,21,Đà Nẵng
+20575,An Thắng,An Thang,ward,21,Đà Nẵng
+20579,Điện Bàn Đông,Dien Ban Dong,ward,21,Đà Nẵng
+20587,Gò Nổi,Go Noi,commune,21,Đà Nẵng
+20599,Nam Phước,Nam Phuoc,commune,21,Đà Nẵng
+20611,Thu Bồn,Thu Bon,commune,21,Đà Nẵng
+20623,Duy Xuyên,Duy Xuyen,commune,21,Đà Nẵng
+20635,Duy Nghĩa,Duy Nghia,commune,21,Đà Nẵng
+20641,Quế Sơn,Que Son,commune,21,Đà Nẵng
+20650,Xuân Phú,Xuan Phu,commune,21,Đà Nẵng
+20656,Nông Sơn,Nong Son,commune,21,Đà Nẵng
+20662,Quế Sơn Trung,Que Son Trung,commune,21,Đà Nẵng
+20669,Quế Phước,Que Phuoc,commune,21,Đà Nẵng
+20695,Thạnh Mỹ,Thanh My,commune,21,Đà Nẵng
+20698,La Êê,La Ee,commune,21,Đà Nẵng
+20704,La Dêê,La Dee,commune,21,Đà Nẵng
+20707,Nam Giang,Nam Giang,commune,21,Đà Nẵng
+20710,Bến Giằng,Ben Giang,commune,21,Đà Nẵng
+20716,Đắc Pring,Dac Pring,commune,21,Đà Nẵng
+20722,Khâm Đức,Kham Duc,commune,21,Đà Nẵng
+20728,Phước Hiệp,Phuoc Hiep,commune,21,Đà Nẵng
+20734,Phước Năng,Phuoc Nang,commune,21,Đà Nẵng
+20740,Phước Chánh,Phuoc Chanh,commune,21,Đà Nẵng
+20752,Phước Thành,Phuoc Thanh,commune,21,Đà Nẵng
+20767,Việt An,Viet An,commune,21,Đà Nẵng
+20770,Phước Trà,Phuoc Tra,commune,21,Đà Nẵng
+20779,Hiệp Đức,Hiep Duc,commune,21,Đà Nẵng
+20791,Thăng Bình,Thang Binh,commune,21,Đà Nẵng
+20794,Thăng An,Thang An,commune,21,Đà Nẵng
+20818,Đồng Dương,Dong Duong,commune,21,Đà Nẵng
+20827,Thăng Phú,Thang Phu,commune,21,Đà Nẵng
+20836,Thăng Trường,Thang Truong,commune,21,Đà Nẵng
+20848,Thăng Điền,Thang Dien,commune,21,Đà Nẵng
+20854,Tiên Phước,Tien Phuoc,commune,21,Đà Nẵng
+20857,Sơn Cẩm Hà,Son Cam Ha,commune,21,Đà Nẵng
+20875,Lãnh Ngọc,Lanh Ngoc,commune,21,Đà Nẵng
+20878,Thạnh Bình,Thanh Binh,commune,21,Đà Nẵng
+20900,Trà My,Tra My,commune,21,Đà Nẵng
+20908,Trà Liên,Tra Lien,commune,21,Đà Nẵng
+20920,Trà Đốc,Tra Doc,commune,21,Đà Nẵng
+20923,Trà Tân,Tra Tan,commune,21,Đà Nẵng
+20929,Trà Giáp,Tra Giap,commune,21,Đà Nẵng
+20938,Trà Leng,Tra Leng,commune,21,Đà Nẵng
+20941,Trà Tập,Tra Tap,commune,21,Đà Nẵng
+20944,Nam Trà My,Nam Tra My,commune,21,Đà Nẵng
+20950,Trà Linh,Tra Linh,commune,21,Đà Nẵng
+20959,Trà Vân,Tra Van,commune,21,Đà Nẵng
+20965,Núi Thành,Nui Thanh,commune,21,Đà Nẵng
+20971,Tam Xuân,Tam Xuan,commune,21,Đà Nẵng
+20977,Đức Phú,Duc Phu,commune,21,Đà Nẵng
+20984,Tam Anh,Tam Anh,commune,21,Đà Nẵng
+20992,Tam Hải,Tam Hai,commune,21,Đà Nẵng
+21004,Tam Mỹ,Tam My,commune,21,Đà Nẵng
+21025,Cẩm Thành,Cam Thanh,ward,22,Quảng Ngãi
+21028,Nghĩa Lộ,Nghia Lo,ward,22,Quảng Ngãi
+21034,An Phú,An Phu,commune,22,Quảng Ngãi
+21040,Bình Sơn,Binh Son,commune,22,Quảng Ngãi
+21061,Vạn Tường,Van Tuong,commune,22,Quảng Ngãi
+21085,Bình Minh,Binh Minh,commune,22,Quảng Ngãi
+21100,Bình Chương,Binh Chuong,commune,22,Quảng Ngãi
+21109,Đông Sơn,Dong Son,commune,22,Quảng Ngãi
+21115,Trà Bồng,Tra Bong,commune,22,Quảng Ngãi
+21124,Thanh Bồng,Thanh Bong,commune,22,Quảng Ngãi
+21127,Đông Trà Bồng,Dong Tra Bong,commune,22,Quảng Ngãi
+21136,Cà Đam,Ca Dam,commune,22,Quảng Ngãi
+21154,Tây Trà,Tay Tra,commune,22,Quảng Ngãi
+21157,Tây Trà Bồng,Tay Tra Bong,commune,22,Quảng Ngãi
+21172,Trương Quang Trọng,Truong Quang Trong,ward,22,Quảng Ngãi
+21181,Thọ Phong,Tho Phong,commune,22,Quảng Ngãi
+21196,Trường Giang,Truong Giang,commune,22,Quảng Ngãi
+21205,Ba Gia,Ba Gia,commune,22,Quảng Ngãi
+21211,Tịnh Khê,Tinh Khe,commune,22,Quảng Ngãi
+21220,Sơn Tịnh,Son Tinh,commune,22,Quảng Ngãi
+21235,Tư Nghĩa,Tu Nghia,commune,22,Quảng Ngãi
+21238,Vệ Giang,Ve Giang,commune,22,Quảng Ngãi
+21244,Trà Giang,Tra Giang,commune,22,Quảng Ngãi
+21250,Nghĩa Giang,Nghia Giang,commune,22,Quảng Ngãi
+21289,Sơn Hà,Son Ha,commune,22,Quảng Ngãi
+21292,Sơn Hạ,Son Ha,commune,22,Quảng Ngãi
+21307,Sơn Linh,Son Linh,commune,22,Quảng Ngãi
+21319,Sơn Thuỷ,Son Thuy,commune,22,Quảng Ngãi
+21325,Sơn Kỳ,Son Ky,commune,22,Quảng Ngãi
+21334,Sơn Tây Thượng,Son Tay Thuong,commune,22,Quảng Ngãi
+21340,Sơn Tây,Son Tay,commune,22,Quảng Ngãi
+21343,Sơn Tây Hạ,Son Tay Ha,commune,22,Quảng Ngãi
+21349,Sơn Mai,Son Mai,commune,22,Quảng Ngãi
+21361,Minh Long,Minh Long,commune,22,Quảng Ngãi
+21364,Nghĩa Hành,Nghia Hanh,commune,22,Quảng Ngãi
+21370,Phước Giang,Phuoc Giang,commune,22,Quảng Ngãi
+21385,Đình Cương,Dinh Cuong,commune,22,Quảng Ngãi
+21388,Thiện Tín,Thien Tin,commune,22,Quảng Ngãi
+21400,Mộ Đức,Mo Duc,commune,22,Quảng Ngãi
+21409,Long Phụng,Long Phung,commune,22,Quảng Ngãi
+21421,Mỏ Cày,Mo Cay,commune,22,Quảng Ngãi
+21433,Lân Phong,Lan Phong,commune,22,Quảng Ngãi
+21439,Đức Phổ,Duc Pho,ward,22,Quảng Ngãi
+21451,Trà Câu,Tra Cau,ward,22,Quảng Ngãi
+21457,Nguyễn Nghiêm,Nguyen Nghiem,commune,22,Quảng Ngãi
+21472,Khánh Cường,Khanh Cuong,commune,22,Quảng Ngãi
+21478,Sa Huỳnh,Sa Huynh,ward,22,Quảng Ngãi
+21484,Ba Tơ,Ba To,commune,22,Quảng Ngãi
+21490,Ba Vinh,Ba Vinh,commune,22,Quảng Ngãi
+21496,Ba Động,Ba Dong,commune,22,Quảng Ngãi
+21499,Ba Dinh,Ba Dinh,commune,22,Quảng Ngãi
+21520,Đặng Thuỳ Trâm,Dang Thuy Tram,commune,22,Quảng Ngãi
+21523,Ba Tô,Ba To,commune,22,Quảng Ngãi
+21529,Ba Vì,Ba Vi,commune,22,Quảng Ngãi
+21538,Ba Xa,Ba Xa,commune,22,Quảng Ngãi
+21548,Lý Sơn,Ly Son,special zone,22,Quảng Ngãi
+21553,Quy Nhơn Bắc,Quy Nhon Bac,ward,24,Gia Lai
+21583,Quy Nhơn,Quy Nhon,ward,24,Gia Lai
+21589,Quy Nhơn Tây,Quy Nhon Tay,ward,24,Gia Lai
+21592,Quy Nhơn Nam,Quy Nhon Nam,ward,24,Gia Lai
+21601,Quy Nhơn Đông,Quy Nhon Dong,ward,24,Gia Lai
+21607,Nhơn Châu,Nhon Chau,commune,24,Gia Lai
+21609,An Lão,An Lao,commune,24,Gia Lai
+21616,An Vinh,An Vinh,commune,24,Gia Lai
+21622,An Toàn,An Toan,commune,24,Gia Lai
+21628,An Hoà,An Hoa,commune,24,Gia Lai
+21637,Tam Quan,Tam Quan,ward,24,Gia Lai
+21640,Bồng Sơn,Bong Son,ward,24,Gia Lai
+21655,Hoài Nhơn Bắc,Hoai Nhon Bac,ward,24,Gia Lai
+21661,Hoài Nhơn Tây,Hoai Nhon Tay,ward,24,Gia Lai
+21664,Hoài Nhơn,Hoai Nhon,ward,24,Gia Lai
+21670,Hoài Nhơn Đông,Hoai Nhon Dong,ward,24,Gia Lai
+21673,Hoài Nhơn Nam,Hoai Nhon Nam,ward,24,Gia Lai
+21688,Hoài Ân,Hoai An,commune,24,Gia Lai
+21697,Ân Hảo,An Hao,commune,24,Gia Lai
+21703,Vạn Đức,Van Duc,commune,24,Gia Lai
+21715,Ân Tường,An Tuong,commune,24,Gia Lai
+21727,Kim Sơn,Kim Son,commune,24,Gia Lai
+21730,Phù Mỹ,Phu My,commune,24,Gia Lai
+21733,Bình Dương,Binh Duong,commune,24,Gia Lai
+21739,Phù Mỹ Bắc,Phu My Bac,commune,24,Gia Lai
+21751,Phù Mỹ Đông,Phu My Dong,commune,24,Gia Lai
+21757,Phù Mỹ Tây,Phu My Tay,commune,24,Gia Lai
+21769,An Lương,An Luong,commune,24,Gia Lai
+21775,Phù Mỹ Nam,Phu My Nam,commune,24,Gia Lai
+21786,Vĩnh Thạnh,Vinh Thanh,commune,24,Gia Lai
+21787,Vĩnh Sơn,Vinh Son,commune,24,Gia Lai
+21796,Vĩnh Thịnh,Vinh Thinh,commune,24,Gia Lai
+21805,Vĩnh Quang,Vinh Quang,commune,24,Gia Lai
+21808,Tây Sơn,Tay Son,commune,24,Gia Lai
+21817,Bình Hiệp,Binh Hiep,commune,24,Gia Lai
+21820,Bình Khê,Binh Khe,commune,24,Gia Lai
+21829,Bình An,Binh An,commune,24,Gia Lai
+21835,Bình Phú,Binh Phu,commune,24,Gia Lai
+21853,Phù Cát,Phu Cat,commune,24,Gia Lai
+21859,Đề Gi,De Gi,commune,24,Gia Lai
+21868,Hội Sơn,Hoi Son,commune,24,Gia Lai
+21871,Hoà Hội,Hoa Hoi,commune,24,Gia Lai
+21880,Cát Tiến,Cat Tien,commune,24,Gia Lai
+21892,Xuân An,Xuan An,commune,24,Gia Lai
+21901,Ngô Mây,Ngo May,commune,24,Gia Lai
+21907,Bình Định,Binh Dinh,ward,24,Gia Lai
+21910,An Nhơn,An Nhon,ward,24,Gia Lai
+21925,An Nhơn Bắc,An Nhon Bac,ward,24,Gia Lai
+21934,An Nhơn Đông,An Nhon Dong,ward,24,Gia Lai
+21940,An Nhơn Tây,An Nhon Tay,commune,24,Gia Lai
+21943,An Nhơn Nam,An Nhon Nam,ward,24,Gia Lai
+21952,Tuy Phước,Tuy Phuoc,commune,24,Gia Lai
+21964,Tuy Phước Bắc,Tuy Phuoc Bac,commune,24,Gia Lai
+21970,Tuy Phước Đông,Tuy Phuoc Dong,commune,24,Gia Lai
+21985,Tuy Phước Tây,Tuy Phuoc Tay,commune,24,Gia Lai
+21994,Vân Canh,Van Canh,commune,24,Gia Lai
+21997,Canh Liên,Canh Lien,commune,24,Gia Lai
+22006,Canh Vinh,Canh Vinh,commune,24,Gia Lai
+22015,Tuy Hoà,Tuy Hoa,ward,25,Đắk Lắk
+22045,Bình Kiến,Binh Kien,ward,25,Đắk Lắk
+22051,Sông Cầu,Song Cau,ward,25,Đắk Lắk
+22057,Xuân Lộc,Xuan Loc,commune,25,Đắk Lắk
+22060,Xuân Cảnh,Xuan Canh,commune,25,Đắk Lắk
+22075,Xuân Thọ,Xuan Tho,commune,25,Đắk Lắk
+22076,Xuân Đài,Xuan Dai,ward,25,Đắk Lắk
+22081,Đồng Xuân,Dong Xuan,commune,25,Đắk Lắk
+22090,Xuân Lãnh,Xuan Lanh,commune,25,Đắk Lắk
+22096,Phú Mỡ,Phu Mo,commune,25,Đắk Lắk
+22111,Xuân Phước,Xuan Phuoc,commune,25,Đắk Lắk
+22114,Tuy An Bắc,Tuy An Bac,commune,25,Đắk Lắk
+22120,Tuy An Đông,Tuy An Dong,commune,25,Đắk Lắk
+22132,Tuy An Tây,Tuy An Tay,commune,25,Đắk Lắk
+22147,Ô Loan,O Loan,commune,25,Đắk Lắk
+22153,Tuy An Nam,Tuy An Nam,commune,25,Đắk Lắk
+22165,Sơn Hoà,Son Hoa,commune,25,Đắk Lắk
+22171,Tây Sơn,Tay Son,commune,25,Đắk Lắk
+22177,Vân Hoà,Van Hoa,commune,25,Đắk Lắk
+22192,Suối Trai,Suoi Trai,commune,25,Đắk Lắk
+22207,Sông Hinh,Song Hinh,commune,25,Đắk Lắk
+22222,Đức Bình,Duc Binh,commune,25,Đắk Lắk
+22225,Ea Bá,Ea Ba,commune,25,Đắk Lắk
+22237,Ea Ly,Ea Ly,commune,25,Đắk Lắk
+22240,Phú Yên,Phu Yen,ward,25,Đắk Lắk
+22250,Sơn Thành,Son Thanh,commune,25,Đắk Lắk
+22255,Tây Hoà,Tay Hoa,commune,25,Đắk Lắk
+22258,Đông Hoà,Dong Hoa,ward,25,Đắk Lắk
+22261,Hoà Hiệp,Hoa Hiep,ward,25,Đắk Lắk
+22276,Hoà Thịnh,Hoa Thinh,commune,25,Đắk Lắk
+22285,Hoà Mỹ,Hoa My,commune,25,Đắk Lắk
+22291,Hoà Xuân,Hoa Xuan,commune,25,Đắk Lắk
+22303,Phú Hoà 2,Phu Hoa 2,commune,25,Đắk Lắk
+22319,Phú Hoà 1,Phu Hoa 1,commune,25,Đắk Lắk
+22333,Bắc Nha Trang,Bac Nha Trang,ward,23,Khánh Hòa
+22366,Nha Trang,Nha Trang,ward,23,Khánh Hòa
+22390,Tây Nha Trang,Tay Nha Trang,ward,23,Khánh Hòa
+22402,Nam Nha Trang,Nam Nha Trang,ward,23,Khánh Hòa
+22411,Bắc Cam Ranh,Bac Cam Ranh,ward,23,Khánh Hòa
+22420,Cam Ranh,Cam Ranh,ward,23,Khánh Hòa
+22423,Ba Ngòi,Ba Ngoi,ward,23,Khánh Hòa
+22432,Cam Linh,Cam Linh,ward,23,Khánh Hòa
+22435,Cam Hiệp,Cam Hiep,commune,23,Khánh Hòa
+22453,Cam Lâm,Cam Lam,commune,23,Khánh Hòa
+22465,Cam An,Cam An,commune,23,Khánh Hòa
+22480,Nam Cam Ranh,Nam Cam Ranh,commune,23,Khánh Hòa
+22489,Vạn Ninh,Van Ninh,commune,23,Khánh Hòa
+22498,Tu Bông,Tu Bong,commune,23,Khánh Hòa
+22504,Đại Lãnh,Dai Lanh,commune,23,Khánh Hòa
+22516,Vạn Thắng,Van Thang,commune,23,Khánh Hòa
+22525,Vạn Hưng,Van Hung,commune,23,Khánh Hòa
+22528,Ninh Hoà,Ninh Hoa,ward,23,Khánh Hòa
+22546,Bắc Ninh Hoà,Bac Ninh Hoa,commune,23,Khánh Hòa
+22552,Tây Ninh Hoà,Tay Ninh Hoa,commune,23,Khánh Hòa
+22558,Hoà Trí,Hoa Tri,commune,23,Khánh Hòa
+22561,Đông Ninh Hoà,Dong Ninh Hoa,ward,23,Khánh Hòa
+22576,Tân Định,Tan Dinh,commune,23,Khánh Hòa
+22591,Hoà Thắng,Hoa Thang,ward,23,Khánh Hòa
+22597,Nam Ninh Hoà,Nam Ninh Hoa,commune,23,Khánh Hòa
+22609,Khánh Vĩnh,Khanh Vinh,commune,23,Khánh Hòa
+22612,Trung Khánh Vĩnh,Trung Khanh Vinh,commune,23,Khánh Hòa
+22615,Bắc Khánh Vĩnh,Bac Khanh Vinh,commune,23,Khánh Hòa
+22624,Tây Khánh Vĩnh,Tay Khanh Vinh,commune,23,Khánh Hòa
+22648,Nam Khánh Vĩnh,Nam Khanh Vinh,commune,23,Khánh Hòa
+22651,Diên Khánh,Dien Khanh,commune,23,Khánh Hòa
+22657,Diên Điền,Dien Dien,commune,23,Khánh Hòa
+22660,Diên Lâm,Dien Lam,commune,23,Khánh Hòa
+22672,Diên Thọ,Dien Tho,commune,23,Khánh Hòa
+22678,Diên Lạc,Dien Lac,commune,23,Khánh Hòa
+22702,Suối Hiệp,Suoi Hiep,commune,23,Khánh Hòa
+22708,Suối Dầu,Suoi Dau,commune,23,Khánh Hòa
+22714,Khánh Sơn,Khanh Son,commune,23,Khánh Hòa
+22720,Tây Khánh Sơn,Tay Khanh Son,commune,23,Khánh Hòa
+22732,Đông Khánh Sơn,Dong Khanh Son,commune,23,Khánh Hòa
+22736,Trường Sa,Truong Sa,special zone,23,Khánh Hòa
+22738,Đô Vinh,Do Vinh,ward,23,Khánh Hòa
+22741,Bảo An,Bao An,ward,23,Khánh Hòa
+22759,Phan Rang,Phan Rang,ward,23,Khánh Hòa
+22780,Đông Hải,Dong Hai,ward,23,Khánh Hòa
+22786,Bác Ái Tây,Bac Ai Tay,commune,23,Khánh Hòa
+22795,Bác Ái,Bac Ai,commune,23,Khánh Hòa
+22801,Bác Ái Đông,Bac Ai Dong,commune,23,Khánh Hòa
+22810,Ninh Sơn,Ninh Son,commune,23,Khánh Hòa
+22813,Lâm Sơn,Lam Son,commune,23,Khánh Hòa
+22822,Mỹ Sơn,My Son,commune,23,Khánh Hòa
+22828,Anh Dũng,Anh Dung,commune,23,Khánh Hòa
+22834,Ninh Chử,Ninh Chu,ward,23,Khánh Hòa
+22840,Công Hải,Cong Hai,commune,23,Khánh Hòa
+22846,Vĩnh Hải,Vinh Hai,commune,23,Khánh Hòa
+22849,Thuận Bắc,Thuan Bac,commune,23,Khánh Hòa
+22852,Ninh Hải,Ninh Hai,commune,23,Khánh Hòa
+22861,Xuân Hải,Xuan Hai,commune,23,Khánh Hòa
+22870,Ninh Phước,Ninh Phuoc,commune,23,Khánh Hòa
+22873,Phước Hậu,Phuoc Hau,commune,23,Khánh Hòa
+22888,Phước Dinh,Phuoc Dinh,commune,23,Khánh Hòa
+22891,Phước Hữu,Phuoc Huu,commune,23,Khánh Hòa
+22897,Thuận Nam,Thuan Nam,commune,23,Khánh Hòa
+22900,Phước Hà,Phuoc Ha,commune,23,Khánh Hòa
+22909,Cà Ná,Ca Na,commune,23,Khánh Hòa
+22918,Mũi Né,Mui Ne,ward,26,Lâm Đồng
+22924,Phú Thuỷ,Phu Thuy,ward,26,Lâm Đồng
+22933,Hàm Thắng,Ham Thang,ward,26,Lâm Đồng
+22945,Phan Thiết,Phan Thiet,ward,26,Lâm Đồng
+22954,Tiến Thành,Tien Thanh,ward,26,Lâm Đồng
+22960,Bình Thuận,Binh Thuan,ward,26,Lâm Đồng
+22963,Tuyên Quang,Tuyen Quang,commune,26,Lâm Đồng
+22969,Liên Hương,Lien Huong,commune,26,Lâm Đồng
+22972,Phan Rí Cửa,Phan Ri Cua,commune,26,Lâm Đồng
+22978,Tuy Phong,Tuy Phong,commune,26,Lâm Đồng
+22981,Vĩnh Hảo,Vinh Hao,commune,26,Lâm Đồng
+23005,Bắc Bình,Bac Binh,commune,26,Lâm Đồng
+23008,Phan Sơn,Phan Son,commune,26,Lâm Đồng
+23020,Hải Ninh,Hai Ninh,commune,26,Lâm Đồng
+23023,Sông Luỹ,Song Luy,commune,26,Lâm Đồng
+23032,Lương Sơn,Luong Son,commune,26,Lâm Đồng
+23041,Hồng Thái,Hong Thai,commune,26,Lâm Đồng
+23053,Hoà Thắng,Hoa Thang,commune,26,Lâm Đồng
+23059,Hàm Thuận,Ham Thuan,commune,26,Lâm Đồng
+23065,La Dạ,La Da,commune,26,Lâm Đồng
+23074,Đông Giang,Dong Giang,commune,26,Lâm Đồng
+23086,Hồng Sơn,Hong Son,commune,26,Lâm Đồng
+23089,Hàm Thuận Bắc,Ham Thuan Bac,commune,26,Lâm Đồng
+23095,Hàm Liêm,Ham Liem,commune,26,Lâm Đồng
+23110,Hàm Thuận Nam,Ham Thuan Nam,commune,26,Lâm Đồng
+23122,Hàm Thạnh,Ham Thanh,commune,26,Lâm Đồng
+23128,Hàm Kiệm,Ham Kiem,commune,26,Lâm Đồng
+23134,Tân Lập,Tan Lap,commune,26,Lâm Đồng
+23143,Tân Thành,Tan Thanh,commune,26,Lâm Đồng
+23149,Tánh Linh,Tanh Linh,commune,26,Lâm Đồng
+23152,Bắc Ruộng,Bac Ruong,commune,26,Lâm Đồng
+23158,Nghị Đức,Nghi Duc,commune,26,Lâm Đồng
+23173,Đồng Kho,Dong Kho,commune,26,Lâm Đồng
+23188,Suối Kiết,Suoi Kiet,commune,26,Lâm Đồng
+23191,Đức Linh,Duc Linh,commune,26,Lâm Đồng
+23194,Hoài Đức,Hoai Duc,commune,26,Lâm Đồng
+23200,Nam Thành,Nam Thanh,commune,26,Lâm Đồng
+23227,Trà Tân,Tra Tan,commune,26,Lâm Đồng
+23230,Tân Minh,Tan Minh,commune,26,Lâm Đồng
+23231,Phước Hội,Phuoc Hoi,ward,26,Lâm Đồng
+23235,La Gi,La Gi,ward,26,Lâm Đồng
+23236,Hàm Tân,Ham Tan,commune,26,Lâm Đồng
+23246,Tân Hải,Tan Hai,commune,26,Lâm Đồng
+23266,Sơn Mỹ,Son My,commune,26,Lâm Đồng
+23272,Phú Quý,Phu Quy,special zone,26,Lâm Đồng
+23284,Đăk Cấm,Dak Cam,ward,22,Quảng Ngãi
+23293,Kon Tum,Kon Tum,ward,22,Quảng Ngãi
+23302,Đăk Bla,Dak Bla,ward,22,Quảng Ngãi
+23317,Ngọk Bay,Ngok Bay,commune,22,Quảng Ngãi
+23326,Ia Chim,Ia Chim,commune,22,Quảng Ngãi
+23332,Đăk Rơ Wa,Dak Ro Wa,commune,22,Quảng Ngãi
+23341,Đăk Pék,Dak Pek,commune,22,Quảng Ngãi
+23344,Đăk Plô,Dak Plo,commune,22,Quảng Ngãi
+23356,Xốp,Xop,commune,22,Quảng Ngãi
+23365,Ngọc Linh,Ngoc Linh,commune,22,Quảng Ngãi
+23368,Đăk Long,Dak Long,commune,22,Quảng Ngãi
+23374,Đăk Môn,Dak Mon,commune,22,Quảng Ngãi
+23377,Bờ Y,Bo Y,commune,22,Quảng Ngãi
+23383,Dục Nông,Duc Nong,commune,22,Quảng Ngãi
+23392,Sa Loong,Sa Loong,commune,22,Quảng Ngãi
+23401,Đăk Tô,Dak To,commune,22,Quảng Ngãi
+23416,Đăk Sao,Dak Sao,commune,22,Quảng Ngãi
+23419,Đăk Tờ Kan,Dak To Kan,commune,22,Quảng Ngãi
+23425,Tu Mơ Rông,Tu Mo Rong,commune,22,Quảng Ngãi
+23428,Ngọk Tụ,Ngok Tu,commune,22,Quảng Ngãi
+23430,Kon Đào,Kon Dao,commune,22,Quảng Ngãi
+23446,Măng Ri,Mang Ri,commune,22,Quảng Ngãi
+23455,Măng Bút,Mang But,commune,22,Quảng Ngãi
+23473,Măng Đen,Mang Den,commune,22,Quảng Ngãi
+23476,Kon Plông,Kon Plong,commune,22,Quảng Ngãi
+23479,Đăk Rve,Dak Rve,commune,22,Quảng Ngãi
+23485,Đăk Kôi,Dak Koi,commune,22,Quảng Ngãi
+23497,Kon Braih,Kon Braih,commune,22,Quảng Ngãi
+23500,Đăk Hà,Dak Ha,commune,22,Quảng Ngãi
+23504,Đăk Pxi,Dak Pxi,commune,22,Quảng Ngãi
+23510,Đăk Ui,Dak Ui,commune,22,Quảng Ngãi
+23512,Đăk Mar,Dak Mar,commune,22,Quảng Ngãi
+23515,Ngọk Réo,Ngok Reo,commune,22,Quảng Ngãi
+23527,Sa Thầy,Sa Thay,commune,22,Quảng Ngãi
+23530,Rờ Kơi,Ro Koi,commune,22,Quảng Ngãi
+23534,Sa Bình,Sa Binh,commune,22,Quảng Ngãi
+23535,Ia Đal,Ia Dal,commune,22,Quảng Ngãi
+23536,Mô Rai,Mo Rai,commune,22,Quảng Ngãi
+23538,Ia Tơi,Ia Toi,commune,22,Quảng Ngãi
+23548,Ya Ly,Ya Ly,commune,22,Quảng Ngãi
+23563,Diên Hồng,Dien Hong,ward,24,Gia Lai
+23575,Pleiku,Pleiku,ward,24,Gia Lai
+23584,Thống Nhất,Thong Nhat,ward,24,Gia Lai
+23586,Hội Phú,Hoi Phu,ward,24,Gia Lai
+23590,Biển Hồ,Bien Ho,commune,24,Gia Lai
+23602,An Phú,An Phu,ward,24,Gia Lai
+23611,Gào,Gao,commune,24,Gia Lai
+23614,An Bình,An Binh,ward,24,Gia Lai
+23617,An Khê,An Khe,ward,24,Gia Lai
+23629,Cửu An,Cuu An,commune,24,Gia Lai
+23638,Kbang,Kbang,commune,24,Gia Lai
+23644,Đak Rong,Dak Rong,commune,24,Gia Lai
+23647,Sơn Lang,Son Lang,commune,24,Gia Lai
+23650,Krong,Krong,commune,24,Gia Lai
+23668,Tơ Tung,To Tung,commune,24,Gia Lai
+23674,Kông Bơ La,Kong Bo La,commune,24,Gia Lai
+23677,Đak Đoa,Dak Doa,commune,24,Gia Lai
+23683,Đak Sơmei,Dak Somei,commune,24,Gia Lai
+23701,Kon Gang,Kon Gang,commune,24,Gia Lai
+23710,Ia Băng,Ia Bang,commune,24,Gia Lai
+23714,KDang,KDang,commune,24,Gia Lai
+23722,Chư Păh,Chu Pah,commune,24,Gia Lai
+23728,Ia Khươl,Ia Khuol,commune,24,Gia Lai
+23734,Ia Ly,Ia Ly,commune,24,Gia Lai
+23749,Ia Phí,Ia Phi,commune,24,Gia Lai
+23764,Ia Grai,Ia Grai,commune,24,Gia Lai
+23767,Ia Hrung,Ia Hrung,commune,24,Gia Lai
+23776,Ia Krái,Ia Krai,commune,24,Gia Lai
+23782,Ia O,Ia O,commune,24,Gia Lai
+23788,Ia Chia,Ia Chia,commune,24,Gia Lai
+23794,Mang Yang,Mang Yang,commune,24,Gia Lai
+23798,Ayun,Ayun,commune,24,Gia Lai
+23799,Hra,Hra,commune,24,Gia Lai
+23812,Lơ Pang,Lo Pang,commune,24,Gia Lai
+23818,Kon Chiêng,Kon Chieng,commune,24,Gia Lai
+23824,Kông Chro,Kong Chro,commune,24,Gia Lai
+23830,Chư Krey,Chu Krey,commune,24,Gia Lai
+23833,Ya Ma,Ya Ma,commune,24,Gia Lai
+23839,SRó,SRo,commune,24,Gia Lai
+23842,Đăk Song,Dak Song,commune,24,Gia Lai
+23851,Chơ Long,Cho Long,commune,24,Gia Lai
+23857,Đức Cơ,Duc Co,commune,24,Gia Lai
+23866,Ia Krêl,Ia Krel,commune,24,Gia Lai
+23869,Ia Dơk,Ia Dok,commune,24,Gia Lai
+23872,Ia Dom,Ia Dom,commune,24,Gia Lai
+23881,Ia Pnôn,Ia Pnon,commune,24,Gia Lai
+23884,Ia Nan,Ia Nan,commune,24,Gia Lai
+23887,Chư Prông,Chu Prong,commune,24,Gia Lai
+23896,Bàu Cạn,Bau Can,commune,24,Gia Lai
+23908,Ia Tôr,Ia Tor,commune,24,Gia Lai
+23911,Ia Boòng,Ia Boong,commune,24,Gia Lai
+23917,Ia Púch,Ia Puch,commune,24,Gia Lai
+23926,Ia Pia,Ia Pia,commune,24,Gia Lai
+23935,Ia Lâu,Ia Lau,commune,24,Gia Lai
+23938,Ia Mơ,Ia Mo,commune,24,Gia Lai
+23941,Chư Sê,Chu Se,commune,24,Gia Lai
+23942,Chư Pưh,Chu Puh,commune,24,Gia Lai
+23947,Bờ Ngoong,Bo Ngoong,commune,24,Gia Lai
+23954,Al Bá,Al Ba,commune,24,Gia Lai
+23971,Ia Hrú,Ia Hru,commune,24,Gia Lai
+23977,Ia Ko,Ia Ko,commune,24,Gia Lai
+23986,Ia Le,Ia Le,commune,24,Gia Lai
+23995,Đak Pơ,Dak Po,commune,24,Gia Lai
+24007,Ya Hội,Ya Hoi,commune,24,Gia Lai
+24013,Pờ Tó,Po To,commune,24,Gia Lai
+24022,Ia Pa,Ia Pa,commune,24,Gia Lai
+24028,Ia Tul,Ia Tul,commune,24,Gia Lai
+24043,Phú Thiện,Phu Thien,commune,24,Gia Lai
+24044,Ayun Pa,Ayun Pa,ward,24,Gia Lai
+24049,Chư A Thai,Chu A Thai,commune,24,Gia Lai
+24061,Ia Hiao,Ia Hiao,commune,24,Gia Lai
+24065,Ia Rbol,Ia Rbol,commune,24,Gia Lai
+24073,Ia Sao,Ia Sao,commune,24,Gia Lai
+24076,Phú Túc,Phu Tuc,commune,24,Gia Lai
+24100,Ia Dreh,Ia Dreh,commune,24,Gia Lai
+24109,Uar,Uar,commune,24,Gia Lai
+24112,Ia Rsai,Ia Rsai,commune,24,Gia Lai
+24121,Tân Lập,Tan Lap,ward,25,Đắk Lắk
+24133,Buôn Ma Thuột,Buon Ma Thuot,ward,25,Đắk Lắk
+24154,Thành Nhất,Thanh Nhat,ward,25,Đắk Lắk
+24163,Tân An,Tan An,ward,25,Đắk Lắk
+24169,Ea Kao,Ea Kao,ward,25,Đắk Lắk
+24175,Hoà Phú,Hoa Phu,commune,25,Đắk Lắk
+24181,Ea Drăng,Ea Drang,commune,25,Đắk Lắk
+24184,Ea H'Leo,Ea H'Leo,commune,25,Đắk Lắk
+24187,Ea Hiao,Ea Hiao,commune,25,Đắk Lắk
+24193,Ea Wy,Ea Wy,commune,25,Đắk Lắk
+24208,Ea Khăl,Ea Khal,commune,25,Đắk Lắk
+24211,Ea Súp,Ea Sup,commune,25,Đắk Lắk
+24214,Ia Lốp,Ia Lop,commune,25,Đắk Lắk
+24217,Ea Rốk,Ea Rok,commune,25,Đắk Lắk
+24221,Ia Rvê,Ia Rve,commune,25,Đắk Lắk
+24229,Ea Bung,Ea Bung,commune,25,Đắk Lắk
+24235,Buôn Đôn,Buon Don,commune,25,Đắk Lắk
+24241,Ea Wer,Ea Wer,commune,25,Đắk Lắk
+24250,Ea Nuôl,Ea Nuol,commune,25,Đắk Lắk
+24259,Quảng Phú,Quang Phu,commune,25,Đắk Lắk
+24265,Ea Kiết,Ea Kiet,commune,25,Đắk Lắk
+24277,Ea Tul,Ea Tul,commune,25,Đắk Lắk
+24280,Cư M'gar,Cu M'gar,commune,25,Đắk Lắk
+24286,Ea M'Droh,Ea M'Droh,commune,25,Đắk Lắk
+24301,Cuôr Đăng,Cuor Dang,commune,25,Đắk Lắk
+24305,Buôn Hồ,Buon Ho,ward,25,Đắk Lắk
+24310,Krông Búk,Krong Buk,commune,25,Đắk Lắk
+24313,Cư Pơng,Cu Pong,commune,25,Đắk Lắk
+24316,Pơng Drang,Pong Drang,commune,25,Đắk Lắk
+24328,Ea Drông,Ea Drong,commune,25,Đắk Lắk
+24340,Cư Bao,Cu Bao,ward,25,Đắk Lắk
+24343,Krông Năng,Krong Nang,commune,25,Đắk Lắk
+24346,Dliê Ya,Dlie Ya,commune,25,Đắk Lắk
+24352,Tam Giang,Tam Giang,commune,25,Đắk Lắk
+24364,Phú Xuân,Phu Xuan,commune,25,Đắk Lắk
+24373,Ea Kar,Ea Kar,commune,25,Đắk Lắk
+24376,Ea Knốp,Ea Knop,commune,25,Đắk Lắk
+24400,Ea Păl,Ea Pal,commune,25,Đắk Lắk
+24403,Ea Ô,Ea O,commune,25,Đắk Lắk
+24406,Cư Yang,Cu Yang,commune,25,Đắk Lắk
+24412,M'Drắk,M'Drak,commune,25,Đắk Lắk
+24415,Cư Prao,Cu Prao,commune,25,Đắk Lắk
+24433,Ea Riêng,Ea Rieng,commune,25,Đắk Lắk
+24436,Cư M'ta,Cu M'ta,commune,25,Đắk Lắk
+24444,Krông Á,Krong A,commune,25,Đắk Lắk
+24445,Ea Trang,Ea Trang,commune,25,Đắk Lắk
+24448,Krông Bông,Krong Bong,commune,25,Đắk Lắk
+24454,Dang Kang,Dang Kang,commune,25,Đắk Lắk
+24472,Hoà Sơn,Hoa Son,commune,25,Đắk Lắk
+24478,Cư Pui,Cu Pui,commune,25,Đắk Lắk
+24484,Yang Mao,Yang Mao,commune,25,Đắk Lắk
+24490,Krông Pắc,Krong Pac,commune,25,Đắk Lắk
+24496,Ea Kly,Ea Kly,commune,25,Đắk Lắk
+24502,Ea Phê,Ea Phe,commune,25,Đắk Lắk
+24505,Ea Knuếc,Ea Knuec,commune,25,Đắk Lắk
+24526,Tân Tiến,Tan Tien,commune,25,Đắk Lắk
+24529,Vụ Bổn,Vu Bon,commune,25,Đắk Lắk
+24538,Krông Ana,Krong Ana,commune,25,Đắk Lắk
+24540,Ea Ning,Ea Ning,commune,25,Đắk Lắk
+24544,Ea Ktur,Ea Ktur,commune,25,Đắk Lắk
+24559,Ea Na,Ea Na,commune,25,Đắk Lắk
+24561,Dray Bhăng,Dray Bhang,commune,25,Đắk Lắk
+24568,Dur Kmăl,Dur Kmal,commune,25,Đắk Lắk
+24580,Liên Sơn Lắk,Lien Son Lak,commune,25,Đắk Lắk
+24595,Đắk Liêng,Dak Lieng,commune,25,Đắk Lắk
+24598,Đắk Phơi,Dak Phoi,commune,25,Đắk Lắk
+24604,Krông Nô,Krong No,commune,25,Đắk Lắk
+24607,Nam Ka,Nam Ka,commune,25,Đắk Lắk
+24611,Bắc Gia Nghĩa,Bac Gia Nghia,ward,26,Lâm Đồng
+24615,Nam Gia Nghĩa,Nam Gia Nghia,ward,26,Lâm Đồng
+24616,Quảng Sơn,Quang Son,commune,26,Lâm Đồng
+24617,Đông Gia Nghĩa,Dong Gia Nghia,ward,26,Lâm Đồng
+24620,Quảng Hoà,Quang Hoa,commune,26,Lâm Đồng
+24631,Quảng Khê,Quang Khe,commune,26,Lâm Đồng
+24637,Tà Đùng,Ta Dung,commune,26,Lâm Đồng
+24640,Cư Jút,Cu Jut,commune,26,Lâm Đồng
+24646,Đắk Wil,Dak Wil,commune,26,Lâm Đồng
+24649,Nam Dong,Nam Dong,commune,26,Lâm Đồng
+24664,Đức Lập,Duc Lap,commune,26,Lâm Đồng
+24670,Đắk Mil,Dak Mil,commune,26,Lâm Đồng
+24678,Đắk Sắk,Dak Sak,commune,26,Lâm Đồng
+24682,Thuận An,Thuan An,commune,26,Lâm Đồng
+24688,Krông Nô,Krong No,commune,26,Lâm Đồng
+24697,Nam Đà,Nam Da,commune,26,Lâm Đồng
+24703,Nâm Nung,Nam Nung,commune,26,Lâm Đồng
+24712,Quảng Phú,Quang Phu,commune,26,Lâm Đồng
+24717,Đức An,Duc An,commune,26,Lâm Đồng
+24718,Đắk Song,Dak Song,commune,26,Lâm Đồng
+24722,Thuận Hạnh,Thuan Hanh,commune,26,Lâm Đồng
+24730,Trường Xuân,Truong Xuan,commune,26,Lâm Đồng
+24733,Kiến Đức,Kien Duc,commune,26,Lâm Đồng
+24736,Quảng Trực,Quang Truc,commune,26,Lâm Đồng
+24739,Tuy Đức,Tuy Duc,commune,26,Lâm Đồng
+24748,Quảng Tân,Quang Tan,commune,26,Lâm Đồng
+24751,Nhân Cơ,Nhan Co,commune,26,Lâm Đồng
+24760,Quảng Tín,Quang Tin,commune,26,Lâm Đồng
+24778,Lâm Viên - Đà Lạt,Lam Vien - Da Lat,ward,26,Lâm Đồng
+24781,Xuân Hương - Đà Lạt,Xuan Huong - Da Lat,ward,26,Lâm Đồng
+24787,Cam Ly - Đà Lạt,Cam Ly - Da Lat,ward,26,Lâm Đồng
+24805,Xuân Trường - Đà Lạt,Xuan Truong - Da Lat,ward,26,Lâm Đồng
+24820,2 Bảo Lộc,2 Bao Loc,ward,26,Lâm Đồng
+24823,1 Bảo Lộc,1 Bao Loc,ward,26,Lâm Đồng
+24829,B'Lao,B'Lao,ward,26,Lâm Đồng
+24841,3 Bảo Lộc,3 Bao Loc,ward,26,Lâm Đồng
+24846,Lang Biang - Đà Lạt,Lang Biang - Da Lat,ward,26,Lâm Đồng
+24848,Lạc Dương,Lac Duong,commune,26,Lâm Đồng
+24853,Đam Rông 4,Dam Rong 4,commune,26,Lâm Đồng
+24868,Nam Ban Lâm Hà,Nam Ban Lam Ha,commune,26,Lâm Đồng
+24871,Đinh Văn Lâm Hà,Dinh Van Lam Ha,commune,26,Lâm Đồng
+24875,Đam Rông 3,Dam Rong 3,commune,26,Lâm Đồng
+24877,Đam Rông 2,Dam Rong 2,commune,26,Lâm Đồng
+24883,Nam Hà Lâm Hà,Nam Ha Lam Ha,commune,26,Lâm Đồng
+24886,Đam Rông 1,Dam Rong 1,commune,26,Lâm Đồng
+24895,Phú Sơn Lâm Hà,Phu Son Lam Ha,commune,26,Lâm Đồng
+24907,Phúc Thọ Lâm Hà,Phuc Tho Lam Ha,commune,26,Lâm Đồng
+24916,Tân Hà Lâm Hà,Tan Ha Lam Ha,commune,26,Lâm Đồng
+24931,Đơn Dương,Don Duong,commune,26,Lâm Đồng
+24934,D'Ran,D'Ran,commune,26,Lâm Đồng
+24943,Ka Đô,Ka Do,commune,26,Lâm Đồng
+24955,Quảng Lập,Quang Lap,commune,26,Lâm Đồng
+24958,Đức Trọng,Duc Trong,commune,26,Lâm Đồng
+24967,Hiệp Thạnh,Hiep Thanh,commune,26,Lâm Đồng
+24976,Tân Hội,Tan Hoi,commune,26,Lâm Đồng
+24985,Ninh Gia,Ninh Gia,commune,26,Lâm Đồng
+24988,Tà Năng,Ta Nang,commune,26,Lâm Đồng
+24991,Tà Hine,Ta Hine,commune,26,Lâm Đồng
+25000,Di Linh,Di Linh,commune,26,Lâm Đồng
+25007,Đinh Trang Thượng,Dinh Trang Thuong,commune,26,Lâm Đồng
+25015,Gia Hiệp,Gia Hiep,commune,26,Lâm Đồng
+25018,Bảo Thuận,Bao Thuan,commune,26,Lâm Đồng
+25036,Hoà Ninh,Hoa Ninh,commune,26,Lâm Đồng
+25042,Hoà Bắc,Hoa Bac,commune,26,Lâm Đồng
+25051,Sơn Điền,Son Dien,commune,26,Lâm Đồng
+25054,Bảo Lâm 1,Bao Lam 1,commune,26,Lâm Đồng
+25057,Bảo Lâm 5,Bao Lam 5,commune,26,Lâm Đồng
+25063,Bảo Lâm 4,Bao Lam 4,commune,26,Lâm Đồng
+25084,Bảo Lâm 2,Bao Lam 2,commune,26,Lâm Đồng
+25093,Bảo Lâm 3,Bao Lam 3,commune,26,Lâm Đồng
+25099,Đạ Huoai,Da Huoai,commune,26,Lâm Đồng
+25105,Đạ Huoai 2,Da Huoai 2,commune,26,Lâm Đồng
+25114,Đạ Huoai 3,Da Huoai 3,commune,26,Lâm Đồng
+25126,Đạ Tẻh,Da Teh,commune,26,Lâm Đồng
+25135,Đạ Tẻh 3,Da Teh 3,commune,26,Lâm Đồng
+25138,Đạ Tẻh 2,Da Teh 2,commune,26,Lâm Đồng
+25159,Cát Tiên,Cat Tien,commune,26,Lâm Đồng
+25162,Cát Tiên 3,Cat Tien 3,commune,26,Lâm Đồng
+25180,Cát Tiên 2,Cat Tien 2,commune,26,Lâm Đồng
+25195,Bình Phước,Binh Phuoc,ward,28,Đồng Nai
+25210,Đồng Xoài,Dong Xoai,ward,28,Đồng Nai
+25217,Phước Long,Phuoc Long,ward,28,Đồng Nai
+25220,Phước Bình,Phuoc Binh,ward,28,Đồng Nai
+25222,Bù Gia Mập,Bu Gia Map,commune,28,Đồng Nai
+25225,Đăk Ơ,Dak O,commune,28,Đồng Nai
+25231,Đa Kia,Da Kia,commune,28,Đồng Nai
+25246,Bình Tân,Binh Tan,commune,28,Đồng Nai
+25252,Phú Riềng,Phu Rieng,commune,28,Đồng Nai
+25255,Long Hà,Long Ha,commune,28,Đồng Nai
+25261,Phú Trung,Phu Trung,commune,28,Đồng Nai
+25267,Phú Nghĩa,Phu Nghia,commune,28,Đồng Nai
+25270,Lộc Ninh,Loc Ninh,ward,28,Đồng Nai
+25279,Lộc Tấn,Loc Tan,commune,28,Đồng Nai
+25280,Lộc Thạnh,Loc Thanh,commune,28,Đồng Nai
+25292,Lộc Quang,Loc Quang,commune,28,Đồng Nai
+25294,Lộc Thành,Loc Thanh,commune,28,Đồng Nai
+25303,Lộc Hưng,Loc Hung,commune,28,Đồng Nai
+25308,Thiện Hưng,Thien Hung,commune,28,Đồng Nai
+25309,Hưng Phước,Hung Phuoc,commune,28,Đồng Nai
+25318,Tân Tiến,Tan Tien,commune,28,Đồng Nai
+25326,Bình Long,Binh Long,ward,28,Đồng Nai
+25333,An Lộc,An Loc,ward,28,Đồng Nai
+25345,Tân Hưng,Tan Hung,commune,28,Đồng Nai
+25349,Minh Đức,Minh Duc,commune,28,Đồng Nai
+25351,Tân Quan,Tan Quan,commune,28,Đồng Nai
+25357,Tân Khai,Tan Khai,ward,28,Đồng Nai
+25363,Đồng Phú,Dong Phu,ward,28,Đồng Nai
+25378,Tân Lợi,Tan Loi,commune,28,Đồng Nai
+25387,Thuận Lợi,Thuan Loi,commune,28,Đồng Nai
+25390,Đồng Tâm,Dong Tam,commune,28,Đồng Nai
+25396,Bù Đăng,Bu Dang,commune,28,Đồng Nai
+25399,Đak Nhau,Dak Nhau,commune,28,Đồng Nai
+25402,Thọ Sơn,Tho Son,commune,28,Đồng Nai
+25405,Bom Bo,Bom Bo,commune,28,Đồng Nai
+25417,Nghĩa Trung,Nghia Trung,commune,28,Đồng Nai
+25420,Phước Sơn,Phuoc Son,commune,28,Đồng Nai
+25432,Chơn Thành,Chon Thanh,ward,28,Đồng Nai
+25441,Minh Hưng,Minh Hung,ward,28,Đồng Nai
+25450,Nha Bích,Nha Bich,commune,28,Đồng Nai
+25459,Tân Ninh,Tan Ninh,ward,27,Tây Ninh
+25480,Bình Minh,Binh Minh,ward,27,Tây Ninh
+25486,Tân Biên,Tan Bien,commune,27,Tây Ninh
+25489,Tân Lập,Tan Lap,commune,27,Tây Ninh
+25498,Thạnh Bình,Thanh Binh,commune,27,Tây Ninh
+25510,Trà Vong,Tra Vong,commune,27,Tây Ninh
+25516,Tân Châu,Tan Chau,commune,27,Tây Ninh
+25522,Tân Đông,Tan Dong,commune,27,Tây Ninh
+25525,Tân Hội,Tan Hoi,commune,27,Tây Ninh
+25531,Tân Hoà,Tan Hoa,commune,27,Tây Ninh
+25534,Tân Thành,Tan Thanh,commune,27,Tây Ninh
+25549,Tân Phú,Tan Phu,commune,27,Tây Ninh
+25552,Dương Minh Châu,Duong Minh Chau,commune,27,Tây Ninh
+25567,Ninh Thạnh,Ninh Thanh,ward,27,Tây Ninh
+25573,Cầu Khởi,Cau Khoi,commune,27,Tây Ninh
+25579,Lộc Ninh,Loc Ninh,commune,27,Tây Ninh
+25585,Châu Thành,Chau Thanh,commune,27,Tây Ninh
+25588,Hảo Đước,Hao Duoc,commune,27,Tây Ninh
+25591,Phước Vinh,Phuoc Vinh,commune,27,Tây Ninh
+25606,Hoà Hội,Hoa Hoi,commune,27,Tây Ninh
+25621,Ninh Điền,Ninh Dien,commune,27,Tây Ninh
+25630,Long Hoa,Long Hoa,ward,27,Tây Ninh
+25633,Thanh Điền,Thanh Dien,ward,27,Tây Ninh
+25645,Hoà Thành,Hoa Thanh,ward,27,Tây Ninh
+25654,Gò Dầu,Go Dau,ward,27,Tây Ninh
+25657,Thạnh Đức,Thanh Duc,commune,27,Tây Ninh
+25663,Phước Thạnh,Phuoc Thanh,commune,27,Tây Ninh
+25666,Truông Mít,Truong Mit,commune,27,Tây Ninh
+25672,Gia Lộc,Gia Loc,ward,27,Tây Ninh
+25681,Bến Cầu,Ben Cau,commune,27,Tây Ninh
+25684,Long Chữ,Long Chu,commune,27,Tây Ninh
+25702,Long Thuận,Long Thuan,commune,27,Tây Ninh
+25708,Trảng Bàng,Trang Bang,ward,27,Tây Ninh
+25711,Hưng Thuận,Hung Thuan,commune,27,Tây Ninh
+25729,Phước Chỉ,Phuoc Chi,commune,27,Tây Ninh
+25732,An Tịnh,An Tinh,ward,27,Tây Ninh
+25747,Thủ Dầu Một,Thu Dau Mot,ward,29,Hồ Chí Minh City
+25750,Phú Lợi,Phu Loi,ward,29,Hồ Chí Minh City
+25760,Bình Dương,Binh Duong,ward,29,Hồ Chí Minh City
+25768,Phú An,Phu An,ward,29,Hồ Chí Minh City
+25771,Chánh Hiệp,Chanh Hiep,ward,29,Hồ Chí Minh City
+25777,Dầu Tiếng,Dau Tieng,commune,29,Hồ Chí Minh City
+25780,Minh Thạnh,Minh Thanh,commune,29,Hồ Chí Minh City
+25792,Long Hoà,Long Hoa,commune,29,Hồ Chí Minh City
+25807,Thanh An,Thanh An,commune,29,Hồ Chí Minh City
+25813,Bến Cát,Ben Cat,ward,29,Hồ Chí Minh City
+25819,Trừ Văn Thố,Tru Van Tho,commune,29,Hồ Chí Minh City
+25822,Bàu Bàng,Bau Bang,commune,29,Hồ Chí Minh City
+25837,Chánh Phú Hoà,Chanh Phu Hoa,ward,29,Hồ Chí Minh City
+25840,Long Nguyên,Long Nguyen,ward,29,Hồ Chí Minh City
+25843,Tây Nam,Tay Nam,ward,29,Hồ Chí Minh City
+25846,Thới Hoà,Thoi Hoa,ward,29,Hồ Chí Minh City
+25849,Hoà Lợi,Hoa Loi,ward,29,Hồ Chí Minh City
+25858,Phú Giáo,Phu Giao,commune,29,Hồ Chí Minh City
+25864,Phước Thành,Phuoc Thanh,commune,29,Hồ Chí Minh City
+25867,An Long,An Long,commune,29,Hồ Chí Minh City
+25882,Phước Hoà,Phuoc Hoa,commune,29,Hồ Chí Minh City
+25888,Tân Uyên,Tan Uyen,ward,29,Hồ Chí Minh City
+25891,Tân Khánh,Tan Khanh,ward,29,Hồ Chí Minh City
+25906,Bắc Tân Uyên,Bac Tan Uyen,commune,29,Hồ Chí Minh City
+25909,Thường Tân,Thuong Tan,commune,29,Hồ Chí Minh City
+25912,Vĩnh Tân,Vinh Tan,ward,29,Hồ Chí Minh City
+25915,Bình Cơ,Binh Co,ward,29,Hồ Chí Minh City
+25920,Tân Hiệp,Tan Hiep,ward,29,Hồ Chí Minh City
+25942,Dĩ An,Di An,ward,29,Hồ Chí Minh City
+25945,Tân Đông Hiệp,Tan Dong Hiep,ward,29,Hồ Chí Minh City
+25951,Đông Hoà,Dong Hoa,ward,29,Hồ Chí Minh City
+25966,Lái Thiêu,Lai Thieu,ward,29,Hồ Chí Minh City
+25969,Thuận Giao,Thuan Giao,ward,29,Hồ Chí Minh City
+25975,An Phú,An Phu,ward,29,Hồ Chí Minh City
+25978,Thuận An,Thuan An,ward,29,Hồ Chí Minh City
+25987,Bình Hoà,Binh Hoa,ward,29,Hồ Chí Minh City
+25993,Trảng Dài,Trang Dai,ward,28,Đồng Nai
+26005,Hố Nai,Ho Nai,ward,28,Đồng Nai
+26017,Tam Hiệp,Tam Hiep,ward,28,Đồng Nai
+26020,Long Bình,Long Binh,ward,28,Đồng Nai
+26041,Trấn Biên,Tran Bien,ward,28,Đồng Nai
+26068,Biên Hoà,Bien Hoa,ward,28,Đồng Nai
+26080,Long Khánh,Long Khanh,ward,28,Đồng Nai
+26089,Bình Lộc,Binh Loc,ward,28,Đồng Nai
+26098,Bảo Vinh,Bao Vinh,ward,28,Đồng Nai
+26104,Xuân Lập,Xuan Lap,ward,28,Đồng Nai
+26113,Hàng Gòn,Hang Gon,ward,28,Đồng Nai
+26116,Tân Phú,Tan Phu,ward,28,Đồng Nai
+26119,Đak Lua,Dak Lua,commune,28,Đồng Nai
+26122,Nam Cát Tiên,Nam Cat Tien,commune,28,Đồng Nai
+26134,Tà Lài,Ta Lai,commune,28,Đồng Nai
+26158,Phú Lâm,Phu Lam,commune,28,Đồng Nai
+26170,Trị An,Tri An,ward,28,Đồng Nai
+26173,Phú Lý,Phu Ly,commune,28,Đồng Nai
+26179,Tân An,Tan An,commune,28,Đồng Nai
+26188,Tân Triều,Tan Trieu,ward,28,Đồng Nai
+26206,Định Quán,Dinh Quan,commune,28,Đồng Nai
+26209,Thanh Sơn,Thanh Son,commune,28,Đồng Nai
+26215,Phú Vinh,Phu Vinh,commune,28,Đồng Nai
+26221,Phú Hoà,Phu Hoa,commune,28,Đồng Nai
+26227,La Ngà,La Nga,commune,28,Đồng Nai
+26248,Trảng Bom,Trang Bom,ward,28,Đồng Nai
+26254,Bàu Hàm,Bau Ham,commune,28,Đồng Nai
+26278,Bình Minh,Binh Minh,commune,28,Đồng Nai
+26281,Hưng Thịnh,Hung Thinh,commune,28,Đồng Nai
+26296,An Viễn,An Vien,commune,28,Đồng Nai
+26299,Thống Nhất,Thong Nhat,commune,28,Đồng Nai
+26311,Gia Kiệm,Gia Kiem,commune,28,Đồng Nai
+26326,Dầu Giây,Dau Giay,ward,28,Đồng Nai
+26332,Xuân Quế,Xuan Que,commune,28,Đồng Nai
+26341,Cẩm Mỹ,Cam My,commune,28,Đồng Nai
+26347,Xuân Đường,Xuan Duong,commune,28,Đồng Nai
+26359,Xuân Đông,Xuan Dong,commune,28,Đồng Nai
+26362,Sông Ray,Song Ray,commune,28,Đồng Nai
+26368,Long Thành,Long Thanh,ward,28,Đồng Nai
+26374,Tam Phước,Tam Phuoc,ward,28,Đồng Nai
+26377,Phước Tân,Phuoc Tan,ward,28,Đồng Nai
+26380,Long Hưng,Long Hung,ward,28,Đồng Nai
+26383,An Phước,An Phuoc,commune,28,Đồng Nai
+26389,Bình An,Binh An,commune,28,Đồng Nai
+26413,Long Phước,Long Phuoc,commune,28,Đồng Nai
+26422,Phước Thái,Phuoc Thai,commune,28,Đồng Nai
+26425,Xuân Lộc,Xuan Loc,ward,28,Đồng Nai
+26428,Xuân Bắc,Xuan Bac,commune,28,Đồng Nai
+26434,Xuân Thành,Xuan Thanh,commune,28,Đồng Nai
+26446,Xuân Hoà,Xuan Hoa,commune,28,Đồng Nai
+26458,Xuân Phú,Xuan Phu,commune,28,Đồng Nai
+26461,Xuân Định,Xuan Dinh,commune,28,Đồng Nai
+26485,Nhơn Trạch,Nhon Trach,ward,28,Đồng Nai
+26491,Đại Phước,Dai Phuoc,commune,28,Đồng Nai
+26503,Phước An,Phuoc An,commune,28,Đồng Nai
+26506,Vũng Tàu,Vung Tau,ward,29,Hồ Chí Minh City
+26526,Tam Thắng,Tam Thang,ward,29,Hồ Chí Minh City
+26536,Rạch Dừa,Rach Dua,ward,29,Hồ Chí Minh City
+26542,Phước Thắng,Phuoc Thang,ward,29,Hồ Chí Minh City
+26545,Long Sơn,Long Son,commune,29,Hồ Chí Minh City
+26560,Bà Rịa,Ba Ria,ward,29,Hồ Chí Minh City
+26566,Long Hương,Long Huong,ward,29,Hồ Chí Minh City
+26572,Tam Long,Tam Long,ward,29,Hồ Chí Minh City
+26575,Ngãi Giao,Ngai Giao,commune,29,Hồ Chí Minh City
+26584,Xuân Sơn,Xuan Son,commune,29,Hồ Chí Minh City
+26590,Bình Giã,Binh Gia,commune,29,Hồ Chí Minh City
+26596,Châu Đức,Chau Duc,commune,29,Hồ Chí Minh City
+26608,Kim Long,Kim Long,commune,29,Hồ Chí Minh City
+26617,Nghĩa Thành,Nghia Thanh,commune,29,Hồ Chí Minh City
+26620,Hồ Tràm,Ho Tram,commune,29,Hồ Chí Minh City
+26632,Xuyên Mộc,Xuyen Moc,commune,29,Hồ Chí Minh City
+26638,Bàu Lâm,Bau Lam,commune,29,Hồ Chí Minh City
+26641,Hoà Hội,Hoa Hoi,commune,29,Hồ Chí Minh City
+26647,Hoà Hiệp,Hoa Hiep,commune,29,Hồ Chí Minh City
+26656,Bình Châu,Binh Chau,commune,29,Hồ Chí Minh City
+26659,Long Điền,Long Dien,commune,29,Hồ Chí Minh City
+26662,Long Hải,Long Hai,commune,29,Hồ Chí Minh City
+26680,Đất Đỏ,Dat Do,commune,29,Hồ Chí Minh City
+26686,Phước Hải,Phuoc Hai,commune,29,Hồ Chí Minh City
+26704,Phú Mỹ,Phu My,ward,29,Hồ Chí Minh City
+26710,Tân Hải,Tan Hai,ward,29,Hồ Chí Minh City
+26713,Tân Phước,Tan Phuoc,ward,29,Hồ Chí Minh City
+26725,Tân Thành,Tan Thanh,ward,29,Hồ Chí Minh City
+26728,Châu Pha,Chau Pha,commune,29,Hồ Chí Minh City
+26732,Côn Đảo,Con Dao,special zone,29,Hồ Chí Minh City
+26737,Tân Định,Tan Dinh,ward,29,Hồ Chí Minh City
+26740,Sài Gòn,Sai Gon,ward,29,Hồ Chí Minh City
+26743,Bến Thành,Ben Thanh,ward,29,Hồ Chí Minh City
+26758,Cầu Ông Lãnh,Cau Ong Lanh,ward,29,Hồ Chí Minh City
+26767,An Phú Đông,An Phu Dong,ward,29,Hồ Chí Minh City
+26773,Thới An,Thoi An,ward,29,Hồ Chí Minh City
+26782,Tân Thới Hiệp,Tan Thoi Hiep,ward,29,Hồ Chí Minh City
+26785,Trung Mỹ Tây,Trung My Tay,ward,29,Hồ Chí Minh City
+26791,Đông Hưng Thuận,Dong Hung Thuan,ward,29,Hồ Chí Minh City
+26800,Linh Xuân,Linh Xuan,ward,29,Hồ Chí Minh City
+26803,Tam Bình,Tam Binh,ward,29,Hồ Chí Minh City
+26809,Hiệp Bình,Hiep Binh,ward,29,Hồ Chí Minh City
+26824,Thủ Đức,Thu Duc,ward,29,Hồ Chí Minh City
+26833,Long Bình,Long Binh,ward,29,Hồ Chí Minh City
+26842,Tăng Nhơn Phú,Tang Nhon Phu,ward,29,Hồ Chí Minh City
+26848,Phước Long,Phuoc Long,ward,29,Hồ Chí Minh City
+26857,Long Phước,Long Phuoc,ward,29,Hồ Chí Minh City
+26860,Long Trường,Long Truong,ward,29,Hồ Chí Minh City
+26876,An Nhơn,An Nhon,ward,29,Hồ Chí Minh City
+26878,An Hội Đông,An Hoi Dong,ward,29,Hồ Chí Minh City
+26882,An Hội Tây,An Hoi Tay,ward,29,Hồ Chí Minh City
+26884,Gò Vấp,Go Vap,ward,29,Hồ Chí Minh City
+26890,Hạnh Thông,Hanh Thong,ward,29,Hồ Chí Minh City
+26898,Thông Tây Hội,Thong Tay Hoi,ward,29,Hồ Chí Minh City
+26905,Bình Lợi Trung,Binh Loi Trung,ward,29,Hồ Chí Minh City
+26911,Bình Quới,Binh Quoi,ward,29,Hồ Chí Minh City
+26929,Bình Thạnh,Binh Thanh,ward,29,Hồ Chí Minh City
+26944,Gia Định,Gia Dinh,ward,29,Hồ Chí Minh City
+26956,Thạnh Mỹ Tây,Thanh My Tay,ward,29,Hồ Chí Minh City
+26968,Tân Sơn Nhất,Tan Son Nhat,ward,29,Hồ Chí Minh City
+26977,Tân Sơn Hoà,Tan Son Hoa,ward,29,Hồ Chí Minh City
+26983,Bảy Hiền,Bay Hien,ward,29,Hồ Chí Minh City
+26995,Tân Hoà,Tan Hoa,ward,29,Hồ Chí Minh City
+27004,Tân Bình,Tan Binh,ward,29,Hồ Chí Minh City
+27007,Tân Sơn,Tan Son,ward,29,Hồ Chí Minh City
+27013,Tây Thạnh,Tay Thanh,ward,29,Hồ Chí Minh City
+27019,Tân Sơn Nhì,Tan Son Nhi,ward,29,Hồ Chí Minh City
+27022,Phú Thọ Hoà,Phu Tho Hoa,ward,29,Hồ Chí Minh City
+27028,Phú Thạnh,Phu Thanh,ward,29,Hồ Chí Minh City
+27031,Tân Phú,Tan Phu,ward,29,Hồ Chí Minh City
+27043,Đức Nhuận,Duc Nhuan,ward,29,Hồ Chí Minh City
+27058,Cầu Kiệu,Cau Kieu,ward,29,Hồ Chí Minh City
+27073,Phú Nhuận,Phu Nhuan,ward,29,Hồ Chí Minh City
+27094,An Khánh,An Khanh,ward,29,Hồ Chí Minh City
+27097,Bình Trưng,Binh Trung,ward,29,Hồ Chí Minh City
+27112,Cát Lái,Cat Lai,ward,29,Hồ Chí Minh City
+27139,Xuân Hoà,Xuan Hoa,ward,29,Hồ Chí Minh City
+27142,Nhiêu Lộc,Nhieu Loc,ward,29,Hồ Chí Minh City
+27154,Bàn Cờ,Ban Co,ward,29,Hồ Chí Minh City
+27163,Hoà Hưng,Hoa Hung,ward,29,Hồ Chí Minh City
+27169,Diên Hồng,Dien Hong,ward,29,Hồ Chí Minh City
+27190,Vườn Lài,Vuon Lai,ward,29,Hồ Chí Minh City
+27211,Hoà Bình,Hoa Binh,ward,29,Hồ Chí Minh City
+27226,Phú Thọ,Phu Tho,ward,29,Hồ Chí Minh City
+27232,Bình Thới,Binh Thoi,ward,29,Hồ Chí Minh City
+27238,Minh Phụng,Minh Phung,ward,29,Hồ Chí Minh City
+27259,Xóm Chiếu,Xom Chieu,ward,29,Hồ Chí Minh City
+27265,Khánh Hội,Khanh Hoi,ward,29,Hồ Chí Minh City
+27286,Vĩnh Hội,Vinh Hoi,ward,29,Hồ Chí Minh City
+27301,Chợ Quán,Cho Quan,ward,29,Hồ Chí Minh City
+27316,An Đông,An Dong,ward,29,Hồ Chí Minh City
+27343,Chợ Lớn,Cho Lon,ward,29,Hồ Chí Minh City
+27349,Phú Lâm,Phu Lam,ward,29,Hồ Chí Minh City
+27364,Bình Phú,Binh Phu,ward,29,Hồ Chí Minh City
+27367,Bình Tây,Binh Tay,ward,29,Hồ Chí Minh City
+27373,Bình Tiên,Binh Tien,ward,29,Hồ Chí Minh City
+27418,Chánh Hưng,Chanh Hung,ward,29,Hồ Chí Minh City
+27424,Bình Đông,Binh Dong,ward,29,Hồ Chí Minh City
+27427,Phú Định,Phu Dinh,ward,29,Hồ Chí Minh City
+27439,Bình Hưng Hoà,Binh Hung Hoa,ward,29,Hồ Chí Minh City
+27442,Bình Tân,Binh Tan,ward,29,Hồ Chí Minh City
+27448,Bình Trị Đông,Binh Tri Dong,ward,29,Hồ Chí Minh City
+27457,Tân Tạo,Tan Tao,ward,29,Hồ Chí Minh City
+27460,An Lạc,An Lac,ward,29,Hồ Chí Minh City
+27475,Tân Hưng,Tan Hung,ward,29,Hồ Chí Minh City
+27478,Tân Thuận,Tan Thuan,ward,29,Hồ Chí Minh City
+27484,Phú Thuận,Phu Thuan,ward,29,Hồ Chí Minh City
+27487,Tân Mỹ,Tan My,ward,29,Hồ Chí Minh City
+27496,Tân An Hội,Tan An Hoi,commune,29,Hồ Chí Minh City
+27508,An Nhơn Tây,An Nhon Tay,commune,29,Hồ Chí Minh City
+27511,Nhuận Đức,Nhuan Duc,commune,29,Hồ Chí Minh City
+27526,Thái Mỹ,Thai My,commune,29,Hồ Chí Minh City
+27541,Phú Hoà Đông,Phu Hoa Dong,commune,29,Hồ Chí Minh City
+27544,Bình Mỹ,Binh My,commune,29,Hồ Chí Minh City
+27553,Củ Chi,Cu Chi,commune,29,Hồ Chí Minh City
+27559,Hóc Môn,Hoc Mon,commune,29,Hồ Chí Minh City
+27568,Đông Thạnh,Dong Thanh,commune,29,Hồ Chí Minh City
+27577,Xuân Thới Sơn,Xuan Thoi Son,commune,29,Hồ Chí Minh City
+27592,Bà Điểm,Ba Diem,commune,29,Hồ Chí Minh City
+27595,Tân Nhựt,Tan Nhut,commune,29,Hồ Chí Minh City
+27601,Vĩnh Lộc,Vinh Loc,commune,29,Hồ Chí Minh City
+27604,Tân Vĩnh Lộc,Tan Vinh Loc,commune,29,Hồ Chí Minh City
+27610,Bình Lợi,Binh Loi,commune,29,Hồ Chí Minh City
+27619,Bình Hưng,Binh Hung,commune,29,Hồ Chí Minh City
+27628,Hưng Long,Hung Long,commune,29,Hồ Chí Minh City
+27637,Bình Chánh,Binh Chanh,commune,29,Hồ Chí Minh City
+27655,Nhà Bè,Nha Be,commune,29,Hồ Chí Minh City
+27658,Hiệp Phước,Hiep Phuoc,commune,29,Hồ Chí Minh City
+27664,Cần Giờ,Can Gio,commune,29,Hồ Chí Minh City
+27667,Bình Khánh,Binh Khanh,commune,29,Hồ Chí Minh City
+27673,An Thới Đông,An Thoi Dong,commune,29,Hồ Chí Minh City
+27676,Thạnh An,Thanh An,commune,29,Hồ Chí Minh City
+27694,Long An,Long An,ward,27,Tây Ninh
+27712,Tân An,Tan An,ward,27,Tây Ninh
+27715,Khánh Hậu,Khanh Hau,ward,27,Tây Ninh
+27721,Tân Hưng,Tan Hung,commune,27,Tây Ninh
+27727,Hưng Điền,Hung Dien,commune,27,Tây Ninh
+27736,Vĩnh Thạnh,Vinh Thanh,commune,27,Tây Ninh
+27748,Vĩnh Châu,Vinh Chau,commune,27,Tây Ninh
+27757,Vĩnh Hưng,Vinh Hung,commune,27,Tây Ninh
+27763,Khánh Hưng,Khanh Hung,commune,27,Tây Ninh
+27775,Tuyên Bình,Tuyen Binh,commune,27,Tây Ninh
+27787,Kiến Tường,Kien Tuong,ward,27,Tây Ninh
+27793,Bình Hiệp,Binh Hiep,commune,27,Tây Ninh
+27811,Bình Hoà,Binh Hoa,commune,27,Tây Ninh
+27817,Tuyên Thạnh,Tuyen Thanh,commune,27,Tây Ninh
+27823,Mộc Hoá,Moc Hoa,commune,27,Tây Ninh
+27826,Tân Thạnh,Tan Thanh,commune,27,Tây Ninh
+27838,Nhơn Hoà Lập,Nhon Hoa Lap,commune,27,Tây Ninh
+27841,Hậu Thạnh,Hau Thanh,commune,27,Tây Ninh
+27856,Nhơn Ninh,Nhon Ninh,commune,27,Tây Ninh
+27865,Thạnh Hoá,Thanh Hoa,commune,27,Tây Ninh
+27868,Bình Thành,Binh Thanh,commune,27,Tây Ninh
+27877,Thạnh Phước,Thanh Phuoc,commune,27,Tây Ninh
+27889,Tân Tây,Tan Tay,commune,27,Tây Ninh
+27898,Đông Thành,Dong Thanh,commune,27,Tây Ninh
+27907,Mỹ Quý,My Quy,commune,27,Tây Ninh
+27925,Đức Huệ,Duc Hue,commune,27,Tây Ninh
+27931,Hậu Nghĩa,Hau Nghia,commune,27,Tây Ninh
+27937,Đức Hoà,Duc Hoa,commune,27,Tây Ninh
+27943,An Ninh,An Ninh,commune,27,Tây Ninh
+27952,Hiệp Hoà,Hiep Hoa,commune,27,Tây Ninh
+27964,Đức Lập,Duc Lap,commune,27,Tây Ninh
+27976,Mỹ Hạnh,My Hanh,commune,27,Tây Ninh
+27979,Hoà Khánh,Hoa Khanh,commune,27,Tây Ninh
+27991,Bến Lức,Ben Luc,commune,27,Tây Ninh
+27994,Thạnh Lợi,Thanh Loi,commune,27,Tây Ninh
+28003,Lương Hoà,Luong Hoa,commune,27,Tây Ninh
+28015,Bình Đức,Binh Duc,commune,27,Tây Ninh
+28018,Mỹ Yên,My Yen,commune,27,Tây Ninh
+28036,Thủ Thừa,Thu Thua,commune,27,Tây Ninh
+28051,Mỹ Thạnh,My Thanh,commune,27,Tây Ninh
+28066,Mỹ An,My An,commune,27,Tây Ninh
+28072,Tân Long,Tan Long,commune,27,Tây Ninh
+28075,Tân Trụ,Tan Tru,commune,27,Tây Ninh
+28087,Nhựt Tảo,Nhut Tao,commune,27,Tây Ninh
+28093,Vàm Cỏ,Vam Co,commune,27,Tây Ninh
+28108,Cần Đước,Can Duoc,commune,27,Tây Ninh
+28114,Rạch Kiến,Rach Kien,commune,27,Tây Ninh
+28126,Long Cang,Long Cang,commune,27,Tây Ninh
+28132,Mỹ Lệ,My Le,commune,27,Tây Ninh
+28138,Tân Lân,Tan Lan,commune,27,Tây Ninh
+28144,Long Hựu,Long Huu,commune,27,Tây Ninh
+28159,Cần Giuộc,Can Giuoc,commune,27,Tây Ninh
+28165,Phước Lý,Phuoc Ly,commune,27,Tây Ninh
+28177,Mỹ Lộc,My Loc,commune,27,Tây Ninh
+28201,Phước Vĩnh Tây,Phuoc Vinh Tay,commune,27,Tây Ninh
+28207,Tân Tập,Tan Tap,commune,27,Tây Ninh
+28210,Tầm Vu,Tam Vu,commune,27,Tây Ninh
+28222,Vĩnh Công,Vinh Cong,commune,27,Tây Ninh
+28225,Thuận Mỹ,Thuan My,commune,27,Tây Ninh
+28243,An Lục Long,An Luc Long,commune,27,Tây Ninh
+28249,Đạo Thạnh,Dao Thanh,ward,31,Đồng Tháp
+28261,Mỹ Tho,My Tho,ward,31,Đồng Tháp
+28270,Thới Sơn,Thoi Son,ward,31,Đồng Tháp
+28273,Mỹ Phong,My Phong,ward,31,Đồng Tháp
+28285,Trung An,Trung An,ward,31,Đồng Tháp
+28297,Long Thuận,Long Thuan,ward,31,Đồng Tháp
+28306,Gò Công,Go Cong,ward,31,Đồng Tháp
+28315,Bình Xuân,Binh Xuan,ward,31,Đồng Tháp
+28321,Tân Phước 1,Tan Phuoc 1,commune,31,Đồng Tháp
+28327,Tân Phước 2,Tan Phuoc 2,commune,31,Đồng Tháp
+28336,Hưng Thạnh,Hung Thanh,commune,31,Đồng Tháp
+28345,Tân Phước 3,Tan Phuoc 3,commune,31,Đồng Tháp
+28360,Cái Bè,Cai Be,commune,31,Đồng Tháp
+28366,Hậu Mỹ,Hau My,commune,31,Đồng Tháp
+28378,Mỹ Thiện,My Thien,commune,31,Đồng Tháp
+28393,Hội Cư,Hoi Cu,commune,31,Đồng Tháp
+28405,Mỹ Đức Tây,My Duc Tay,commune,31,Đồng Tháp
+28414,Mỹ Lợi,My Loi,commune,31,Đồng Tháp
+28426,Thanh Hưng,Thanh Hung,commune,31,Đồng Tháp
+28429,An Hữu,An Huu,commune,31,Đồng Tháp
+28435,Mỹ Phước Tây,My Phuoc Tay,ward,31,Đồng Tháp
+28436,Thanh Hoà,Thanh Hoa,ward,31,Đồng Tháp
+28439,Cai Lậy,Cai Lay,ward,31,Đồng Tháp
+28444,Thạnh Phú,Thanh Phu,commune,31,Đồng Tháp
+28456,Mỹ Thành,My Thanh,commune,31,Đồng Tháp
+28468,Tân Phú,Tan Phu,commune,31,Đồng Tháp
+28471,Bình Phú,Binh Phu,commune,31,Đồng Tháp
+28477,Nhị Quý,Nhi Quy,ward,31,Đồng Tháp
+28501,Hiệp Đức,Hiep Duc,commune,31,Đồng Tháp
+28504,Long Tiên,Long Tien,commune,31,Đồng Tháp
+28516,Ngũ Hiệp,Ngu Hiep,commune,31,Đồng Tháp
+28519,Châu Thành,Chau Thanh,commune,31,Đồng Tháp
+28525,Tân Hương,Tan Huong,commune,31,Đồng Tháp
+28537,Long Hưng,Long Hung,commune,31,Đồng Tháp
+28543,Long Định,Long Dinh,commune,31,Đồng Tháp
+28564,Bình Trưng,Binh Trung,commune,31,Đồng Tháp
+28576,Vĩnh Kim,Vinh Kim,commune,31,Đồng Tháp
+28582,Kim Sơn,Kim Son,commune,31,Đồng Tháp
+28594,Chợ Gạo,Cho Gao,commune,31,Đồng Tháp
+28603,Mỹ Tịnh An,My Tinh An,commune,31,Đồng Tháp
+28615,Lương Hoà Lạc,Luong Hoa Lac,commune,31,Đồng Tháp
+28627,Tân Thuận Bình,Tan Thuan Binh,commune,31,Đồng Tháp
+28633,An Thạnh Thuỷ,An Thanh Thuy,commune,31,Đồng Tháp
+28648,Bình Ninh,Binh Ninh,commune,31,Đồng Tháp
+28651,Vĩnh Bình,Vinh Binh,commune,31,Đồng Tháp
+28660,Đồng Sơn,Dong Son,commune,31,Đồng Tháp
+28663,Phú Thành,Phu Thanh,commune,31,Đồng Tháp
+28678,Vĩnh Hựu,Vinh Huu,commune,31,Đồng Tháp
+28687,Long Bình,Long Binh,commune,31,Đồng Tháp
+28693,Tân Thới,Tan Thoi,commune,31,Đồng Tháp
+28696,Tân Phú Đông,Tan Phu Dong,commune,31,Đồng Tháp
+28702,Tân Hoà,Tan Hoa,commune,31,Đồng Tháp
+28720,Gia Thuận,Gia Thuan,commune,31,Đồng Tháp
+28723,Tân Đông,Tan Dong,commune,31,Đồng Tháp
+28729,Sơn Qui,Son Qui,ward,31,Đồng Tháp
+28738,Tân Điền,Tan Dien,commune,31,Đồng Tháp
+28747,Gò Công Đông,Go Cong Dong,commune,31,Đồng Tháp
+28756,Phú Khương,Phu Khuong,ward,30,Vĩnh Long
+28777,An Hội,An Hoi,ward,30,Vĩnh Long
+28783,Sơn Đông,Son Dong,ward,30,Vĩnh Long
+28789,Bến Tre,Ben Tre,ward,30,Vĩnh Long
+28807,Giao Long,Giao Long,commune,30,Vĩnh Long
+28810,Phú Túc,Phu Tuc,commune,30,Vĩnh Long
+28840,Tân Phú,Tan Phu,commune,30,Vĩnh Long
+28858,Phú Tân,Phu Tan,ward,30,Vĩnh Long
+28861,Tiên Thuỷ,Tien Thuy,commune,30,Vĩnh Long
+28870,Chợ Lách,Cho Lach,commune,30,Vĩnh Long
+28879,Phú Phụng,Phu Phung,commune,30,Vĩnh Long
+28894,Vĩnh Thành,Vinh Thanh,commune,30,Vĩnh Long
+28901,Hưng Khánh Trung,Hung Khanh Trung,commune,30,Vĩnh Long
+28903,Mỏ Cày,Mo Cay,commune,30,Vĩnh Long
+28915,Phước Mỹ Trung,Phuoc My Trung,commune,30,Vĩnh Long
+28921,Tân Thành Bình,Tan Thanh Binh,commune,30,Vĩnh Long
+28945,Đồng Khởi,Dong Khoi,commune,30,Vĩnh Long
+28948,Nhuận Phú Tân,Nhuan Phu Tan,commune,30,Vĩnh Long
+28957,An Định,An Dinh,commune,30,Vĩnh Long
+28969,Thành Thới,Thanh Thoi,commune,30,Vĩnh Long
+28981,Hương Mỹ,Huong My,commune,30,Vĩnh Long
+28984,Giồng Trôm,Giong Trom,commune,30,Vĩnh Long
+28987,Lương Hoà,Luong Hoa,commune,30,Vĩnh Long
+28993,Lương Phú,Luong Phu,commune,30,Vĩnh Long
+28996,Châu Hoà,Chau Hoa,commune,30,Vĩnh Long
+29020,Phước Long,Phuoc Long,commune,30,Vĩnh Long
+29029,Tân Hào,Tan Hao,commune,30,Vĩnh Long
+29044,Hưng Nhượng,Hung Nhuong,commune,30,Vĩnh Long
+29050,Bình Đại,Binh Dai,commune,30,Vĩnh Long
+29062,Phú Thuận,Phu Thuan,commune,30,Vĩnh Long
+29077,Lộc Thuận,Loc Thuan,commune,30,Vĩnh Long
+29083,Châu Hưng,Chau Hung,commune,30,Vĩnh Long
+29089,Thạnh Trị,Thanh Tri,commune,30,Vĩnh Long
+29104,Thạnh Phước,Thanh Phuoc,commune,30,Vĩnh Long
+29107,Thới Thuận,Thoi Thuan,commune,30,Vĩnh Long
+29110,Ba Tri,Ba Tri,commune,30,Vĩnh Long
+29122,Mỹ Chánh Hoà,My Chanh Hoa,commune,30,Vĩnh Long
+29125,Bảo Thạnh,Bao Thanh,commune,30,Vĩnh Long
+29137,Tân Xuân,Tan Xuan,commune,30,Vĩnh Long
+29143,An Ngãi Trung,An Ngai Trung,commune,30,Vĩnh Long
+29158,An Hiệp,An Hiep,commune,30,Vĩnh Long
+29167,Tân Thuỷ,Tan Thuy,commune,30,Vĩnh Long
+29182,Thạnh Phú,Thanh Phu,commune,30,Vĩnh Long
+29191,Quới Điền,Quoi Dien,commune,30,Vĩnh Long
+29194,Đại Điền,Dai Dien,commune,30,Vĩnh Long
+29221,Thạnh Hải,Thanh Hai,commune,30,Vĩnh Long
+29224,An Qui,An Qui,commune,30,Vĩnh Long
+29227,Thạnh Phong,Thanh Phong,commune,30,Vĩnh Long
+29242,Trà Vinh,Tra Vinh,ward,30,Vĩnh Long
+29254,Nguyệt Hoá,Nguyet Hoa,ward,30,Vĩnh Long
+29263,Long Đức,Long Duc,ward,30,Vĩnh Long
+29266,Càng Long,Cang Long,commune,30,Vĩnh Long
+29275,An Trường,An Truong,commune,30,Vĩnh Long
+29278,Tân An,Tan An,commune,30,Vĩnh Long
+29287,Bình Phú,Binh Phu,commune,30,Vĩnh Long
+29302,Nhị Long,Nhi Long,commune,30,Vĩnh Long
+29308,Cầu Kè,Cau Ke,commune,30,Vĩnh Long
+29317,An Phú Tân,An Phu Tan,commune,30,Vĩnh Long
+29329,Phong Thạnh,Phong Thanh,commune,30,Vĩnh Long
+29335,Tam Ngãi,Tam Ngai,commune,30,Vĩnh Long
+29341,Tiểu Cần,Tieu Can,commune,30,Vĩnh Long
+29362,Hùng Hoà,Hung Hoa,commune,30,Vĩnh Long
+29365,Tập Ngãi,Tap Ngai,commune,30,Vĩnh Long
+29371,Tân Hoà,Tan Hoa,commune,30,Vĩnh Long
+29374,Châu Thành,Chau Thanh,commune,30,Vĩnh Long
+29386,Song Lộc,Song Loc,commune,30,Vĩnh Long
+29398,Hoà Thuận,Hoa Thuan,ward,30,Vĩnh Long
+29407,Hưng Mỹ,Hung My,commune,30,Vĩnh Long
+29410,Hoà Minh,Hoa Minh,commune,30,Vĩnh Long
+29413,Long Hoà,Long Hoa,commune,30,Vĩnh Long
+29416,Cầu Ngang,Cau Ngang,commune,30,Vĩnh Long
+29419,Mỹ Long,My Long,commune,30,Vĩnh Long
+29431,Vinh Kim,Vinh Kim,commune,30,Vĩnh Long
+29446,Nhị Trường,Nhi Truong,commune,30,Vĩnh Long
+29455,Hiệp Mỹ,Hiep My,commune,30,Vĩnh Long
+29461,Trà Cú,Tra Cu,commune,30,Vĩnh Long
+29467,Tập Sơn,Tap Son,commune,30,Vĩnh Long
+29476,Lưu Nghiệp Anh,Luu Nghiep Anh,commune,30,Vĩnh Long
+29489,Hàm Giang,Ham Giang,commune,30,Vĩnh Long
+29491,Đại An,Dai An,commune,30,Vĩnh Long
+29497,Đôn Châu,Don Chau,commune,30,Vĩnh Long
+29506,Long Hiệp,Long Hiep,commune,30,Vĩnh Long
+29512,Duyên Hải,Duyen Hai,ward,30,Vĩnh Long
+29513,Long Thành,Long Thanh,commune,30,Vĩnh Long
+29516,Trường Long Hoà,Truong Long Hoa,ward,30,Vĩnh Long
+29518,Long Hữu,Long Huu,commune,30,Vĩnh Long
+29530,Ngũ Lạc,Ngu Lac,commune,30,Vĩnh Long
+29533,Long Vĩnh,Long Vinh,commune,30,Vĩnh Long
+29536,Đông Hải,Dong Hai,commune,30,Vĩnh Long
+29551,Long Châu,Long Chau,ward,30,Vĩnh Long
+29557,Phước Hậu,Phuoc Hau,ward,30,Vĩnh Long
+29566,Tân Ngãi,Tan Ngai,ward,30,Vĩnh Long
+29584,An Bình,An Binh,commune,30,Vĩnh Long
+29590,Thanh Đức,Thanh Duc,ward,30,Vĩnh Long
+29593,Tân Hạnh,Tan Hanh,ward,30,Vĩnh Long
+29602,Long Hồ,Long Ho,commune,30,Vĩnh Long
+29611,Phú Quới,Phu Quoi,commune,30,Vĩnh Long
+29623,Nhơn Phú,Nhon Phu,commune,30,Vĩnh Long
+29638,Bình Phước,Binh Phuoc,commune,30,Vĩnh Long
+29641,Cái Nhum,Cai Nhum,commune,30,Vĩnh Long
+29653,Tân Long Hội,Tan Long Hoi,commune,30,Vĩnh Long
+29659,Trung Thành,Trung Thanh,commune,30,Vĩnh Long
+29668,Quới An,Quoi An,commune,30,Vĩnh Long
+29677,Quới Thiện,Quoi Thien,commune,30,Vĩnh Long
+29683,Trung Hiệp,Trung Hiep,commune,30,Vĩnh Long
+29698,Trung Ngãi,Trung Ngai,commune,30,Vĩnh Long
+29701,Hiếu Phụng,Hieu Phung,commune,30,Vĩnh Long
+29713,Hiếu Thành,Hieu Thanh,commune,30,Vĩnh Long
+29719,Tam Bình,Tam Binh,commune,30,Vĩnh Long
+29728,Cái Ngang,Cai Ngang,commune,30,Vĩnh Long
+29734,Hoà Hiệp,Hoa Hiep,commune,30,Vĩnh Long
+29740,Song Phú,Song Phu,commune,30,Vĩnh Long
+29767,Ngãi Tứ,Ngai Tu,commune,30,Vĩnh Long
+29770,Cái Vồn,Cai Von,ward,30,Vĩnh Long
+29771,Bình Minh,Binh Minh,ward,30,Vĩnh Long
+29785,Tân Lược,Tan Luoc,commune,30,Vĩnh Long
+29788,Mỹ Thuận,My Thuan,commune,30,Vĩnh Long
+29800,Tân Quới,Tan Quoi,commune,30,Vĩnh Long
+29812,Đông Thành,Dong Thanh,ward,30,Vĩnh Long
+29821,Trà Ôn,Tra On,commune,30,Vĩnh Long
+29830,Hoà Bình,Hoa Binh,commune,30,Vĩnh Long
+29836,Trà Côn,Tra Con,commune,30,Vĩnh Long
+29845,Vĩnh Xuân,Vinh Xuan,commune,30,Vĩnh Long
+29857,Lục Sĩ Thành,Luc Si Thanh,commune,30,Vĩnh Long
+29869,Cao Lãnh,Cao Lanh,ward,31,Đồng Tháp
+29884,Mỹ Ngãi,My Ngai,ward,31,Đồng Tháp
+29888,Mỹ Trà,My Tra,ward,31,Đồng Tháp
+29905,Sa Đéc,Sa Dec,ward,31,Đồng Tháp
+29926,Tân Hồng,Tan Hong,commune,31,Đồng Tháp
+29929,Tân Hộ Cơ,Tan Ho Co,commune,31,Đồng Tháp
+29938,Tân Thành,Tan Thanh,commune,31,Đồng Tháp
+29944,An Phước,An Phuoc,commune,31,Đồng Tháp
+29954,An Bình,An Binh,ward,31,Đồng Tháp
+29955,Hồng Ngự,Hong Ngu,ward,31,Đồng Tháp
+29971,Thường Phước,Thuong Phuoc,commune,31,Đồng Tháp
+29978,Thường Lạc,Thuong Lac,ward,31,Đồng Tháp
+29983,Long Khánh,Long Khanh,commune,31,Đồng Tháp
+29992,Long Phú Thuận,Long Phu Thuan,commune,31,Đồng Tháp
+30001,Tràm Chim,Tram Chim,commune,31,Đồng Tháp
+30010,Tam Nông,Tam Nong,commune,31,Đồng Tháp
+30019,An Hoà,An Hoa,commune,31,Đồng Tháp
+30025,Phú Cường,Phu Cuong,commune,31,Đồng Tháp
+30028,An Long,An Long,commune,31,Đồng Tháp
+30034,Phú Thọ,Phu Tho,commune,31,Đồng Tháp
+30037,Tháp Mười,Thap Muoi,commune,31,Đồng Tháp
+30043,Phương Thịnh,Phuong Thinh,commune,31,Đồng Tháp
+30046,Trường Xuân,Truong Xuan,commune,31,Đồng Tháp
+30055,Mỹ Quí,My Qui,commune,31,Đồng Tháp
+30061,Đốc Binh Kiều,Doc Binh Kieu,commune,31,Đồng Tháp
+30073,Thanh Mỹ,Thanh My,commune,31,Đồng Tháp
+30076,Mỹ Thọ,My Tho,commune,31,Đồng Tháp
+30085,Ba Sao,Ba Sao,commune,31,Đồng Tháp
+30088,Phong Mỹ,Phong My,commune,31,Đồng Tháp
+30112,Mỹ Hiệp,My Hiep,commune,31,Đồng Tháp
+30118,Bình Hàng Trung,Binh Hang Trung,commune,31,Đồng Tháp
+30130,Thanh Bình,Thanh Binh,commune,31,Đồng Tháp
+30154,Tân Long,Tan Long,commune,31,Đồng Tháp
+30157,Tân Thạnh,Tan Thanh,commune,31,Đồng Tháp
+30163,Bình Thành,Binh Thanh,commune,31,Đồng Tháp
+30169,Lấp Vò,Lap Vo,commune,31,Đồng Tháp
+30178,Mỹ An Hưng,My An Hung,commune,31,Đồng Tháp
+30184,Tân Khánh Trung,Tan Khanh Trung,commune,31,Đồng Tháp
+30208,Hoà Long,Hoa Long,commune,31,Đồng Tháp
+30214,Tân Dương,Tan Duong,commune,31,Đồng Tháp
+30226,Lai Vung,Lai Vung,commune,31,Đồng Tháp
+30235,Phong Hoà,Phong Hoa,commune,31,Đồng Tháp
+30244,Phú Hựu,Phu Huu,commune,31,Đồng Tháp
+30253,Tân Nhuận Đông,Tan Nhuan Dong,commune,31,Đồng Tháp
+30259,Tân Phú Trung,Tan Phu Trung,commune,31,Đồng Tháp
+30292,Bình Đức,Binh Duc,ward,32,An Giang
+30301,Mỹ Thới,My Thoi,ward,32,An Giang
+30307,Long Xuyên,Long Xuyen,ward,32,An Giang
+30313,Mỹ Hoà Hưng,My Hoa Hung,commune,32,An Giang
+30316,Châu Đốc,Chau Doc,ward,32,An Giang
+30325,Vĩnh Tế,Vinh Te,ward,32,An Giang
+30337,An Phú,An Phu,commune,32,An Giang
+30341,Khánh Bình,Khanh Binh,commune,32,An Giang
+30346,Nhơn Hội,Nhon Hoi,commune,32,An Giang
+30352,Phú Hữu,Phu Huu,commune,32,An Giang
+30367,Vĩnh Hậu,Vinh Hau,commune,32,An Giang
+30376,Tân Châu,Tan Chau,ward,32,An Giang
+30377,Long Phú,Long Phu,ward,32,An Giang
+30385,Vĩnh Xương,Vinh Xuong,commune,32,An Giang
+30388,Tân An,Tan An,commune,32,An Giang
+30403,Châu Phong,Chau Phong,commune,32,An Giang
+30406,Phú Tân,Phu Tan,commune,32,An Giang
+30409,Chợ Vàm,Cho Vam,commune,32,An Giang
+30421,Phú Lâm,Phu Lam,commune,32,An Giang
+30430,Hoà Lạc,Hoa Lac,commune,32,An Giang
+30436,Phú An,Phu An,commune,32,An Giang
+30445,Bình Thạnh Đông,Binh Thanh Dong,commune,32,An Giang
+30463,Châu Phú,Chau Phu,commune,32,An Giang
+30469,Mỹ Đức,My Duc,commune,32,An Giang
+30478,Vĩnh Thạnh Trung,Vinh Thanh Trung,commune,32,An Giang
+30481,Thạnh Mỹ Tây,Thanh My Tay,commune,32,An Giang
+30487,Bình Mỹ,Binh My,commune,32,An Giang
+30502,Thới Sơn,Thoi Son,ward,32,An Giang
+30505,Chi Lăng,Chi Lang,ward,32,An Giang
+30520,Tịnh Biên,Tinh Bien,ward,32,An Giang
+30526,An Cư,An Cu,commune,32,An Giang
+30538,Núi Cấm,Nui Cam,commune,32,An Giang
+30544,Tri Tôn,Tri Ton,commune,32,An Giang
+30547,Ba Chúc,Ba Chuc,commune,32,An Giang
+30568,Vĩnh Gia,Vinh Gia,commune,32,An Giang
+30577,Ô Lâm,O Lam,commune,32,An Giang
+30580,Cô Tô,Co To,commune,32,An Giang
+30589,An Châu,An Chau,commune,32,An Giang
+30595,Cần Đăng,Can Dang,commune,32,An Giang
+30604,Vĩnh An,Vinh An,commune,32,An Giang
+30607,Bình Hoà,Binh Hoa,commune,32,An Giang
+30619,Vĩnh Hanh,Vinh Hanh,commune,32,An Giang
+30628,Chợ Mới,Cho Moi,commune,32,An Giang
+30631,Long Điền,Long Dien,commune,32,An Giang
+30643,Cù Lao Giêng,Cu Lao Gieng,commune,32,An Giang
+30658,Nhơn Mỹ,Nhon My,commune,32,An Giang
+30664,Long Kiến,Long Kien,commune,32,An Giang
+30673,Hội An,Hoi An,commune,32,An Giang
+30682,Thoại Sơn,Thoai Son,commune,32,An Giang
+30685,Phú Hoà,Phu Hoa,commune,32,An Giang
+30688,Óc Eo,Oc Eo,commune,32,An Giang
+30691,Tây Phú,Tay Phu,commune,32,An Giang
+30697,Vĩnh Trạch,Vinh Trach,commune,32,An Giang
+30709,Định Mỹ,Dinh My,commune,32,An Giang
+30742,Rạch Giá,Rach Gia,ward,32,An Giang
+30760,Vĩnh Thông,Vinh Thong,ward,32,An Giang
+30766,Tô Châu,To Chau,ward,32,An Giang
+30769,Hà Tiên,Ha Tien,ward,32,An Giang
+30781,Tiên Hải,Tien Hai,commune,32,An Giang
+30787,Kiên Lương,Kien Luong,commune,32,An Giang
+30790,Hoà Điền,Hoa Dien,commune,32,An Giang
+30793,Vĩnh Điều,Vinh Dieu,commune,32,An Giang
+30796,Giang Thành,Giang Thanh,commune,32,An Giang
+30811,Sơn Hải,Son Hai,commune,32,An Giang
+30814,Hòn Nghệ,Hon Nghe,commune,32,An Giang
+30817,Hòn Đất,Hon Dat,commune,32,An Giang
+30823,Bình Sơn,Binh Son,commune,32,An Giang
+30826,Bình Giang,Binh Giang,commune,32,An Giang
+30835,Sơn Kiên,Son Kien,commune,32,An Giang
+30838,Mỹ Thuận,My Thuan,commune,32,An Giang
+30850,Tân Hiệp,Tan Hiep,commune,32,An Giang
+30856,Tân Hội,Tan Hoi,commune,32,An Giang
+30874,Thạnh Đông,Thanh Dong,commune,32,An Giang
+30880,Châu Thành,Chau Thanh,commune,32,An Giang
+30886,Thạnh Lộc,Thanh Loc,commune,32,An Giang
+30898,Bình An,Binh An,commune,32,An Giang
+30904,Giồng Riềng,Giong Rieng,commune,32,An Giang
+30910,Thạnh Hưng,Thanh Hung,commune,32,An Giang
+30928,Ngọc Chúc,Ngoc Chuc,commune,32,An Giang
+30934,Hoà Hưng,Hoa Hung,commune,32,An Giang
+30943,Long Thạnh,Long Thanh,commune,32,An Giang
+30949,Hoà Thuận,Hoa Thuan,commune,32,An Giang
+30952,Gò Quao,Go Quao,commune,32,An Giang
+30958,Định Hoà,Dinh Hoa,commune,32,An Giang
+30970,Vĩnh Hoà Hưng,Vinh Hoa Hung,commune,32,An Giang
+30982,Vĩnh Tuy,Vinh Tuy,commune,32,An Giang
+30985,An Biên,An Bien,commune,32,An Giang
+30988,Tây Yên,Tay Yen,commune,32,An Giang
+31006,Đông Thái,Dong Thai,commune,32,An Giang
+31012,Vĩnh Hoà,Vinh Hoa,commune,32,An Giang
+31018,An Minh,An Minh,commune,32,An Giang
+31024,Đông Hoà,Dong Hoa,commune,32,An Giang
+31027,U Minh Thượng,U Minh Thuong,commune,32,An Giang
+31031,Tân Thạnh,Tan Thanh,commune,32,An Giang
+31036,Đông Hưng,Dong Hung,commune,32,An Giang
+31042,Vân Khánh,Van Khanh,commune,32,An Giang
+31051,Vĩnh Phong,Vinh Phong,commune,32,An Giang
+31064,Vĩnh Bình,Vinh Binh,commune,32,An Giang
+31069,Vĩnh Thuận,Vinh Thuan,commune,32,An Giang
+31078,Phú Quốc,Phu Quoc,special zone,32,An Giang
+31105,Thổ Châu,Tho Chau,special zone,32,An Giang
+31108,Kiên Hải,Kien Hai,special zone,32,An Giang
+31120,Cái Khế,Cai Khe,ward,33,Cần Thơ
+31135,Ninh Kiều,Ninh Kieu,ward,33,Cần Thơ
+31147,Tân An,Tan An,ward,33,Cần Thơ
+31150,An Bình,An Binh,ward,33,Cần Thơ
+31153,Ô Môn,O Mon,ward,33,Cần Thơ
+31157,Thới Long,Thoi Long,ward,33,Cần Thơ
+31162,Phước Thới,Phuoc Thoi,ward,33,Cần Thơ
+31168,Bình Thuỷ,Binh Thuy,ward,33,Cần Thơ
+31174,Thới An Đông,Thoi An Dong,ward,33,Cần Thơ
+31183,Long Tuyền,Long Tuyen,ward,33,Cần Thơ
+31186,Cái Răng,Cai Rang,ward,33,Cần Thơ
+31201,Hưng Phú,Hung Phu,ward,33,Cần Thơ
+31207,Thốt Nốt,Thot Not,ward,33,Cần Thơ
+31213,Tân Lộc,Tan Loc,ward,33,Cần Thơ
+31217,Trung Nhứt,Trung Nhut,ward,33,Cần Thơ
+31228,Thuận Hưng,Thuan Hung,ward,33,Cần Thơ
+31231,Thạnh An,Thanh An,commune,33,Cần Thơ
+31232,Vĩnh Thạnh,Vinh Thanh,commune,33,Cần Thơ
+31237,Vĩnh Trinh,Vinh Trinh,commune,33,Cần Thơ
+31246,Thạnh Quới,Thanh Quoi,commune,33,Cần Thơ
+31249,Thạnh Phú,Thanh Phu,commune,33,Cần Thơ
+31255,Trung Hưng,Trung Hung,commune,33,Cần Thơ
+31258,Thới Lai,Thoi Lai,commune,33,Cần Thơ
+31261,Cờ Đỏ,Co Do,commune,33,Cần Thơ
+31264,Thới Hưng,Thoi Hung,commune,33,Cần Thơ
+31273,Đông Hiệp,Dong Hiep,commune,33,Cần Thơ
+31282,Đông Thuận,Dong Thuan,commune,33,Cần Thơ
+31288,Trường Thành,Truong Thanh,commune,33,Cần Thơ
+31294,Trường Xuân,Truong Xuan,commune,33,Cần Thơ
+31299,Phong Điền,Phong Dien,commune,33,Cần Thơ
+31309,Trường Long,Truong Long,commune,33,Cần Thơ
+31315,Nhơn Ái,Nhon Ai,commune,33,Cần Thơ
+31321,Vị Thanh,Vi Thanh,ward,33,Cần Thơ
+31333,Vị Tân,Vi Tan,ward,33,Cần Thơ
+31338,Hoả Lựu,Hoa Luu,commune,33,Cần Thơ
+31340,Ngã Bảy,Nga Bay,ward,33,Cần Thơ
+31342,Tân Hoà,Tan Hoa,commune,33,Cần Thơ
+31348,Trường Long Tây,Truong Long Tay,commune,33,Cần Thơ
+31360,Thạnh Xuân,Thanh Xuan,commune,33,Cần Thơ
+31366,Châu Thành,Chau Thanh,commune,33,Cần Thơ
+31369,Đông Phước,Dong Phuoc,commune,33,Cần Thơ
+31378,Phú Hữu,Phu Huu,commune,33,Cần Thơ
+31393,Hoà An,Hoa An,commune,33,Cần Thơ
+31396,Hiệp Hưng,Hiep Hung,commune,33,Cần Thơ
+31399,Tân Bình,Tan Binh,commune,33,Cần Thơ
+31408,Thạnh Hoà,Thanh Hoa,commune,33,Cần Thơ
+31411,Đại Thành,Dai Thanh,ward,33,Cần Thơ
+31420,Phụng Hiệp,Phung Hiep,commune,33,Cần Thơ
+31426,Phương Bình,Phuong Binh,commune,33,Cần Thơ
+31432,Tân Phước Hưng,Tan Phuoc Hung,commune,33,Cần Thơ
+31441,Vị Thuỷ,Vi Thuy,commune,33,Cần Thơ
+31453,Vĩnh Thuận Đông,Vinh Thuan Dong,commune,33,Cần Thơ
+31459,Vĩnh Tường,Vinh Tuong,commune,33,Cần Thơ
+31465,Vị Thanh 1,Vi Thanh 1,commune,33,Cần Thơ
+31471,Long Mỹ,Long My,ward,33,Cần Thơ
+31473,Long Bình,Long Binh,ward,33,Cần Thơ
+31480,Long Phú 1,Long Phu 1,ward,33,Cần Thơ
+31489,Vĩnh Viễn,Vinh Vien,commune,33,Cần Thơ
+31492,Lương Tâm,Luong Tam,commune,33,Cần Thơ
+31495,Xà Phiên,Xa Phien,commune,33,Cần Thơ
+31507,Sóc Trăng,Soc Trang,ward,33,Cần Thơ
+31510,Phú Lợi,Phu Loi,ward,33,Cần Thơ
+31528,Kế Sách,Ke Sach,commune,33,Cần Thơ
+31531,An Lạc Thôn,An Lac Thon,commune,33,Cần Thơ
+31537,Phong Nẫm,Phong Nam,commune,33,Cần Thơ
+31540,Thới An Hội,Thoi An Hoi,commune,33,Cần Thơ
+31552,Nhơn Mỹ,Nhon My,commune,33,Cần Thơ
+31561,Đại Hải,Dai Hai,commune,33,Cần Thơ
+31567,Mỹ Tú,My Tu,commune,33,Cần Thơ
+31569,Phú Tâm,Phu Tam,commune,33,Cần Thơ
+31570,Hồ Đắc Kiện,Ho Dac Kien,commune,33,Cần Thơ
+31579,Long Hưng,Long Hung,commune,33,Cần Thơ
+31582,Thuận Hoà,Thuan Hoa,commune,33,Cần Thơ
+31591,Mỹ Hương,My Huong,commune,33,Cần Thơ
+31594,An Ninh,An Ninh,commune,33,Cần Thơ
+31603,Mỹ Phước,My Phuoc,commune,33,Cần Thơ
+31615,An Thạnh,An Thanh,commune,33,Cần Thơ
+31633,Cù Lao Dung,Cu Lao Dung,commune,33,Cần Thơ
+31639,Long Phú,Long Phu,commune,33,Cần Thơ
+31645,Đại Ngãi,Dai Ngai,commune,33,Cần Thơ
+31654,Trường Khánh,Truong Khanh,commune,33,Cần Thơ
+31666,Tân Thạnh,Tan Thanh,commune,33,Cần Thơ
+31673,Trần Đề,Tran De,commune,33,Cần Thơ
+31675,Liêu Tú,Lieu Tu,commune,33,Cần Thơ
+31679,Lịch Hội Thượng,Lich Hoi Thuong,commune,33,Cần Thơ
+31684,Mỹ Xuyên,My Xuyen,ward,33,Cần Thơ
+31687,Tài Văn,Tai Van,commune,33,Cần Thơ
+31699,Thạnh Thới An,Thanh Thoi An,commune,33,Cần Thơ
+31708,Nhu Gia,Nhu Gia,commune,33,Cần Thơ
+31717,Hoà Tú,Hoa Tu,commune,33,Cần Thơ
+31723,Ngọc Tố,Ngoc To,commune,33,Cần Thơ
+31726,Gia Hoà,Gia Hoa,commune,33,Cần Thơ
+31732,Ngã Năm,Nga Nam,ward,33,Cần Thơ
+31741,Tân Long,Tan Long,commune,33,Cần Thơ
+31753,Mỹ Quới,My Quoi,ward,33,Cần Thơ
+31756,Phú Lộc,Phu Loc,commune,33,Cần Thơ
+31759,Lâm Tân,Lam Tan,commune,33,Cần Thơ
+31777,Vĩnh Lợi,Vinh Loi,commune,33,Cần Thơ
+31783,Vĩnh Châu,Vinh Chau,ward,33,Cần Thơ
+31789,Khánh Hoà,Khanh Hoa,ward,33,Cần Thơ
+31795,Vĩnh Hải,Vinh Hai,commune,33,Cần Thơ
+31804,Vĩnh Phước,Vinh Phuoc,ward,33,Cần Thơ
+31810,Lai Hoà,Lai Hoa,commune,33,Cần Thơ
+31825,Bạc Liêu,Bac Lieu,ward,34,Cà Mau
+31834,Vĩnh Trạch,Vinh Trach,ward,34,Cà Mau
+31840,Hiệp Thành,Hiep Thanh,ward,34,Cà Mau
+31843,Hồng Dân,Hong Dan,commune,34,Cà Mau
+31849,Ninh Quới,Ninh Quoi,commune,34,Cà Mau
+31858,Vĩnh Lộc,Vinh Loc,commune,34,Cà Mau
+31864,Ninh Thạnh Lợi,Ninh Thanh Loi,commune,34,Cà Mau
+31867,Phước Long,Phuoc Long,commune,34,Cà Mau
+31876,Vĩnh Phước,Vinh Phuoc,commune,34,Cà Mau
+31882,Vĩnh Thanh,Vinh Thanh,commune,34,Cà Mau
+31885,Phong Hiệp,Phong Hiep,commune,34,Cà Mau
+31891,Hoà Bình,Hoa Binh,commune,34,Cà Mau
+31894,Châu Thới,Chau Thoi,commune,34,Cà Mau
+31900,Vĩnh Lợi,Vinh Loi,commune,34,Cà Mau
+31906,Hưng Hội,Hung Hoi,commune,34,Cà Mau
+31918,Vĩnh Mỹ,Vinh My,commune,34,Cà Mau
+31927,Vĩnh Hậu,Vinh Hau,commune,34,Cà Mau
+31942,Giá Rai,Gia Rai,ward,34,Cà Mau
+31951,Láng Tròn,Lang Tron,ward,34,Cà Mau
+31957,Phong Thạnh,Phong Thanh,commune,34,Cà Mau
+31972,Gành Hào,Ganh Hao,commune,34,Cà Mau
+31975,Đông Hải,Dong Hai,commune,34,Cà Mau
+31985,Long Điền,Long Dien,commune,34,Cà Mau
+31988,An Trạch,An Trach,commune,34,Cà Mau
+31993,Định Thành,Dinh Thanh,commune,34,Cà Mau
+32002,An Xuyên,An Xuyen,ward,34,Cà Mau
+32014,Lý Văn Lâm,Ly Van Lam,ward,34,Cà Mau
+32025,Tân Thành,Tan Thanh,ward,34,Cà Mau
+32041,Hoà Thành,Hoa Thanh,ward,34,Cà Mau
+32044,Nguyễn Phích,Nguyen Phich,commune,34,Cà Mau
+32047,U Minh,U Minh,commune,34,Cà Mau
+32059,Khánh An,Khanh An,commune,34,Cà Mau
+32062,Khánh Lâm,Khanh Lam,commune,34,Cà Mau
+32065,Thới Bình,Thoi Binh,commune,34,Cà Mau
+32069,Biển Bạch,Bien Bach,commune,34,Cà Mau
+32071,Trí Phải,Tri Phai,commune,34,Cà Mau
+32083,Tân Lộc,Tan Loc,commune,34,Cà Mau
+32092,Hồ Thị Kỷ,Ho Thi Ky,commune,34,Cà Mau
+32095,Trần Văn Thời,Tran Van Thoi,commune,34,Cà Mau
+32098,Sông Đốc,Song Doc,commune,34,Cà Mau
+32104,Đá Bạc,Da Bac,commune,34,Cà Mau
+32110,Khánh Bình,Khanh Binh,commune,34,Cà Mau
+32119,Khánh Hưng,Khanh Hung,commune,34,Cà Mau
+32128,Cái Nước,Cai Nuoc,commune,34,Cà Mau
+32134,Lương Thế Trân,Luong The Tran,commune,34,Cà Mau
+32137,Tân Hưng,Tan Hung,commune,34,Cà Mau
+32140,Hưng Mỹ,Hung My,commune,34,Cà Mau
+32152,Đầm Dơi,Dam Doi,commune,34,Cà Mau
+32155,Tạ An Khương,Ta An Khuong,commune,34,Cà Mau
+32161,Trần Phán,Tran Phan,commune,34,Cà Mau
+32167,Tân Thuận,Tan Thuan,commune,34,Cà Mau
+32182,Quách Phẩm,Quach Pham,commune,34,Cà Mau
+32185,Thanh Tùng,Thanh Tung,commune,34,Cà Mau
+32188,Tân Tiến,Tan Tien,commune,34,Cà Mau
+32191,Năm Căn,Nam Can,commune,34,Cà Mau
+32201,Đất Mới,Dat Moi,commune,34,Cà Mau
+32206,Tam Giang,Tam Giang,commune,34,Cà Mau
+32212,Cái Đôi Vàm,Cai Doi Vam,commune,34,Cà Mau
+32214,Phú Mỹ,Phu My,commune,34,Cà Mau
+32218,Phú Tân,Phu Tan,commune,34,Cà Mau
+32227,Nguyễn Việt Khái,Nguyen Viet Khai,commune,34,Cà Mau
+32236,Tân Ân,Tan An,commune,34,Cà Mau
+32244,Phan Ngọc Hiển,Phan Ngoc Hien,commune,34,Cà Mau
+32248,Đất Mũi,Dat Mui,commune,34,Cà Mau

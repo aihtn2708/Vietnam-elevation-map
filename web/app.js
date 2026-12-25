@@ -15,7 +15,7 @@ const DETAIL = {
 };
 // The open dataset lives beside this page in open-data/ and in the repository.
 const REPO = "https://github.com/aihtn2708/vietnam-elevation-map/";
-const FILES = [["All files and guide", "tree/main/web/open-data"], ["Database (GeoPackage)", "raw/main/web/open-data/vietnam-elevation.gpkg"],
+const FILES = [["All files and guide", "tree/main/web/open-data"], ["Name a peak or fix a fact", "blob/main/CONTRIBUTING.md"], ["Database (GeoPackage)", "raw/main/web/open-data/vietnam-elevation.gpkg"],
   ["34 provinces, CSV", "blob/main/web/open-data/csv/provinces_2025.csv"], ["63 provinces, CSV", "blob/main/web/open-data/csv/provinces_pre2025.csv"],
   ["Peaks, CSV", "blob/main/web/open-data/csv/peaks.csv"], ["National parks, CSV", "blob/main/web/open-data/csv/national_parks.csv"],
   ["Fact checks, CSV", "blob/main/web/open-data/csv/fact_checks.csv"]];
@@ -215,7 +215,7 @@ function drawPlaces() {
     const b = el("button"), t = el("div", "tube"), lo = el("i", "k1"), hi = el("i", "k2");
     b.type = "button"; lo.style.height = `calc(${at(p.b)}% + 15px)`; hi.style.bottom = at(p.b) + "%"; hi.style.height = at(p.r) + "%";
     if (at(p.b) > 2) t.append(lo);
-    t.append(hi); b.append(el("b", "", approx(p)), t, el("em", "", "+" + nf.format(p.r) + " m"), el("small", "", "from " + nf.format(p.b) + " m"), el("span", "", p.n || "Unnamed"));
+    t.append(hi); b.append(el("b", "", approx(p)), t, el("em", "", "+" + nf.format(p.r) + " m"), el("small", "", "from " + nf.format(p.b) + " m"), el("span", "", p.n || "Unnamed " + p.id));
     b.onclick = () => flyPeak(p); b.peak = p;
     return b;
   }));
@@ -229,25 +229,59 @@ function drawPlaces() {
   $("parks").replaceChildren(...some.map(k => {
     const li = document.createElement("li"), b = document.createElement("button"), v = svgEl("svg", { "aria-hidden": "true" }), t = document.createElement("span"), y = document.createElement("small"), a = document.createElement("span");
     v.append(svgEl("use", { href: "#i-tree" })); b.type = "button"; t.textContent = k.n; y.textContent = "National park since " + k.year; t.append(y); a.textContent = nf.format(Math.round(k.ha / 100)) + " km²";
-    b.append(v, t, a); b.onclick = () => flyPark(k); li.append(b);
+    b.append(v, t, a); b.onclick = () => flyPark(k); b.park = k; li.append(b);
     return li;
   }));
-  $("parks").hidden = !some.length;
+  $("parks").hidden = !some.length; showPark(null);
 }
 
+/** What the peak and park panels share: description, voice, position, and a way to correct it. */
+const player = new Audio();
+function details(o, isPeak) {
+  const out = [], line = (label, text) => { const e = el("p"); e.append(el("strong", "", label + " "), text); out.push(e); };
+  if (o.t) line("Terrain", o.t); else if (isPeak) line("Landform", o.lf[0].toUpperCase() + o.lf.slice(1) + ".");
+  if (o.v) line("Vegetation", o.v); else if (isPeak) line("Natural belt", `${o.nb[0].toUpperCase() + o.nb.slice(1)}, going by the height of the summit.`);
+  player.pause(); player.onplay = player.onpause = player.onerror = null;
+  if (o.au) {
+    const b = el("button", "listen"), idle = `Listen in Vietnamese, ${o.au} s`;
+    b.type = "button"; b.textContent = idle; b.title = "Synthetic voice, VieNeu-TTS";
+    b.onclick = () => {
+      if (!player.paused) { player.pause(); return; }
+      if (!player.src.endsWith(`audio/${o.id}.mp3`)) player.src = `audio/${o.id}.mp3`;
+      player.onplay = () => { b.textContent = "Pause"; }; player.onpause = () => { b.textContent = idle; }; player.onerror = () => { b.textContent = "The recording could not be loaded"; };
+      player.play().catch(() => {});
+    };
+    out.push(b);
+  }
+  const at = el("p", "small"), link = (text, href) => { const a = el("a", "", text); a.href = href; return a; }, q = new URLSearchParams({
+    template: "suggest-a-change.yml", title: `${o.id} ${o.n || "unnamed peak"}: `, place: o.id,
+    now: isPeak ? `${o.n || "no name"}, ${o.h} m, ${o.y}, ${o.x}` : `${o.n}, ${o.ha} ha, since ${o.year}, ${o.y}, ${o.x}` });
+  at.append(`${o.id}, ${o.y}° N ${o.x}° E. `, link("Find it on OpenTopoMap", `https://opentopomap.org/#marker=${isPeak ? 14 : 11}/${o.y}/${o.x}`), " or ",
+    link(o.n ? "suggest a change" : "suggest a name", REPO + "issues/new?" + q), ".");
+  if (o.o) at.prepend(`Also called ${o.o}. `);
+  if (o.by) at.append(` Thanks to ${o.by}.`);
+  out.push(at);
+  return out;
+}
 /** The three figures behind a tube: where the climb starts, how high it is, where it ends. */
 function showClimb(p) {
   for (const b of $("caps").children) b.setAttribute("aria-pressed", b.peak === p);
   const step = (cls, value, name, text) => { const li = el("li", cls), d = el("div"); d.append(el("strong", "", name), text); li.append(el("b", "", value), d); return li; };
-  const steps = el("ol"), side = el("button", "", "See the slope from the side");
+  const steps = el("ol"), side = el("button", "wide", "See the slope from the side");
   steps.append(step("k1", nf.format(p.b) + " m", "Foothills", `${p.fc}, ${G.names34[p.fp - 1]}, ${p.fd} km ${p.fw} of the top`),
     step("k2", "+" + nf.format(p.r) + " m", "Climb", ""),
-    step("k3", approx(p), "Summit", p["p" + S.adm].map(q => G.names[q - 1]).join(" and ")));
+    step("k3", approx(p), "Summit", (p.c ? p.c + ", " : "") + p["p" + S.adm].map(q => G.names[q - 1]).join(" and ")));
   side.type = "button"; side.onclick = () => sideView(p);
   const left = p.trail && Math.round((p.h - p.trail[1]) / 50) * 50;
-  $("climb").replaceChildren(el("h3", "", p.n || "Unnamed peak"), steps,
+  $("climb").replaceChildren(el("h3", "", p.n || "Unnamed peak " + p.id), steps,
     el("p", "", p.trail ? `The trailhead is higher than the foothills. The usual trail starts at ${p.trail[0]}, about ${nf.format(p.trail[1])} m, which leaves about ${nf.format(left)} m to climb.`
-      : "Trails often start higher than the foothills, so a hike may climb less than this."), side);
+      : "Trails often start higher than the foothills, so a hike may climb less than this."), ...details(p, true), side);
+}
+function showPark(k) {
+  const box = $("park");
+  box.hidden = !k;
+  if (k) box.replaceChildren(el("h3", "", k.n + " National Park"), el("p", "", `${nf.format(k.ha)} ha, a national park since ${k.year}, in ${k["p" + S.adm].map(q => G.names[q - 1]).join(", ")}.`), ...details(k, false));
+  for (const b of $("parks").querySelectorAll("button")) b.setAttribute("aria-pressed", b.park === k);
 }
 
 function drawList() {
@@ -468,7 +502,7 @@ function sideView(p) {
   if (narrow()) $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
   showLine(l, 10.4);
 }
-function flyPark(k) { S.parks = true; refresh(); flyTo(k, Math.min(10, 12.6 - Math.log2(Math.sqrt(k.ha / 100))), map.getPitch()); }
+function flyPark(k) { S.parks = true; showPark(k); refresh(); flyTo(k, Math.min(10, 12.6 - Math.log2(Math.sqrt(k.ha / 100))), map.getPitch()); }
 
 /* ---------- profile ---------- */
 
@@ -729,8 +763,10 @@ async function start(saved = {}) {
     [G, P, now, before, mask, islands, circles, useDetail] = await Promise.all([loadGrid(), ...["places.json", "provinces.geojson", "provinces63.geojson", "mask.geojson", "islands.geojson", "parks.geojson"].map(f => json("data/" + f)), probeDetail(), pack("4-6")]);
     json("data/fact_check_summary.json").then(c => {
       const other = c.total - (c.match ?? 0) - (c.close ?? 0) - (c.consistent ?? 0);
-      $("checks").textContent = `${c.total} facts were rechecked on 25 December 2026. ${c.total - other} agree with a second source or method; the other ${other} are listed with the reason or the conflicting figure.`;
+      $("checks").textContent = `${c.total} facts were checked against a second source or method, last on ${new Date(c.checked_on + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. ${c.total - other} agree; the other ${other} are listed with the reason or the conflicting figure.`;
     }).catch(() => {});
+    const blank = P.peaks.filter(p => !p.n).length;
+    if (blank) $("unnamed").textContent = `${blank} peaks still have no name here. If you know one, pick it in the peaks chart and choose “suggest a name”.`;
     shapes = { 34: now, 63: before };
     sets = { 34: buildHistograms(34), 63: buildHistograms(63) };
     useSet(S.adm === 63 ? 63 : 34); fillPicker();

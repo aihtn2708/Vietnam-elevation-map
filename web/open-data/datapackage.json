@@ -1,7 +1,7 @@
 {
  "name": "vietnam-elevation",
  "title": "Vietnam elevation open data",
- "version": "1.0.0",
+ "version": "1.1.0",
  "created": "2026-12-25",
  "homepage": "https://github.com/aihtn2708/vietnam-elevation-map",
  "contributors": [
@@ -433,7 +433,7 @@
   {
    "name": "peaks",
    "path": "csv/peaks.csv",
-   "description": "218 summits with height, foothills and climb",
+   "description": "Summits with height, foothills and climb",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
@@ -441,8 +441,8 @@
     "fields": [
      {
       "name": "peak_id",
-      "type": "integer",
-      "description": "Row number, highest first"
+      "type": "string",
+      "description": "Permanent number of the peak, P001 and up"
      },
      {
       "name": "name",
@@ -453,6 +453,11 @@
       "name": "name_ascii",
       "type": "string",
       "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "other_names",
+      "type": "string",
+      "description": "Other names, separated by semicolons"
      },
      {
       "name": "is_named",
@@ -485,6 +490,16 @@
       "description": "The climb: height_m minus foothill_m"
      },
      {
+      "name": "landform",
+      "type": "string",
+      "description": "high mountain above 2,000 m, medium from 1,000 m, low below; hill if the climb is under 200 m"
+     },
+     {
+      "name": "natural_belt",
+      "type": "string",
+      "description": "Natural belt at the height of the summit, by the school geography classes; not a survey of what grows there"
+     },
+     {
       "name": "longitude",
       "type": "number",
       "description": "WGS84 degrees east"
@@ -493,6 +508,11 @@
       "name": "latitude",
       "type": "number",
       "description": "WGS84 degrees north"
+     },
+     {
+      "name": "summit_place",
+      "type": "string",
+      "description": "Commune and province at the summit"
      },
      {
       "name": "foothill_longitude",
@@ -535,6 +555,16 @@
       "description": "Former provinces the feature lies in or touches"
      },
      {
+      "name": "trail_start",
+      "type": "string",
+      "description": "Where the usual hiking trail starts"
+     },
+     {
+      "name": "trail_start_m",
+      "type": "number",
+      "description": "Height of that place"
+     },
+     {
       "name": "source_url",
       "type": "string",
       "description": "Where the height or area comes from"
@@ -543,6 +573,11 @@
       "name": "note",
       "type": "string",
       "description": "Anything a user should know"
+     },
+     {
+      "name": "contributor",
+      "type": "number",
+      "description": "Person who added or corrected the entry"
      }
     ]
    }
@@ -550,7 +585,7 @@
   {
    "name": "national-parks",
    "path": "csv/national_parks.csv",
-   "description": "38 national parks, as centre points",
+   "description": "National parks, as centre points",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
@@ -558,8 +593,8 @@
     "fields": [
      {
       "name": "park_id",
-      "type": "integer",
-      "description": "Row number, largest first"
+      "type": "string",
+      "description": "Permanent number of the park, N001 and up"
      },
      {
       "name": "name",
@@ -570,6 +605,11 @@
       "name": "name_ascii",
       "type": "string",
       "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "other_names",
+      "type": "number",
+      "description": "Other names, separated by semicolons"
      },
      {
       "name": "year_founded",
@@ -615,6 +655,162 @@
       "name": "note",
       "type": "string",
       "description": "Anything a user should know"
+     },
+     {
+      "name": "contributor",
+      "type": "number",
+      "description": "Person who added or corrected the entry"
+     }
+    ]
+   }
+  },
+  {
+   "name": "descriptions",
+   "path": "csv/descriptions.csv",
+   "description": "Terrain and vegetation of peaks and parks, in English and Vietnamese",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "peak_id or park_id"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name; empty for summits found in the grid with no confirmed name"
+     },
+     {
+      "name": "terrain",
+      "type": "string",
+      "description": "Rock, shape and slopes, in English"
+     },
+     {
+      "name": "vegetation",
+      "type": "string",
+      "description": "What grows there, in English"
+     },
+     {
+      "name": "terrain_vi",
+      "type": "string",
+      "description": "The same in Vietnamese"
+     },
+     {
+      "name": "vegetation_vi",
+      "type": "string",
+      "description": "The same in Vietnamese"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Where the height or area comes from"
+     },
+     {
+      "name": "checked_on",
+      "type": "string",
+      "description": "Date of the check"
+     },
+     {
+      "name": "contributor",
+      "type": "number",
+      "description": "Person who added or corrected the entry"
+     }
+    ]
+   }
+  },
+  {
+   "name": "voice-texts",
+   "path": "csv/voice_texts.csv",
+   "description": "Vietnamese text for a voice recording of each named peak and park",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "peak_id or park_id"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name; empty for summits found in the grid with no confirmed name"
+     },
+     {
+      "name": "language",
+      "type": "string",
+      "description": "Language of the text"
+     },
+     {
+      "name": "text",
+      "type": "string",
+      "description": "What the voice says"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "ready, not recorded, or out of date because the text has changed"
+     },
+     {
+      "name": "audio_file",
+      "type": "string",
+      "description": "MP3 file, next to the web page"
+     },
+     {
+      "name": "seconds",
+      "type": "number",
+      "description": "Length of the recording"
+     },
+     {
+      "name": "voice",
+      "type": "string",
+      "description": "VieNeu-TTS voice used"
+     }
+    ]
+   }
+  },
+  {
+   "name": "communes",
+   "path": "csv/communes.csv",
+   "description": "Today's 3,321 communes, wards and special zones, to go with the commune grid",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "commune_code",
+      "type": "string",
+      "description": "Official commune code of the General Statistics Office, as text with leading zeros; also the cell value in commune_code_30arcsec.tif"
+     },
+     {
+      "name": "name_vi",
+      "type": "string",
+      "description": "Name in Vietnamese"
+     },
+     {
+      "name": "name_ascii",
+      "type": "string",
+      "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "city (centrally run) or province, as of December 2026"
+     },
+     {
+      "name": "province_id",
+      "type": "integer",
+      "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
+     },
+     {
+      "name": "province_name",
+      "type": "string",
+      "description": "Name of today's province"
      }
     ]
    }
@@ -635,7 +831,7 @@
      },
      {
       "name": "province_id",
-      "type": "integer",
+      "type": "number",
       "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
      },
      {
@@ -645,7 +841,7 @@
      },
      {
       "name": "to_m",
-      "type": "integer",
+      "type": "number",
       "description": "Upper edge, not included; empty means no upper limit"
      },
      {
@@ -677,7 +873,7 @@
      },
      {
       "name": "province_id",
-      "type": "integer",
+      "type": "number",
       "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
      },
      {
@@ -714,8 +910,8 @@
     "fields": [
      {
       "name": "check_id",
-      "type": "integer",
-      "description": "Row number"
+      "type": "string",
+      "description": "Number of the check. Checks on a peak or park start with its number, such as P001-2"
      },
      {
       "name": "topic",

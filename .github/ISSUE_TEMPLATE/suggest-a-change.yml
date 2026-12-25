@@ -1,0 +1,54 @@
+name: Suggest a change to a peak or park
+description: Name an unnamed peak, or correct a height, a position or a description. No coding needed.
+title: ""
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! One place per form, please. Bạn có thể viết bằng tiếng Việt.
+  - type: input
+    id: place
+    attributes:
+      label: Place number
+      description: "Shown on the map under the peak or park, such as P013 or N021. Write \"new\" for a place that is missing. / Mã đỉnh núi hoặc vườn quốc gia trên bản đồ."
+    validations:
+      required: true
+  - type: input
+    id: now
+    attributes:
+      label: What the map says now
+      description: Filled in for you when you come from the map.
+  - type: dropdown
+    id: what
+    attributes:
+      label: What to change
+      multiple: true
+      options:
+        - Name / Tên
+        - Height / Độ cao
+        - Position / Vị trí
+        - Start of the trail / Điểm bắt đầu leo
+        - Terrain or vegetation / Địa hình, thực vật
+        - Something else / Khác
+    validations:
+      required: true
+  - type: textarea
+    id: new
+    attributes:
+      label: What it should say
+      description: "For a name: the spelling with accents, and other names people use. / Tên có dấu và các tên gọi khác."
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: "A web link that shows it. If you know it first-hand, say how. Please do not copy from Google Maps: its terms do not allow it. / Nguồn. Vui lòng không chép từ Google Maps."
+    validations:
+      required: true
+  - type: input
+    id: thanks
+    attributes:
+      label: Name to thank on the public map
+      description: Leave empty to stay anonymous. / Tên muốn hiển thị, có thể để trống.
