@@ -43,9 +43,11 @@ This part is written from `dictionary.csv`. Each meaning is followed by the Viet
 | `height_link` | if there is a height | link | https://… | Web page that gives this height<br>*Đường dẫn tới nguồn của độ cao này* |
 | `latitude` | yes | number | 21.5792 | Degrees north of the summit, WGS84, at least 4 decimals<br>*Vĩ độ của đỉnh (WGS84), ít nhất 4 số lẻ* |
 | `longitude` | yes | number | 104.2958 | Degrees east of the summit, WGS84, at least 4 decimals<br>*Kinh độ của đỉnh (WGS84), ít nhất 4 số lẻ* |
-| `trail_start` | if there is a trail start m | text | Trạm Tôn | Place where the usual hiking trail starts<br>*Nơi bắt đầu đường leo thông thường* |
+| `trail_start` | if there is a trail start m | text | Trạm Tôn | Popular place to start the climb on foot. The page and the voice name it next to the foothills<br>*Điểm bắt đầu leo phổ biến, hiện cùng với chân núi trên trang và trong lời đọc* |
 | `trail_start_m` | if there is a trail start | whole number | 1900 | Height of that place in metres<br>*Độ cao của điểm bắt đầu (mét)* |
-| `trail_link` | if there is a trail start | link | https://… | Web page that gives the start of the trail and its height<br>*Đường dẫn tới nguồn về điểm bắt đầu* |
+| `trail_start_latitude` | if there is a trail start longitude | number | 22.3527 | Degrees north of that place, at least 4 decimals. With it the map can show the place<br>*Vĩ độ của điểm bắt đầu, ít nhất 4 số lẻ. Có vị trí thì bản đồ mới vẽ được điểm này* |
+| `trail_start_longitude` | if there is a trail start latitude | number | 103.7747 | Degrees east of that place, at least 4 decimals<br>*Kinh độ của điểm bắt đầu, ít nhất 4 số lẻ* |
+| `trail_link` | if there is a trail start | links | https://… | Web pages that give the start of the trail, its height and its position, separated by semicolons<br>*Đường dẫn tới nguồn về điểm bắt đầu, độ cao và vị trí của nó, cách nhau bằng dấu chấm phẩy* |
 | `note` | no | text | On the border with Laos | Anything a user of the data should know, in English<br>*Ghi chú cho người dùng dữ liệu* |
 | `show` | yes | yes/no | yes | Write no to take the peak off the map. Do not delete the row<br>*Ghi no để ẩn khỏi bản đồ. Không xóa dòng* |
 | `checked_on` | if there is a name | date | 2026-12-25 | Day the links were last opened, as year-month-day<br>*Ngày kiểm tra nguồn gần nhất, dạng năm-tháng-ngày* |
@@ -64,6 +66,8 @@ Filled in by the script. Anything typed here is replaced:
 | `auto_foothill_longitude` | 104.3542 | Degrees east of the foothills<br>*Kinh độ chân núi* |
 | `auto_foothill_distance_km` | 9.6 | Straight line from the summit to the foothills<br>*Khoảng cách đường chim bay từ đỉnh tới chân núi* |
 | `auto_foothill_direction` | southeast | Direction of the foothills seen from the summit<br>*Hướng của chân núi nhìn từ đỉnh* |
+| `auto_trail_climb_m` | 1247 | Summit height minus the height where the trail starts<br>*Độ cao tăng thêm từ điểm bắt đầu leo lên đỉnh* |
+| `auto_trail_place` | Sa Pa ward, Lào Cai | Commune and province where the trail starts<br>*Xã, phường và tỉnh của điểm bắt đầu leo* |
 | `auto_summit_place` | Trạm Tấu commune, Lào Cai | Commune and province at the summit<br>*Xã và tỉnh tại đỉnh* |
 | `auto_provinces_2025` | Lào Cai; Sơn La | Today's provinces that the summit lies in or touches<br>*Tỉnh, thành hiện nay* |
 | `auto_provinces_pre2025` | Yên Bái; Sơn La | The same for the 63 former provinces<br>*Tỉnh, thành trước tháng 7/2025* |

@@ -75,7 +75,7 @@ The terrain and the provinces are built separately, and only need it when they c
 3. Weight every cell by its true area, since cells shrink towards the north.
 4. Rebuild the 63 former provinces by joining today's communes. Official commune codes run in one block per former province.
 5. Find every summit in the grid. Put a name on one only if a published position and height match it, then add each province's most prominent unnamed summits until it has six.
-6. Find each summit's foothills: the lowest ground on the Vietnamese side within 10 km. The climb is the summit's height minus that. Foothills measure the mountain; they are not where a hiking trail starts.
+6. Find each summit's foothills: the lowest ground on the Vietnamese side within 10 km. The climb is the summit's height minus that. Foothills measure the mountain; they are not where a hiking trail starts. Where a popular start is known, such as Trạm Tôn for Fansipan, the map shows it too (`trail_start` in `data/peaks.csv`).
 
 ### Close-up terrain
 
@@ -87,12 +87,14 @@ The texts of the page are in [`web/i18n.js`](web/i18n.js), each in English and V
 
 `update.py` writes a voice text in both languages for each named peak and park: where the climb starts, how much it gains, the summit, then terrain and vegetation. The result is in [`voice_texts.csv`](web/open-data/csv/voice_texts.csv). Descriptions come from [`data/descriptions.csv`](data/descriptions.csv). Where a peak has none, the text gives its setting and slope from the elevation grid, and what the school geography books expect to grow at that height.
 
-[VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache-2.0) reads each text once, and the website plays the MP3 files. No voice server is needed, so it stays free:
+[VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) reads each text once, and the website plays the MP3 files, so no voice server is needed:
 
 - **On GitHub:** open the Actions tab, choose "Record voices" and run it. Eight machines record what is missing or out of date.
 - **On your computer:** `pip install -r pipeline/requirements-voice.txt`, then `python pipeline/voice.py`.
 
-If a text changes, its old recording is hidden until it is recorded again.
+`VOICES` in `pipeline/update.py` sets who reads. Thùy Dung (Vietnamese) is part of the open model (Apache-2.0) and free. Nicholas (English) only exists on [vieneu.io](https://www.vieneu.io/giong-doc/nicholas): recording with him needs an API key from there, saved on GitHub as the secret `VIENEU_API_KEY`, and that service's terms apply to those files. Without the key, new English texts are read by Adam, an open voice.
+
+If a text changes, its old recording is hidden until it is recorded again. If only the voice changes, the old recording keeps playing until then.
 
 ## Limits
 

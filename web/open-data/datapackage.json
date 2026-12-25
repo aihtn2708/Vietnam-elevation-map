@@ -557,12 +557,22 @@
      {
       "name": "trail_start",
       "type": "string",
-      "description": "Where the usual hiking trail starts"
+      "description": "Popular place to start the climb on foot"
      },
      {
       "name": "trail_start_m",
       "type": "number",
       "description": "Height of that place"
+     },
+     {
+      "name": "trail_start_longitude",
+      "type": "number",
+      "description": "Its position, WGS84 degrees east"
+     },
+     {
+      "name": "trail_start_latitude",
+      "type": "number",
+      "description": "Its position, WGS84 degrees north"
      },
      {
       "name": "source_url",
@@ -753,7 +763,7 @@
      {
       "name": "status",
       "type": "string",
-      "description": "ready, not recorded, or out of date because the text has changed"
+      "description": "ready; another voice, if it is still read by an earlier voice; not recorded; or out of date because the text has changed"
      },
      {
       "name": "audio_file",
@@ -762,7 +772,7 @@
      },
      {
       "name": "seconds",
-      "type": "integer",
+      "type": "number",
       "description": "Length of the recording"
      },
      {

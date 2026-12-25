@@ -2,6 +2,11 @@ name: Record voices
 # Run by hand from the Actions tab after names or descriptions change. Eight machines record the
 # missing and outdated voice files side by side with VieNeu-TTS. The last job saves them to
 # web/audio, and Cloudflare Pages then updates the live site.
+#
+# The voices are set by VOICES in pipeline/update.py. The English one, Nicholas, only exists on
+# vieneu.io. It needs an API key from https://vieneu.io/#/developer, saved in this repository as
+# the secret VIENEU_API_KEY (Settings > Secrets and variables > Actions). Without the key, new
+# English texts are read by an open voice instead.
 on:
   workflow_dispatch:
     inputs:
@@ -13,9 +18,6 @@ on:
         type: choice
         options: [both, vi, en]
         default: both
-      voice:
-        description: "Another VieNeu-TTS voice, such as Ngọc Huyền. Empty: the usual one"
-        default: ""
 permissions:
   contents: read
 concurrency:
@@ -46,11 +48,11 @@ jobs:
         env:
           PLACES: ${{ inputs.places }}
           SPEECH: ${{ inputs.lang }}
-          VOICE: ${{ inputs.voice }}
+          VIENEU_API_KEY: ${{ secrets.VIENEU_API_KEY }}
           SHARE: ${{ matrix.share }}
         run: |
           read -r -a places <<< "$PLACES"
-          python pipeline/voice.py "${places[@]}" --lang "$SPEECH" --voice "$VOICE" --share "$SHARE/8" --out parts
+          python pipeline/voice.py "${places[@]}" --lang "$SPEECH" --share "$SHARE/8" --out parts
       - uses: actions/upload-artifact@v4
         with:
           name: voices-${{ matrix.share }}

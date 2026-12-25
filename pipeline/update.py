@@ -28,6 +28,7 @@ WAYS = ["north", "northeast", "east", "southeast", "south", "southwest", "west",
 LANDFORMS = {"high mountain": "núi cao", "medium mountain": "núi trung bình", "low mountain": "núi thấp", "hill": "đồi"}
 KINDS_VI = {"commune": "xã", "ward": "phường", "special zone": "đặc khu"}
 LANGUAGES = ("vi", "en")
+VOICES = {"vi": "Thùy Dung", "en": "Nicholas"}     # who reads the descriptions; "Record voices" redoes what another voice has read
 STARTS = set("""Flat Green A An The At It Its On One Most Mostly Low High Steep Rugged Mountainous Medium-high Forest Evergreen Mountain Lowland Limestone Tidal Hilly Pine Dry Thorny Large Dense Some Mixed
 Part Very Mangrove Melaleuca Half-evergreen Above Below Natural Subtropical Mountains
 Đây Ở Trên Dưới Từ Vùng Phần Rừng Dãy Những Khối Đỉnh Ngọn Núi Nằm Thuộc Điểm Mũi Phía Một Chủ Sườn Bãi Quần Hòn Bán Địa Đồng Còn Tên Cả Khu""".split())
@@ -226,6 +227,11 @@ def km(a, b, c, d):
     return math.hypot((a - c) * 111.2, (b - d) * 111.2 * math.cos(math.radians(a)))
 
 
+def heading(la, lo, y, x):
+    """Direction of the second place seen from the first."""
+    return WAYS[round(math.degrees(math.atan2((x - lo) * math.cos(math.radians(la)), y - la)) % 360 / 45) % 8]
+
+
 class Ground:
     """Elevation, province and commune of every 1 km cell, and province outlines."""
     def __init__(self):
@@ -274,8 +280,7 @@ class Ground:
         if best is None:
             return None
         e, d, y, x, i, j = best
-        way = math.degrees(math.atan2((x - lo) * math.cos(math.radians(la)), y - la)) % 360
-        return {"height": max(0, int(e)), "y": round(y, 4), "x": round(x, 4), "km": round(d, 1), "way": WAYS[round(way / 45) % 8], "place": self.place(i, j)}
+        return {"height": max(0, int(e)), "y": round(y, 4), "x": round(x, 4), "km": round(d, 1), "way": heading(la, lo, y, x), "place": self.place(i, j)}
 
     def setting(self, la, lo, foot, climb):
         """Does the mountain stand alone, above lower hills, or among other mountains? By the middle height of the land within 10 km."""
@@ -339,13 +344,27 @@ def work_out(tables, ground, bad):
         h = pub or grid
         if r["trail_start_m"] and int(r["trail_start_m"]) >= h:
             say("error", "trail_start_m", f"must be lower than the summit, {h} m")
+        trail = None
+        if r["trail_start_latitude"] and r["trail_start_longitude"]:
+            y, x = float(r["trail_start_latitude"]), float(r["trail_start_longitude"])
+            a, b = ground.cell(y, x)
+            if not r["trail_start"]:
+                say("error", "trail_start", "is empty. It is needed when the position of the trail start is filled in")
+            elif km(la, lo, y, x) > 25:
+                say("error", "trail_start_latitude", f"is {km(la, lo, y, x):.0f} km from the summit. Check the position")
+            else:
+                there = int(ground.elev[a, b])
+                if abs(there - int(r["trail_start_m"] or 0)) > 400:
+                    say("warning", "trail_start_m", f"{r['trail_start_m']} m is far from the average height of the ground there, {there} m. Check the height and the position")
+                trail = {"y": y, "x": x, "km": round(km(la, lo, y, x), 1), "way": heading(la, lo, y, x), "place": ground.place(a, b)}
         climb = h - foot["height"]
         top, p63 = ground.place(i, j), ground.touching(63, la, lo, .02 if r["name"] else .004)
         r.update(auto_height_m=h, auto_grid_height_m=grid, auto_foothill_m=foot["height"], auto_climb_m=climb, auto_foothill_place=place_name(foot["place"]),
                  auto_foothill_latitude=foot["y"], auto_foothill_longitude=foot["x"], auto_foothill_distance_km=foot["km"], auto_foothill_direction=foot["way"],
+                 auto_trail_climb_m=h - int(r["trail_start_m"]) if r["trail_start_m"] else "", auto_trail_place=place_name(trail["place"]) if trail and trail["place"] else "",
                  auto_summit_place=place_name(top) if top else "", auto_provinces_2025="; ".join(NAMES34[q - 1] for q in p34),
                  auto_provinces_pre2025="; ".join(ground.names63[q - 1] for q in p63),
-                 auto_landform=landform(h, climb), auto_natural_belt=belt(h, la), auto_map_link=map_link(r, 14), _foot=foot, _top=top, _p63=p63, _setting=ground.setting(la, lo, foot["height"], climb))
+                 auto_landform=landform(h, climb), auto_natural_belt=belt(h, la), auto_map_link=map_link(r, 14), _foot=foot, _trail=trail, _top=top, _p63=p63, _setting=ground.setting(la, lo, foot["height"], climb))
     for r in tables["national_parks.csv"]:
         names = r["provinces_pre2025"].split("; ")
         wrong = [n for n in names if n not in ground.names63]
@@ -426,14 +445,14 @@ def voice_text(r, d, lang):
                 f"The foothills are in {c['name_vi']} {c['type']}, {provinces(q, lang)}, " + ("almost at sea level." if sea else f"at about {metres(foot['height'], lang)}."),
                 f"From there to the top, the mountain climbs about {metres(r['auto_climb_m'], lang)}."]
         if r["trail_start"]:
-            said.append(f"The usual trail starts at {r['trail_start']}, at about {metres(r['trail_start_m'], lang)}.")
+            said.append(f"A popular place to start the climb is {r['trail_start']}, at about {metres(r['trail_start_m'], lang)}, which leaves about {metres(round(r['auto_trail_climb_m'] / 50) * 50, lang)} to the top.")
     else:
         start = "" if re.match("(Núi|Hòn|Đỉnh|Đồi) ", name) else "Đỉnh "
         said = [f"{start}{name} cao {'' if exact else 'khoảng '}{metres(h, lang)}, nằm ở {provinces(ids, lang)}.",
                 f"Chân núi ở {KINDS_VI[c['type']]} {c['name_vi']}, {provinces(q, lang)}, " + ("gần như ngang mực nước biển." if sea else f"cao khoảng {metres(foot['height'], lang)}."),
                 f"Từ chân núi lên đỉnh, độ cao tăng khoảng {metres(r['auto_climb_m'], lang)}."]
         if r["trail_start"]:
-            said.append(f"Đường leo thông thường bắt đầu từ {r['trail_start']}, ở độ cao khoảng {metres(r['trail_start_m'], lang)}.")
+            said.append(f"Điểm bắt đầu leo phổ biến là {r['trail_start']}, ở độ cao khoảng {metres(r['trail_start_m'], lang)}, từ đó lên đỉnh còn khoảng {metres(round(r['auto_trail_climb_m'] / 50) * 50, lang)}.")
     return " ".join(said + tail)
 
 
@@ -453,8 +472,8 @@ def voice_table(tables):
             for lang in LANGUAGES:
                 i, text = r[key], voice_text(r, about.get(r[key], {}), lang)
                 a, file = made.get(lang, {}).get(i), f"audio/{lang}/{i}.mp3"
-                state = "not recorded" if not a or not (ROOT / "web" / file).exists() else "ready" if a["text"] == text_key(text) else "out of date"
-                ok = state == "ready"
+                state = "not recorded" if not a or not (ROOT / "web" / file).exists() else "out of date" if a["text"] != text_key(text) else "ready" if a["voice"] == VOICES[lang] else "another voice"
+                ok = state in ("ready", "another voice")            # both say the right words, so both can be played
                 rows.append({"place_id": i, "name": r["name"], "language": lang, "text": text, "text_key": text_key(text), "status": state,
                              "audio_file": file if ok else "", "seconds": a["seconds"] if ok else "", "voice": a["voice"] if ok else ""})
     return pd.DataFrame(rows)
@@ -514,6 +533,9 @@ def write_web(tables, voices):
         terrain, cover, guess = about_place(r, d)
         e = {"o": r["other_names"], "t": dict(zip(("en", "vi"), terrain)), "v": dict(zip(("en", "vi"), cover)), "ve": int(guess), "src": d.get("source_link", "").split("; ") if d.get("source_link") else None, "by": "; ".join(dict.fromkeys(x for x in (r["contributor"], d.get("contributor")) if x)), "au": sound.get(i)}
         return {k: v for k, v in e.items() if v}
+    def trail(r):
+        s, c = r["_trail"], (r["_trail"] or {}).get("place")
+        return {"n": r["trail_start"], "m": int(r["trail_start_m"]), **({"x": s["x"], "y": s["y"], "d": s["km"], "w": s["way"]} if s else {}), **({"c": [c["name_vi"], c["type"]], "p": int(c["province_id"])} if c else {})}
     peaks, parks, circles = [], [], []
     for r in tables["peaks.csv"]:
         if r["show"] != "yes":
@@ -523,7 +545,7 @@ def write_web(tables, voices):
                       "b": f["height"], "fx": f["x"], "fy": f["y"], "fd": f["km"], "fw": f["way"], "fc": [f["place"]["name_vi"], f["place"]["type"]], "fp": int(f["place"]["province_id"]),
                       "x": float(r["longitude"]), "y": float(r["latitude"]), "p34": [code[n] for n in r["auto_provinces_2025"].split("; ")], "p63": r["_p63"],
                       "c": [r["_top"]["name_vi"], r["_top"]["type"]] if r["_top"] else None,
-                      **({"trail": [r["trail_start"], int(r["trail_start_m"])]} if r["trail_start"] else {}), **extra(r, r["peak_id"])})
+                      **({"trail": trail(r)} if r["trail_start"] else {}), **extra(r, r["peak_id"])})
     peaks.sort(key=lambda p: -p["h"])
     for r in tables["national_parks.csv"]:
         if r["show"] != "yes":
@@ -549,6 +571,7 @@ def open_tables(tables, voices):
         "summit_place": r["auto_summit_place"], "foothill_longitude": r["_foot"]["x"], "foothill_latitude": r["_foot"]["y"], "foothill_distance_km": r["_foot"]["km"], "foothill_direction": r["_foot"]["way"],
         "foothill_commune": f"{r['_foot']['place']['name_vi']} {r['_foot']['place']['type']}", "foothill_province": NAMES34[int(r["_foot"]["place"]["province_id"]) - 1],
         "provinces_2025": r["auto_provinces_2025"], "provinces_pre2025": r["auto_provinces_pre2025"], "trail_start": r["trail_start"], "trail_start_m": num(r["trail_start_m"]),
+        "trail_start_longitude": float(r["trail_start_longitude"] or "nan"), "trail_start_latitude": float(r["trail_start_latitude"] or "nan"),
         "source_url": r["height_link"] or r["name_link"], "note": r["note"], "contributor": r["contributor"]} for r in tables["peaks.csv"] if r["show"] == "yes"]).astype({"trail_start_m": "Int64"})
     parks = pd.DataFrame([{
         **place(r, "park_id"), "year_founded": int(r["year_founded"]), "area_ha": int(r["area_ha"]), "area_km2": round(int(r["area_ha"]) / 100, 2), "longitude": float(r["longitude"]), "latitude": float(r["latitude"]),

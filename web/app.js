@@ -220,11 +220,13 @@ function drawPlaces() {
     const b = el("button"), tube = el("div", "tube"), lo = el("i", "k1"), hi = el("i", "k2");
     b.type = "button"; lo.style.height = `calc(${at(p.b)}% + 15px)`; hi.style.bottom = at(p.b) + "%"; hi.style.height = at(p.r) + "%";
     if (at(p.b) > 2) tube.append(lo);
-    tube.append(hi); b.append(el("b", "", approx(p)), tube, el("em", "", "+" + nf.format(p.r) + " m"), el("small", "", t("fromHeight", { v: nf.format(p.b) })), el("span", "", p.n || t("noName", p)));
+    tube.append(hi);
+    if (p.trail) { const s = el("i", "k4"); s.style.bottom = `calc(${at(p.trail.m)}% - 6px)`; s.title = t("trail", { name: p.trail.n }); tube.append(s); }
+    b.append(el("b", "", approx(p)), tube, el("em", "", "+" + nf.format(p.r) + " m"), el("small", "", t("fromHeight", { v: nf.format(p.b) })), el("span", "", p.n || t("noName", p)));
     b.onclick = () => flyPeak(p); b.peak = p;
     return b;
   }));
-  $("caps").scrollLeft = 0;
+  $("caps").scrollLeft = 0; $("trailkey").hidden = !list.some(p => p.trail);
   if (list.length) showClimb(climb ?? list[0]);
   const parks = here(P.parks).toSorted((a, b) => b.ha - a.ha), some = S.prov ? parks : parks.slice(0, 5);
   $("parkhead").textContent = S.prov ? t("parkHead", { place: where() }) : t("parkTop");
@@ -273,13 +275,13 @@ function showClimb(p) {
   for (const b of $("caps").children) b.setAttribute("aria-pressed", b.peak === p);
   const step = (cls, value, name, text) => { const li = el("li", cls), d = el("div"); d.append(el("strong", "", name), text); li.append(el("b", "", value), d); return li; };
   const steps = el("ol"), side = el("button", "wide", t("side"));
-  steps.append(step("k1", nf.format(p.b) + " m", t("foothills"), t("away", { place: `${capital(commune(p.fc))}, ${place(G.names34[p.fp - 1])}`, km: nf1.format(p.fd), way: way(p.fw) })),
-    step("k2", "+" + nf.format(p.r) + " m", t("climb"), ""),
+  const spot = (c, q, km, w) => t("away", { place: `${capital(commune(c))}, ${place(G.names34[q - 1])}`, km: nf1.format(km), way: way(w) }), s = p.trail;
+  steps.append(step("k1", nf.format(p.b) + " m", t("foothills"), spot(p.fc, p.fp, p.fd, p.fw)),
+    ...s ? [step("k4", nf.format(s.m) + " m", t("trail", { name: s.n }), s.c ? spot(s.c, s.p, s.d, s.w) : "")] : [],
+    step("k2", "+" + nf.format(p.r) + " m", t("climb"), s ? t("trailClimb", { name: s.n, v: nf.format(Math.round((p.h - s.m) / 50) * 50) }) : ""),
     step("k3", approx(p), t("summit"), (p.c ? capital(commune(p.c)) + ", " : "") + homes(p)));
   side.type = "button"; side.onclick = () => sideView(p);
-  const left = p.trail && Math.round((p.h - p.trail[1]) / 50) * 50;
-  $("climb").replaceChildren(el("h3", "", p.n || t("noNameTitle", p)), steps,
-    el("p", "", p.trail ? t("trail", { place: p.trail[0], v: nf.format(p.trail[1]), left: nf.format(left) }) : t("noTrail")), ...details(p, true), side);
+  $("climb").replaceChildren(el("h3", "", p.n || t("noNameTitle", p)), steps, ...s ? [] : [el("p", "", t("noTrail"))], ...details(p, true), side);
 }
 function showPark(k) {
   const box = $("park");
@@ -449,17 +451,20 @@ function placeMarkers() {
   for (const l of ["park-fill", "park-case", "park-line"]) map.setFilter(l, ["in", ["get", "i"], ["literal", ids]]);
   declutter();
 }
-/** Foothills, summit and the straight line between them, for the peak that was picked. */
-let foot = null, footOf = null;
+/** For the peak that was picked: its foothills, the popular start of the climb if one is known, and straight lines from them to the summit. */
+let feet = [], footOf = null;
 function drawClimb() {
   const p = S.peaks ? climb : null;
   if (p === footOf) return;
-  footOf = p; foot?.remove(); pins.delete(foot); foot = null;
-  map.getSource("climb").setData(p ? { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[p.fx, p.fy], [p.x, p.y]] } } : { type: "FeatureCollection", features: [] });
+  footOf = p; for (const m of feet) { m.remove(); pins.delete(m); }
+  feet = [];
+  map.getSource("climb").setData(p ? { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: starts(p).map(s => [s, [p.x, p.y]]) } } : { type: "FeatureCollection", features: [] });
   if (!p) return;
-  const e = el("div", "foot"), tx = el("div", "tx", t("foothills")); tx.append(el("span", "", nf.format(p.b) + " m")); e.append(el("div", "ic"), tx);
-  foot = new maplibregl.Marker({ element: e, anchor: "center" }).setLngLat([p.fx, p.fy]).addTo(map);
-  pins.add(foot);
+  starts(p).forEach((at, i) => {
+    const e = el("div", i ? "foot start" : "foot"), tx = el("div", "tx", i ? p.trail.n : t("foothills")); tx.append(el("span", "", nf.format(i ? p.trail.m : p.b) + " m")); e.append(el("div", "ic"), tx);
+    const m = new maplibregl.Marker({ element: e, anchor: "center" }).setLngLat(at).addTo(map);
+    feet.push(m); pins.add(m);
+  });
 }
 /** Hide labels that would overlap a more important one; the symbols always stay. */
 function declutter() {
@@ -468,7 +473,10 @@ function declutter() {
   const rect = el => { const b = el.getBoundingClientRect(); return { left: b.left - base.left, right: b.right - base.left, top: b.top - base.top, bottom: b.bottom - base.top }; };
   for (const el of document.querySelectorAll(".tools button, #map .maplibregl-ctrl-group button, #readout, #exagbox:not([hidden])")) taken.push(rect(el));
   const live = [...marks.values()].filter(m => m.on).sort((a, b) => (b === marks.get(climb)) - (a === marks.get(climb)) || b.rank - a.rank);
-  if (foot) for (const n of foot.getElement().children) taken.push(rect(n));
+  for (const m of feet) {
+    const e = m.getElement(), [ic, tx] = e.children, ok = [false, true, false].some((flip, i) => { e.classList.toggle("flip", flip); return i < 2 && free(rect(tx)); });
+    e.classList.toggle("hush", !ok && m !== feet[0]); taken.push(rect(ic)); if (ok || m === feet[0]) taken.push(rect(tx));      // right of the symbol, else left
+  }
   for (const m of live) taken.push(rect(m.getElement().querySelector(".ic")));
   for (const el of [...document.querySelectorAll(".lab.sea"), ...document.querySelectorAll(".lab:not(.sea)")]) { const b = rect(el), ok = free(b); el.classList.toggle("hush", !ok); if (ok) taken.push(b); }
   for (const m of live) {
@@ -486,15 +494,19 @@ function flyTo(o, zoom, pitch) {
   if (narrow()) $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
   map.flyTo({ center: [o.x, o.y], zoom, pitch, bearing: pitch ? -20 : map.getBearing(), duration: still ? 0 : 1800 });
 }
-/** Look uphill: the foothills in front, the summit behind. */
+/** Where a climb can start: the foothills, and the popular start if its position is known. */
+const starts = p => [[p.fx, p.fy], ...p.trail?.x ? [[p.trail.x, p.trail.y]] : []];
+/** Look uphill: the foothills (and the popular start) in front, the summit behind. */
 function flyPeak(p) {
   S.peaks = true; climb = p; showClimb(p);
   if (!$("profile").hidden) profileMode(false);
   if (!on3d) set3d(true, 2, false);
   refresh();
-  const up = Math.atan2((p.x - p.fx) * Math.cos(p.y * Math.PI / 180), p.y - p.fy) * 180 / Math.PI;
+  const from = starts(p), k = Math.cos(p.y * Math.PI / 180), unit = from.map(([x, y]) => { const a = (p.x - x) * k, b = p.y - y, d = Math.hypot(a, b) || 1; return [a / d, b / d]; });
+  const sum = i => unit.reduce((s, u) => s + u[i], 0), up = (Math.hypot(sum(0), sum(1)) > .3 ? Math.atan2(sum(0), sum(1)) : Math.atan2(...unit[0])) * 180 / Math.PI;
+  const mid = i => { const v = [...from, [p.x, p.y]].map(q => q[i]); return (Math.min(...v) + Math.max(...v)) / 2; };
   if (narrow()) $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
-  map.flyTo({ center: [(p.x + p.fx) / 2, (p.y + p.fy) / 2], zoom: Math.min(10.4, 13.6 - Math.log2(Math.max(p.fd, 1))), pitch: 58, bearing: up, offset: [0, narrow() ? 80 : 50], duration: still ? 0 : 1800 });
+  map.flyTo({ center: [mid(0), mid(1)], zoom: Math.min(10.4, 13.6 - Math.log2(Math.max(p.fd, 1))), pitch: 58, bearing: up, offset: [0, narrow() ? 80 : 50], duration: still ? 0 : 1800 });
 }
 function sideView(p) {
   climb = p; S.peaks = true; showClimb(p); refresh();
@@ -722,8 +734,8 @@ function relabel() {
   const open = $("parks").querySelector("[aria-pressed=true]")?.park;
   nf = i18n.number(); nf1 = i18n.number(1);
   fillTexts(); fillPicker();
-  for (const m of [...marks.values(), foot]) { m?.remove(); pins.delete(m); }
-  marks.clear(); foot = footOf = null;
+  for (const m of [...marks.values(), ...feet]) { m.remove(); pins.delete(m); }
+  marks.clear(); feet = []; footOf = null;
   for (const e of document.querySelectorAll(".lab[data-n]")) e.textContent = place(e.dataset.n);
   drawRings(); drawPlaces(); if (open) showPark(open);
   if (!$("profile").hidden && line.length && !first) setProfile(prof.title, ...line, prof.note);
