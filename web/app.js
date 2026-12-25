@@ -242,20 +242,35 @@ function drawPlaces() {
 }
 
 /** What the peak and park panels share: description, voice, position, and a way to correct it. */
-const player = new Audio();
+const player = new Audio(), canSpeak = "speechSynthesis" in globalThis;
+let scripts;                                         // what the voice says about every place, loaded when the browser has to read
+function hush() { player.onplay = player.onpause = player.onerror = null; player.pause(); if (canSpeak) speechSynthesis.cancel(); }
+async function speak(lang, id, show, none) {
+  const text = (await (scripts ??= fetch("data/voice_texts.json").then(r => r.json()).catch(e => { scripts = null; throw e; })))[lang][id];
+  const all = () => speechSynthesis.getVoices();
+  if (!all().length) await new Promise(ok => { speechSynthesis.addEventListener("voiceschanged", ok, { once: true }); setTimeout(ok, 1500); });
+  const voice = all().find(v => v.lang.toLowerCase().startsWith(lang));
+  if (!voice) return none();
+  const u = Object.assign(new SpeechSynthesisUtterance(text), { voice, lang: voice.lang, rate: lang === "en" ? .92 : 1 });
+  u.onstart = () => show(true); u.onend = u.onerror = () => show(false);
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
 function details(o, isPeak) {
   const out = [], line = (label, text) => { const e = el("p"); e.append(el("strong", "", label + " "), text); out.push(e); };
   if (o.t) line(t("terrain"), o.t[i18n.lang]);
   if (o.v) line(t(o.ve ? "expected" : "vegetation"), o.v[i18n.lang]);
-  player.pause(); player.onplay = player.onpause = player.onerror = null;
-  const seconds = o.au?.[i18n.lang], file = `audio/${i18n.lang}/${o.id}.mp3`;
-  if (seconds) {
-    const b = el("button", "listen"), idle = t("listen", { s: seconds });
-    b.type = "button"; b.textContent = idle; b.title = t("voice");
+  hush();
+  const lang = i18n.lang, seconds = o.au?.[lang], file = `audio/${lang}/${o.id}.mp3`;
+  if (seconds || o.n && canSpeak) {                   // the recording; without one, the browser reads the same text
+    const b = el("button", "listen"), idle = seconds ? t("listen", { s: seconds }) : t("listenHere");
+    const show = on => { b.textContent = on ? t("pause") : idle; }, fail = key => () => { b.textContent = t(key); };
+    const aloud = () => speak(lang, o.id, show, fail("noVoice")).catch(fail("noSound"));
+    b.type = "button"; b.textContent = idle; b.title = seconds ? t("voice") : "";
     b.onclick = () => {
-      if (!player.paused) { player.pause(); return; }
+      if (!player.paused || canSpeak && speechSynthesis.speaking) { hush(); show(false); return; }
+      if (!seconds) { aloud(); return; }
       if (!player.src.endsWith(file)) player.src = file;
-      player.onplay = () => { b.textContent = t("pause"); }; player.onpause = () => { b.textContent = idle; }; player.onerror = () => { b.textContent = t("noSound"); };
+      player.onplay = () => show(true); player.onpause = () => show(false); player.onerror = canSpeak ? aloud : fail("noSound");
       player.play().catch(() => {});
     };
     out.push(b);

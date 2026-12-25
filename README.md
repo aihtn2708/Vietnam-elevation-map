@@ -89,14 +89,12 @@ The texts of the page are in [`web/i18n.js`](web/i18n.js), each in English and V
 
 `update.py` writes a voice text in both languages for each named peak and park: where the climb starts, how much it gains, the summit, then terrain and vegetation. The result is in [`voice_texts.csv`](web/open-data/csv/voice_texts.csv). Descriptions come from [`data/descriptions.csv`](data/descriptions.csv). Where a peak has none, the text gives its setting and slope from the elevation grid, and what the school geography books expect to grow at that height.
 
-[VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) reads each text once, and the website plays the MP3 files, so no voice server is needed:
+[VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo), an open model (Apache-2.0) from Hugging Face, reads each text once, and the website plays the MP3 files. No account, no key and no voice server, so it stays free. Thùy Dung reads Vietnamese. Adam reads English, slowed to 0.88× because the texts are full of Vietnamese names. `VOICES` in `pipeline/update.py` sets who reads. To record:
 
-- **On GitHub:** open the Actions tab, choose "Record voices" and run it. Eight machines record what is missing or out of date.
+- **On GitHub:** open the Actions tab, choose "Record voices" and run it. Eight machines record what is missing or out of date. Tick "Record everything again" to redo all of it.
 - **On your computer:** `pip install -r pipeline/requirements-voice.txt`, then `python pipeline/voice.py`.
 
-`VOICES` in `pipeline/update.py` sets who reads. Thùy Dung (Vietnamese) is part of the open model (Apache-2.0) and free. Nicholas (English) only exists on [vieneu.io](https://www.vieneu.io/giong-doc/nicholas): recording with him needs an API key from there, saved on GitHub as the secret `VIENEU_API_KEY`, and that service's terms apply to those files. Without the key, new English texts are read by Adam, an open voice.
-
-If a text changes, its old recording is hidden until it is recorded again. If only the voice changes, the old recording keeps playing until then.
+If a text changes, its old recording is hidden until it is recorded again, and the visitor's own browser reads the new text. If only the voice changes, the old recording keeps playing until then.
 
 ## Limits
 

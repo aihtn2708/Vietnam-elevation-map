@@ -74,6 +74,7 @@ globalThis.i18n = (() => {
     side: ["See the slope from the side", "Xem sườn núi nhìn ngang"], climbLabel: ["{v} m climb", "tăng {v} m"],
     terrain: ["Terrain", "Địa hình"], vegetation: ["Vegetation", "Thảm thực vật"], expected: ["Expected vegetation", "Thảm thực vật dự kiến"],
     listen: ["Listen, {s} s", "Nghe mô tả, {s} giây"], pause: ["Pause", "Tạm dừng"], noSound: ["The recording could not be loaded", "Không tải được bản ghi âm"], voice: ["Synthetic voice, VieNeu-TTS", "Giọng đọc tổng hợp, VieNeu-TTS"],
+    listenHere: ["Listen, your browser’s voice", "Nghe bằng giọng của trình duyệt"], noVoice: ["This device has no English voice", "Máy này không có giọng đọc tiếng Việt"],
     topo: ["Find it on OpenTopoMap", "Xem trên OpenTopoMap"], or: [" or ", " hoặc "], suggestName: ["suggest a name", "góp ý tên"], suggest: ["suggest a change", "góp ý sửa"],
     also: ["Also called {name}. ", "Còn gọi là {name}. "], thanks: [" Thanks to {name}.", " Cảm ơn {name}."],
     parkHead: ["National parks in {place}", "Vườn quốc gia: {place}"], parkTop: ["Largest national parks", "Các vườn quốc gia lớn nhất"], parkCount: ["Vietnam has {n}. Choose a province to see its own.", "Việt Nam có {n} vườn quốc gia. Chọn một tỉnh để xem riêng."],

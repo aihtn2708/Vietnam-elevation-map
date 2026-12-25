@@ -29,7 +29,7 @@ WAYS = ["north", "northeast", "east", "southeast", "south", "southwest", "west",
 LANDFORMS = {"high mountain": "núi cao", "medium mountain": "núi trung bình", "low mountain": "núi thấp", "hill": "đồi"}
 KINDS_VI = {"commune": "xã", "ward": "phường", "special zone": "đặc khu"}
 LANGUAGES = ("vi", "en")
-VOICES = {"vi": "Thùy Dung", "en": "Nicholas"}     # who reads the descriptions; "Record voices" redoes what another voice has read
+VOICES = {"vi": "Thùy Dung", "en": "Adam"}     # who reads the descriptions; "Record voices" redoes what another voice has read
 STARTS = set("""Flat Green A An The At It Its On One Most Mostly Low High Steep Rugged Mountainous Medium-high Forest Evergreen Mountain Lowland Limestone Tidal Hilly Pine Dry Thorny Large Dense Some Mixed
 Part Very Mangrove Melaleuca Half-evergreen Above Below Natural Subtropical Mountains
 Đây Ở Trên Dưới Từ Vùng Phần Rừng Dãy Những Khối Đỉnh Ngọn Núi Nằm Thuộc Điểm Mũi Phía Một Chủ Sườn Bãi Quần Hòn Bán Địa Đồng Còn Tên Cả Khu""".split())
@@ -595,6 +595,7 @@ def write_web(tables, voices, tilt):
         circles.append({"type": "Feature", "properties": {"n": r["name"], "i": len(parks) - 1}, "geometry": {"type": "Polygon", "coordinates": [ring]}})
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     return [f for f, text in (("places.json", dump({"peaks": peaks, "parks": parks}).replace("},{", "},\n{")), ("parks.geojson", dump({"type": "FeatureCollection", "features": circles})),
+                               ("voice_texts.json", dump({lang: {v.place_id: v.text for v in voices[voices.language == lang].itertuples()} for lang in LANGUAGES}).replace('","', '",\n"')),
                                ("slopes.json", dump({adm: [[r.slope_kind, r.high_side, r.low_side, *(0 if pd.isna(v) else int(v) for v in (r.high_side_m, r.low_side_m)), r.low_5pct_m, r.high_5pct_m, r.steepness_m_per_km] for r in tilt[tilt.scope == s].itertuples()]
                                                      for adm, s in (("34", "2025"), ("63", "pre2025"))}).replace("],[", "],\n[")))
             if write_text(WEB / f, text)]

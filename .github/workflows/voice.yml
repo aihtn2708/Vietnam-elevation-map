@@ -3,10 +3,8 @@ name: Record voices
 # missing and outdated voice files side by side with VieNeu-TTS. The last job saves them to
 # web/audio, and Cloudflare Pages then updates the live site.
 #
-# The voices are set by VOICES in pipeline/update.py. The English one, Nicholas, only exists on
-# vieneu.io. It needs an API key from https://vieneu.io/#/developer, saved in this repository as
-# the secret VIENEU_API_KEY (Settings > Secrets and variables > Actions). Without the key, new
-# English texts are read by an open voice instead.
+# The voices are part of VieNeu-TTS v3 Turbo, an open model from Hugging Face, so this needs no
+# account and no key. They are set by VOICES in pipeline/update.py.
 on:
   workflow_dispatch:
     inputs:
@@ -18,6 +16,10 @@ on:
         type: choice
         options: [both, vi, en]
         default: both
+      again:
+        description: "Record everything again"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -48,11 +50,11 @@ jobs:
         env:
           PLACES: ${{ inputs.places }}
           SPEECH: ${{ inputs.lang }}
-          VIENEU_API_KEY: ${{ secrets.VIENEU_API_KEY }}
+          AGAIN: ${{ inputs.again && '--all' || '' }}
           SHARE: ${{ matrix.share }}
         run: |
           read -r -a places <<< "$PLACES"
-          python pipeline/voice.py "${places[@]}" --lang "$SPEECH" --share "$SHARE/8" --out parts
+          python pipeline/voice.py "${places[@]}" --lang "$SPEECH" $AGAIN --share "$SHARE/8" --out parts
       - uses: actions/upload-artifact@v4
         with:
           name: voices-${{ matrix.share }}
