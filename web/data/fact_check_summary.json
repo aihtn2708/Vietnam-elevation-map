@@ -1,0 +1,11 @@
+{
+ "total": 364,
+ "checked_on": "2026-12-25",
+ "match": 207,
+ "consistent": 59,
+ "one_source_only": 39,
+ "close": 27,
+ "sources_disagree": 18,
+ "differs": 13,
+ "grid_used": 1
+}

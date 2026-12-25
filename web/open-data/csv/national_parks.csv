@@ -1,0 +1,39 @@
+﻿park_id,name,name_ascii,year_founded,area_ha,area_km2,longitude,latitude,provinces_2025,provinces_pre2025,source_url,note
+1,Phong Nha–Kẻ Bàng,Phong Nha-Ke Bang,2001,123326,1233.26,106.151,17.537,Quảng Trị,Quảng Bình,https://whc.unesco.org/document/217960,"85,754 ha was the area before the extension"
+2,Yok Đôn,Yok Don,1991,115545,1155.45,107.7,12.9,Đắk Lắk; Lâm Đồng,Đắk Lắk; Đắk Nông,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,The agency cites a 1992 decision
+3,Pù Mát,Pu Mat,2001,91113,911.13,104.68,18.97,Nghệ An,Nghệ An,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+4,Sông Thanh,Song Thanh,2020,76660,766.6,107.58,15.5,Đà Nẵng,Quảng Nam,https://en.moitruongdulich.vn/phat-trien-du-lich-sinh-thai-tai-vuon-quoc-gia-song-thanh-quang-nam,
+5,Cát Tiên,Cat Tien,1992,73878,738.78,107.38,11.5,Lâm Đồng; Đồng Nai,Đồng Nai; Lâm Đồng; Bình Phước,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,Another Wikipedia page gives 1998
+6,Bidoup–Núi Bà,Bidoup-Nui Ba,2004,63938,639.38,108.58,12.15,Lâm Đồng,Lâm Đồng,https://en.nbca.gov.vn/vuon-quoc-gia-bidoup-nui-ba-lam-dong/,
+7,Chư Yang Sin,Chu Yang Sin,2002,58947,589.47,108.43,12.42,Đắk Lắk,Đắk Lắk,https://en.nbca.gov.vn/vuon-quoc-gia-chu-yang-sin-buon-ma-thuat/,
+8,Chư Mom Ray,Chu Mom Ray,2002,56621,566.21,107.68,14.45,Quảng Ngãi,Kon Tum,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,ASEAN lists 2003 as the year of declaration
+9,Vũ Quang,Vu Quang,2002,55029,550.29,105.38,18.28,Hà Tĩnh,Hà Tĩnh,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+10,Mường Nhé,Muong Nhe,2026,46730,467.3,102.33,22.2,Điện Biên,Điện Biên,https://nhandan.vn/dien-bien-thanh-lap-vuon-quoc-gia-muong-nhe-post1001819.html,
+11,Mũi Cà Mau,Mui Ca Mau,2003,41862,418.62,104.78,8.65,Cà Mau,Cà Mau,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+12,Kon Ka Kinh,Kon Ka Kinh,2002,41780,417.8,108.35,14.25,Gia Lai,Gia Lai,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+13,Bạch Mã,Bach Ma,1991,37487,374.87,107.8,16.15,Huế; Đà Nẵng,Thừa Thiên Huế; Quảng Nam,https://vietnamdecouverte.com/parcs-nationaux-vietnam,"22,031 ha was the area in 1991"
+14,Tam Đảo,Tam Dao,1996,34995,349.95,105.57,21.53,Tuyên Quang; Thái Nguyên; Phú Thọ,Vĩnh Phúc; Thái Nguyên; Tuyên Quang,https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_khu_b%E1%BA%A3o_t%E1%BB%93n_thi%C3%AAn_nhi%C3%AAn_Vi%E1%BB%87t_Nam,
+15,Phú Quốc,Phu Quoc,2001,31422,314.22,104.02,10.33,An Giang,Kiên Giang,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+16,Núi Chúa,Nui Chua,2003,29865,298.65,109.15,11.72,Khánh Hòa,Ninh Thuận,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+17,Hoàng Liên,Hoang Lien,2002,28509,285.09,103.87,22.26,Lào Cai; Lai Châu,Lào Cai; Lai Châu,https://en.nbca.gov.vn/vuon-quoc-gia-hoang-lien-lao-cai/,
+18,Ea Sô,Ea So,2026,26959,269.59,108.62,12.95,Đắk Lắk,Đắk Lắk,https://www.vietnamplus.vn/viet-nam-co-them-vuon-quoc-gia-thu-37-vua-duoc-thanh-lap-tai-tinh-dak-lak-post1126788.amp,
+19,Bù Gia Mập,Bu Gia Map,2002,26032,260.32,107.18,12.2,Đồng Nai,Bình Phước,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+20,Xuân Liên,Xuan Lien,2025,25601,256.01,105.05,19.93,Thanh Hóa,Thanh Hóa,https://dantocmiennui.baotintuc.vn/khu-bao-ton-thien-nhien-xuan-lien-tro-thanh-vuon-quoc-gia-thu-35-ca-nuoc-post359837.html,"Sum of the three land types in the decision: 23,816 + 912 + 873 ha"
+21,Cúc Phương,Cuc Phuong,1966,22200,222.0,105.6,20.32,Phú Thọ; Ninh Bình; Thanh Hóa,Ninh Bình; Hòa Bình; Thanh Hóa,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,Wikipedia's text says 1966 and its table says 1994
+22,Tà Đùng,Ta Dung,2018,20938,209.38,107.98,11.87,Lâm Đồng,Đắk Nông,https://en.nbca.gov.vn/vuon-quoc-gia-ta-dung/,
+23,Phước Bình,Phuoc Binh,2006,19814,198.14,108.75,12.05,Khánh Hòa,Ninh Thuận,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+24,Lò Gò–Xa Mát,Lo Go-Xa Mat,2002,18765,187.65,105.9,11.6,Tây Ninh,Tây Ninh,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+25,Bát Xát,Bat Xat,2026,18510,185.1,103.62,22.55,Lào Cai,Lào Cai,https://baothanhhoa.vn/viet-nam-co-them-vuon-quoc-gia-thu-36-voi-tong-dien-tich-hon-18-510ha-282375.htm,
+26,Bái Tử Long,Bai Tu Long,2001,15783,157.83,107.63,21.1,Quảng Ninh,Quảng Ninh,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+27,Cát Bà,Cat Ba,1986,15200,152.0,107.0,20.8,Hải Phòng,Hải Phòng,https://en.nbca.gov.vn/vuon-quoc-gia-cat-ba-hai-phong/,
+28,Xuân Sơn,Xuan Son,2002,15048,150.48,104.95,21.13,Phú Thọ,Phú Thọ,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,The agency's larger figure appears to include the buffer zone
+29,Côn Đảo,Con Dao,1993,15043,150.43,106.61,8.7,Hồ Chí Minh City,Bà Rịa–Vũng Tàu,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+30,Du Già,Du Gia,2015,15006,150.06,105.22,22.9,Tuyên Quang,Hà Giang,https://en.nbca.gov.vn/vuon-quoc-gia-du-gia-ha-giang/,
+31,Bến En,Ben En,1992,14735,147.35,105.5,19.6,Thanh Hóa,Thanh Hóa,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+32,Ba Vì,Ba Vi,1991,10815,108.15,105.36,21.05,Hà Nội; Phú Thọ,Hà Nội; Hòa Bình,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+33,Phia Oắc–Phia Đén,Phia Oac-Phia Den,2018,10594,105.94,105.88,22.6,Cao Bằng,Cao Bằng,https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_khu_b%E1%BA%A3o_t%E1%BB%93n_thi%C3%AAn_nhi%C3%AAn_Vi%E1%BB%87t_Nam,
+34,Ba Bể,Ba Be,1992,10048,100.48,105.62,22.41,Thái Nguyên,Bắc Kạn,https://en.nbca.gov.vn/vuon-quoc-gia-ba-be-bac-kan/,"10,048 ha is the total; 7,610 ha is an older core figure"
+35,U Minh Hạ,U Minh Ha,2006,8286,82.86,104.96,9.22,Cà Mau,Cà Mau,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+36,U Minh Thượng,U Minh Thuong,2002,8053,80.53,105.1,9.6,An Giang,Kiên Giang,https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,
+37,Tràm Chim,Tram Chim,1994,7313,73.13,105.5,10.72,Đồng Tháp,Đồng Tháp,https://en.nbca.gov.vn/vuon-quoc-gia-tram-chim-dong-thap/,
+38,Xuân Thủy,Xuan Thuy,2003,7100,71.0,106.52,20.24,Ninh Bình,Nam Định,https://en.nbca.gov.vn/chuyen-muc/cong-cu-bao-ton/vuon-quoc-gia/page/2/,

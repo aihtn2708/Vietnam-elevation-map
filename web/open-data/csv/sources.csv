@@ -1,0 +1,16 @@
+﻿source_id,title,url,licence,used_for
+srtm30,"NASA/NGA SRTM30 v2.1, tile E100N40",https://github.com/K-Francis-H/srtm30,Public domain,Elevation grid
+provdb,"Vietnamese Provinces Database, GIS set of 11 March 2026",https://github.com/thanglequoc/vietnamese-provinces-database,MIT,"Province, commune and special-zone outlines; from sapnhap.bando.com.vn"
+nq202,Resolution 202/2025/QH15 on provincial reorganisation,https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/6/202_2025_qh15_130625135937.pdf,Official text,"Mergers, areas and populations of the 23 new provinces"
+cities,"National Assembly resolutions of 24 April and 24 August 2026, as reported by Nông thôn magazine",https://congnghiepnongthon.vn/sau-dong-nai--quang-ninh--bac-ninh--tay-ninh-len-ke-hoach-thanh-lap-thanh-pho-truc-thuoc-trung-uong-5742.htm,Facts cited,The nine centrally run cities and the dates of the three newest
+wiki_prov,"Wikipedia, Provinces of Vietnam",https://en.wikipedia.org/wiki/Provinces_of_Vietnam,CC BY-SA 4.0,Areas and populations of the 11 provinces not merged
+gso63,"Area of the 63 provinces, statistics office figures as copied by Wikipedia",https://wikiwand.com/en/List_of_Regions_of_Vietnam,CC BY-SA 4.0,Areas and 2022 populations before the merger
+copernicus,"Copernicus DEM GLO-90, from the tiles at agran/vershiny-dem",https://github.com/agran/vershiny-dem,"Free with attribution, © DLR/ESA",Independent elevation check
+minderhoud,"Minderhoud et al. 2019, Nature Communications 10:3847",https://doi.org/10.1038/s41467-019-11602-1,CC BY 4.0,Bias of SRTM in the Mekong Delta
+ne,Natural Earth 1:10m land,https://www.naturalearthdata.com,Public domain,Surrounding coastline on the map
+wiki_parks,"Wikipedia, List of national parks of Vietnam",https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam,CC BY-SA 4.0,"Park names, years and areas"
+viwiki_parks,"Vietnamese Wikipedia, protected area lists",https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_v%C6%B0%E1%BB%9Dn_qu%E1%BB%91c_gia_t%E1%BA%A1i_Vi%E1%BB%87t_Nam,CC BY-SA 4.0,Count of 38 parks; newer areas
+nbca,"Nature and Biodiversity Conservation Agency of Vietnam, national park pages",https://en.nbca.gov.vn/chuyen-muc/cong-cu-bao-ton/vuon-quoc-gia/page/1/,Official site,Park areas and founding decisions
+geonames,"GeoNames, highest mountains in Vietnam",https://www.geonames.org/VN/highest-mountains-in-vietnam.html,CC BY 4.0,"Peak names, heights, positions"
+osm,"OpenStreetMap contributors, by way of HiiKER",https://hiiker.app/peak-list/vietnam/vietnam-highest-peaks,ODbL 1.0,"Peak names, heights, positions"
+gunung,"Gunung Bagging, Vietnam",https://www.gunungbagging.com/vietnam/,Facts cited,Peak heights and positions

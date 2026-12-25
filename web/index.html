@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vietnam elevation map</title>
+<meta name="claude:search" content="Interactive web GIS map of elevation across Vietnam, also called a hypsometric, relief or topographic map. Choose an elevation range to see where it occurs, switch between the 34 current and 63 former provinces, zoom into one to see its peaks, the climb from their foothills, and its national parks, draw an elevation profile, or tilt into 3D. Teal rounded cards with sand, orange and terracotta controls sit beside a green-to-white relief map.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-3d" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M3 18l5-8 4 5 4-9 5 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 20L9.5 6l4 7 2-3L22 20z" fill="currentColor"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2l6 8h-3l4.5 6H13.3v5h-2.6v-5H4.5L9 10H6z" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9H3z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header>
+  <h1>A fifth of Vietnam lies below 10 metres, a third above 500</h1>
+  <div class="seg" role="group" aria-label="Province version">
+    <button id="a34" type="button" aria-pressed="true">34 provinces, today</button>
+    <button id="a63" type="button" aria-pressed="false">63 provinces, before 2025</button>
+  </div>
+  <label class="sr" for="pick">Choose a province</label>
+  <select id="pick"></select>
+</header>
+
+<main id="stage" aria-label="Elevation map of Vietnam">
+  <div id="map"></div>
+  <p id="loading" role="status">Loading elevation data</p>
+  <div class="tools">
+    <button id="t3d" class="c1" type="button" aria-pressed="false"><svg><use href="#i-3d"/></svg>3D</button>
+    <button id="tprofile" class="c2" type="button" aria-pressed="false"><svg><use href="#i-line"/></svg>Profile</button>
+    <button id="tpeaks" class="c3" type="button" aria-pressed="true"><svg><use href="#i-peak"/></svg>Peaks</button>
+    <button id="tparks" class="c3" type="button" aria-pressed="true"><svg><use href="#i-tree"/></svg>Parks</button>
+    <button id="treset" class="c1" type="button"><svg><use href="#i-home"/></svg>Reset</button>
+  </div>
+  <label class="exag card" id="exagbox" hidden>Height <output id="exagout">4×</output>
+    <input id="exag" class="one" type="range" min="1" max="8" step="1" value="4"></label>
+  <p id="readout" aria-live="off">Point at or tap the map to read its elevation</p>
+  <section id="profile" class="card" hidden aria-label="Elevation profile">
+    <div class="row"><strong id="ptitle"></strong><button id="pclose" type="button" aria-label="Close profile">Close</button></div>
+    <p id="pinfo"></p>
+    <svg id="pchart" role="img" aria-label="Elevation along the line"></svg>
+    <div class="chips" id="ppresets"></div>
+  </section>
+</main>
+
+<section id="controls">
+  <section class="card">
+    <h2 id="scope">All Vietnam</h2>
+    <p id="sub">34 provinces and cities, in place since 1 July 2025</p>
+    <p class="big"><b id="km2">330,081</b> km² <span id="share">100% of the country</span></p>
+    <p class="pill" id="hinfo">Land area at each elevation</p>
+    <svg id="hist" role="img" aria-label="Land area by elevation"></svg>
+    <div class="plot">
+      <div class="dual">
+        <div id="ramp"></div>
+        <input id="lo" type="range" min="0" max="1000" value="0" aria-label="Lowest elevation shown">
+        <input id="hi" type="range" min="0" max="1000" value="1000" aria-label="Highest elevation shown">
+      </div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="nums">
+      <label>From <input id="nlo" type="number" inputmode="numeric" min="0" max="2990" value="0"> m</label>
+      <label>to <input id="nhi" type="number" inputmode="numeric" min="1" max="3000" value="3000"> m</label>
+    </div>
+    <div class="chips" id="presets"></div>
+    <div class="seg" role="group" aria-label="Colour style">
+      <button id="msmooth" type="button" aria-pressed="true">Smooth colours</button>
+      <button id="mbands" type="button" aria-pressed="false">Elevation bands</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="mixhead">Lowland, hill and highland</h2>
+    <div id="rings"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="peakhead">Highest peaks</h2>
+    <p id="peaknote"></p>
+    <div id="caps"></div>
+    <p class="key" id="peakkey"><span><i class="k1"></i>Sea level to foothills</span> <span><i class="k2"></i>Climb to the summit</span></p>
+    <div id="climb"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="parkhead">Largest national parks</h2>
+    <p id="parknote"></p>
+    <ul id="parks"></ul>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>Compare provinces</h2>
+      <label class="sr" for="sort">Rank by</label>
+      <select id="sort">
+        <option value="mean">Average elevation</option>
+        <option value="share">Share in chosen range</option>
+        <option value="km2">Area in chosen range</option>
+        <option value="max">Highest cell</option>
+      </select></div>
+    <ol id="list"></ol>
+  </section>
+
+  <section class="card">
+    <h2>Use this data</h2>
+    <p>Every table is open. Take it into Excel, Power BI, Tableau, QGIS or your own code.</p>
+    <div class="chips links" id="files"></div>
+    <p class="small" id="checks"></p>
+  </section>
+
+  <section class="notes">
+    <h2>About the data</h2>
+    <p>Elevation is NASA’s SRTM30, measured by radar from the Space Shuttle in February 2000. Each cell averages about 1 km², so sharp summits read low: Fansipan, surveyed at 3,147 m, reads 2,885 m here.</p>
+    <p>A peak’s climb is its height above its foothills. The foothills here are the lowest ground on the Vietnamese side within 10 km of the top, so they are a measure of the mountain, not a trailhead. Named peaks use published heights. Unnamed ones, and any peak marked ≈, use the 1 km grid and are really higher.</p>
+    <p>Park circles show each park’s true size around its approximate centre, not its boundary. The list has all 38 parks as of December 2026.</p>
+    <p>Hoàng Sa and Trường Sa are drawn as part of Vietnam, as on Vietnam’s official maps, from the outlines of the two special zones. Those outlines include reefs under water, so they are left out of the land area figures.</p>
+    <p>Radar also catches tree tops and roofs. In the Mekong Delta this kind of data runs about 2 m too high (<a href="https://doi.org/10.1038/s41467-019-11602-1">Minderhoud et al., 2019</a>), so don’t use this map to judge flood or sea-level risk.</p>
+    <p id="credits">Sources: <a href="https://www.usgs.gov/centers/eros/science/shuttle-radar-topography-mission-srtm">NASA/NGA SRTM</a> (public domain), <a href="https://github.com/thanglequoc/vietnamese-provinces-database">Vietnamese Provinces Database</a> (MIT), <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain). Peak positions from <a href="https://www.geonames.org">GeoNames</a> (CC BY) and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Drawn with <a href="https://maplibre.org">MapLibre GL JS</a>.</p>
+  </section>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

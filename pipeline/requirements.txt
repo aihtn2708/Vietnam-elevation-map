@@ -1,0 +1,8 @@
+numpy>=2.0
+opencv-python-headless>=4.9
+rasterio>=1.4
+shapely>=2.1
+geopandas>=1.0
+pyogrio>=0.10
+pandas>=2.2
+pyproj>=3.6

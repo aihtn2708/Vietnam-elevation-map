@@ -1,0 +1,900 @@
+{
+ "name": "vietnam-elevation",
+ "title": "Vietnam elevation open data",
+ "version": "1.0.0",
+ "created": "2026-12-25",
+ "homepage": "https://github.com/aihtn2708/vietnam-elevation-map",
+ "contributors": [
+  {
+   "title": "aihtn2708",
+   "role": "author"
+  }
+ ],
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "title": "Figures computed here"
+  },
+  {
+   "name": "ODbL-1.0",
+   "title": "peaks"
+  },
+  {
+   "name": "MIT",
+   "title": "Outlines"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NASA/NGA SRTM30 v2.1, tile E100N40",
+   "path": "https://github.com/K-Francis-H/srtm30"
+  },
+  {
+   "title": "Vietnamese Provinces Database, GIS set of 11 March 2026",
+   "path": "https://github.com/thanglequoc/vietnamese-provinces-database"
+  },
+  {
+   "title": "Resolution 202/2025/QH15 on provincial reorganisation",
+   "path": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/6/202_2025_qh15_130625135937.pdf"
+  },
+  {
+   "title": "National Assembly resolutions of 24 April and 24 August 2026, as reported by Nông thôn magazine",
+   "path": "https://congnghiepnongthon.vn/sau-dong-nai--quang-ninh--bac-ninh--tay-ninh-len-ke-hoach-thanh-lap-thanh-pho-truc-thuoc-trung-uong-5742.htm"
+  },
+  {
+   "title": "Wikipedia, Provinces of Vietnam",
+   "path": "https://en.wikipedia.org/wiki/Provinces_of_Vietnam"
+  },
+  {
+   "title": "Area of the 63 provinces, statistics office figures as copied by Wikipedia",
+   "path": "https://wikiwand.com/en/List_of_Regions_of_Vietnam"
+  },
+  {
+   "title": "Copernicus DEM GLO-90, from the tiles at agran/vershiny-dem",
+   "path": "https://github.com/agran/vershiny-dem"
+  },
+  {
+   "title": "Minderhoud et al. 2019, Nature Communications 10:3847",
+   "path": "https://doi.org/10.1038/s41467-019-11602-1"
+  },
+  {
+   "title": "Natural Earth 1:10m land",
+   "path": "https://www.naturalearthdata.com"
+  },
+  {
+   "title": "Wikipedia, List of national parks of Vietnam",
+   "path": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Vietnam"
+  },
+  {
+   "title": "Vietnamese Wikipedia, protected area lists",
+   "path": "https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_v%C6%B0%E1%BB%9Dn_qu%E1%BB%91c_gia_t%E1%BA%A1i_Vi%E1%BB%87t_Nam"
+  },
+  {
+   "title": "Nature and Biodiversity Conservation Agency of Vietnam, national park pages",
+   "path": "https://en.nbca.gov.vn/chuyen-muc/cong-cu-bao-ton/vuon-quoc-gia/page/1/"
+  },
+  {
+   "title": "GeoNames, highest mountains in Vietnam",
+   "path": "https://www.geonames.org/VN/highest-mountains-in-vietnam.html"
+  },
+  {
+   "title": "OpenStreetMap contributors, by way of HiiKER",
+   "path": "https://hiiker.app/peak-list/vietnam/vietnam-highest-peaks"
+  },
+  {
+   "title": "Gunung Bagging, Vietnam",
+   "path": "https://www.gunungbagging.com/vietnam/"
+  }
+ ],
+ "resources": [
+  {
+   "name": "provinces-2025",
+   "path": "csv/provinces_2025.csv",
+   "description": "The 34 provinces and cities since 1 July 2025, with elevation statistics",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "province_id",
+      "type": "integer",
+      "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
+     },
+     {
+      "name": "gso_code",
+      "type": "string",
+      "description": "Official province code of the General Statistics Office, as text with its leading zero"
+     },
+     {
+      "name": "name_vi",
+      "type": "string",
+      "description": "Name in Vietnamese"
+     },
+     {
+      "name": "name_ascii",
+      "type": "string",
+      "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "city (centrally run) or province, as of December 2026"
+     },
+     {
+      "name": "city_since",
+      "type": "string",
+      "description": "Date a province became a centrally run city, if that happened in 2026"
+     },
+     {
+      "name": "former_provinces",
+      "type": "string",
+      "description": "Provinces merged to form this one"
+     },
+     {
+      "name": "special_zone",
+      "type": "string",
+      "description": "Offshore special zone that belongs to this province; not in the land area"
+     },
+     {
+      "name": "official_area_km2",
+      "type": "number",
+      "description": "Area stated by the government, which may include tidal flats and the special zones"
+     },
+     {
+      "name": "official_population",
+      "type": "integer",
+      "description": "Population as stated in Resolution 202 or on Wikipedia"
+     },
+     {
+      "name": "land_area_km2",
+      "type": "integer",
+      "description": "Land area measured on the grid"
+     },
+     {
+      "name": "mean_m",
+      "type": "number",
+      "description": "Average elevation, weighted by area"
+     },
+     {
+      "name": "p10_m",
+      "type": "integer",
+      "description": "10% of the land is at or below this elevation"
+     },
+     {
+      "name": "median_m",
+      "type": "integer",
+      "description": "Half of the land is at or below this elevation"
+     },
+     {
+      "name": "p90_m",
+      "type": "integer",
+      "description": "90% of the land is at or below this elevation"
+     },
+     {
+      "name": "min_m",
+      "type": "integer",
+      "description": "Lowest 1 km cell"
+     },
+     {
+      "name": "max_cell_m",
+      "type": "integer",
+      "description": "Highest 1 km cell; true summits are higher"
+     },
+     {
+      "name": "pct_0_10",
+      "type": "number",
+      "description": "Share of land from 0 m up to 10 m, in %"
+     },
+     {
+      "name": "pct_10_50",
+      "type": "number",
+      "description": "Share of land from 10 m up to 50 m, in %"
+     },
+     {
+      "name": "pct_50_200",
+      "type": "number",
+      "description": "Share of land from 50 m up to 200 m, in %"
+     },
+     {
+      "name": "pct_200_500",
+      "type": "number",
+      "description": "Share of land from 200 m up to 500 m, in %"
+     },
+     {
+      "name": "pct_500_1000",
+      "type": "number",
+      "description": "Share of land from 500 m up to 1000 m, in %"
+     },
+     {
+      "name": "pct_1000_1500",
+      "type": "number",
+      "description": "Share of land from 1000 m up to 1500 m, in %"
+     },
+     {
+      "name": "pct_1500_2000",
+      "type": "number",
+      "description": "Share of land from 1500 m up to 2000 m, in %"
+     },
+     {
+      "name": "pct_2000_up",
+      "type": "number",
+      "description": "Share of land from 2000 m upwards, in %"
+     }
+    ]
+   }
+  },
+  {
+   "name": "provinces-pre2025",
+   "path": "csv/provinces_pre2025.csv",
+   "description": "The 63 provinces and cities before the merger, with elevation statistics",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "province_id",
+      "type": "integer",
+      "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
+     },
+     {
+      "name": "gso_code",
+      "type": "string",
+      "description": "Official province code of the General Statistics Office, as text with its leading zero"
+     },
+     {
+      "name": "name_vi",
+      "type": "string",
+      "description": "Name in Vietnamese"
+     },
+     {
+      "name": "name_ascii",
+      "type": "string",
+      "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "now_province_id",
+      "type": "integer",
+      "description": "province_id of today's province"
+     },
+     {
+      "name": "now_province",
+      "type": "string",
+      "description": "Name of today's province"
+     },
+     {
+      "name": "special_zone",
+      "type": "string",
+      "description": "Offshore special zone that belongs to this province; not in the land area"
+     },
+     {
+      "name": "official_area_km2",
+      "type": "number",
+      "description": "Area stated by the government, which may include tidal flats and the special zones"
+     },
+     {
+      "name": "population_2022",
+      "type": "integer",
+      "description": "Population in 2022, statistics office"
+     },
+     {
+      "name": "land_area_km2",
+      "type": "integer",
+      "description": "Land area measured on the grid"
+     },
+     {
+      "name": "mean_m",
+      "type": "number",
+      "description": "Average elevation, weighted by area"
+     },
+     {
+      "name": "p10_m",
+      "type": "integer",
+      "description": "10% of the land is at or below this elevation"
+     },
+     {
+      "name": "median_m",
+      "type": "integer",
+      "description": "Half of the land is at or below this elevation"
+     },
+     {
+      "name": "p90_m",
+      "type": "integer",
+      "description": "90% of the land is at or below this elevation"
+     },
+     {
+      "name": "min_m",
+      "type": "integer",
+      "description": "Lowest 1 km cell"
+     },
+     {
+      "name": "max_cell_m",
+      "type": "integer",
+      "description": "Highest 1 km cell; true summits are higher"
+     },
+     {
+      "name": "pct_0_10",
+      "type": "number",
+      "description": "Share of land from 0 m up to 10 m, in %"
+     },
+     {
+      "name": "pct_10_50",
+      "type": "number",
+      "description": "Share of land from 10 m up to 50 m, in %"
+     },
+     {
+      "name": "pct_50_200",
+      "type": "number",
+      "description": "Share of land from 50 m up to 200 m, in %"
+     },
+     {
+      "name": "pct_200_500",
+      "type": "number",
+      "description": "Share of land from 200 m up to 500 m, in %"
+     },
+     {
+      "name": "pct_500_1000",
+      "type": "number",
+      "description": "Share of land from 500 m up to 1000 m, in %"
+     },
+     {
+      "name": "pct_1000_1500",
+      "type": "number",
+      "description": "Share of land from 1000 m up to 1500 m, in %"
+     },
+     {
+      "name": "pct_1500_2000",
+      "type": "number",
+      "description": "Share of land from 1500 m up to 2000 m, in %"
+     },
+     {
+      "name": "pct_2000_up",
+      "type": "number",
+      "description": "Share of land from 2000 m upwards, in %"
+     }
+    ]
+   }
+  },
+  {
+   "name": "province-changes",
+   "path": "csv/province_changes.csv",
+   "description": "Which former province went into which new one",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "former_province_id",
+      "type": "integer",
+      "description": "province_id before the merger"
+     },
+     {
+      "name": "former_gso_code",
+      "type": "string",
+      "description": "Code before the merger"
+     },
+     {
+      "name": "former_province",
+      "type": "string",
+      "description": "Name before the merger"
+     },
+     {
+      "name": "now_province_id",
+      "type": "integer",
+      "description": "province_id of today's province"
+     },
+     {
+      "name": "now_province",
+      "type": "string",
+      "description": "Name of today's province"
+     }
+    ]
+   }
+  },
+  {
+   "name": "special-zones",
+   "path": "csv/special_zones.csv",
+   "description": "Outlines of Hoàng Sa and Trường Sa",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "zone",
+      "type": "string",
+      "description": "Name of the special zone"
+     },
+     {
+      "name": "name_ascii",
+      "type": "string",
+      "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "province_id",
+      "type": "integer",
+      "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
+     },
+     {
+      "name": "now_province",
+      "type": "string",
+      "description": "Name of today's province"
+     },
+     {
+      "name": "outline_area_km2",
+      "type": "integer",
+      "description": "Area inside the outline, mostly reef under water"
+     }
+    ]
+   }
+  },
+  {
+   "name": "peaks",
+   "path": "csv/peaks.csv",
+   "description": "218 summits with height, foothills and climb",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "peak_id",
+      "type": "integer",
+      "description": "Row number, highest first"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name; empty for summits found in the grid with no confirmed name"
+     },
+     {
+      "name": "name_ascii",
+      "type": "string",
+      "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "is_named",
+      "type": "boolean",
+      "description": "True (1 in the GeoPackage) if the summit has a confirmed name"
+     },
+     {
+      "name": "height_m",
+      "type": "integer",
+      "description": "Best height: published if there is one, else the grid value"
+     },
+     {
+      "name": "height_source",
+      "type": "string",
+      "description": "published or grid"
+     },
+     {
+      "name": "grid_height_m",
+      "type": "integer",
+      "description": "Highest 1 km cell at the summit"
+     },
+     {
+      "name": "foothill_m",
+      "type": "integer",
+      "description": "Height of the foothills: the lowest 1 km cell in Vietnam within 10 km of the summit; sea level counts as 0"
+     },
+     {
+      "name": "rise_m",
+      "type": "integer",
+      "description": "The climb: height_m minus foothill_m"
+     },
+     {
+      "name": "longitude",
+      "type": "number",
+      "description": "WGS84 degrees east"
+     },
+     {
+      "name": "latitude",
+      "type": "number",
+      "description": "WGS84 degrees north"
+     },
+     {
+      "name": "foothill_longitude",
+      "type": "number",
+      "description": "Centre of that cell, WGS84 degrees east"
+     },
+     {
+      "name": "foothill_latitude",
+      "type": "number",
+      "description": "Centre of that cell, WGS84 degrees north"
+     },
+     {
+      "name": "foothill_distance_km",
+      "type": "number",
+      "description": "Straight line from the summit to the foothills"
+     },
+     {
+      "name": "foothill_direction",
+      "type": "string",
+      "description": "Direction of the foothills seen from the summit"
+     },
+     {
+      "name": "foothill_commune",
+      "type": "string",
+      "description": "Today's commune, ward or special zone at the foothills"
+     },
+     {
+      "name": "foothill_province",
+      "type": "string",
+      "description": "Today's province or city at the foothills"
+     },
+     {
+      "name": "provinces_2025",
+      "type": "string",
+      "description": "Today's provinces the feature lies in or touches"
+     },
+     {
+      "name": "provinces_pre2025",
+      "type": "string",
+      "description": "Former provinces the feature lies in or touches"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Where the height or area comes from"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Anything a user should know"
+     }
+    ]
+   }
+  },
+  {
+   "name": "national-parks",
+   "path": "csv/national_parks.csv",
+   "description": "38 national parks, as centre points",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "park_id",
+      "type": "integer",
+      "description": "Row number, largest first"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name; empty for summits found in the grid with no confirmed name"
+     },
+     {
+      "name": "name_ascii",
+      "type": "string",
+      "description": "Name without accents, for tools that cannot match them"
+     },
+     {
+      "name": "year_founded",
+      "type": "integer",
+      "description": "Year it became a national park"
+     },
+     {
+      "name": "area_ha",
+      "type": "integer",
+      "description": "Official area in hectares"
+     },
+     {
+      "name": "area_km2",
+      "type": "number",
+      "description": "Area in km2"
+     },
+     {
+      "name": "longitude",
+      "type": "number",
+      "description": "WGS84 degrees east"
+     },
+     {
+      "name": "latitude",
+      "type": "number",
+      "description": "WGS84 degrees north"
+     },
+     {
+      "name": "provinces_2025",
+      "type": "string",
+      "description": "Today's provinces the feature lies in or touches"
+     },
+     {
+      "name": "provinces_pre2025",
+      "type": "string",
+      "description": "Former provinces the feature lies in or touches"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Where the height or area comes from"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Anything a user should know"
+     }
+    ]
+   }
+  },
+  {
+   "name": "elevation-bands",
+   "path": "csv/elevation_bands.csv",
+   "description": "Land area in 8 elevation bands, for the country and every province",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "scope",
+      "type": "string",
+      "description": "country, 2025 (34 provinces) or pre2025 (63)"
+     },
+     {
+      "name": "province_id",
+      "type": "integer",
+      "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
+     },
+     {
+      "name": "from_m",
+      "type": "integer",
+      "description": "Lower edge of the class, included; the first class also holds cells below zero"
+     },
+     {
+      "name": "to_m",
+      "type": "integer",
+      "description": "Upper edge, not included; empty means no upper limit"
+     },
+     {
+      "name": "area_km2",
+      "type": "number",
+      "description": "Area in km2"
+     },
+     {
+      "name": "share_pct",
+      "type": "number",
+      "description": "Share of the scope's land area"
+     }
+    ]
+   }
+  },
+  {
+   "name": "elevation-histogram",
+   "path": "csv/elevation_histogram.csv",
+   "description": "Land area in 10 m steps, for the country and every province",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "scope",
+      "type": "string",
+      "description": "country, 2025 (34 provinces) or pre2025 (63)"
+     },
+     {
+      "name": "province_id",
+      "type": "integer",
+      "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
+     },
+     {
+      "name": "from_m",
+      "type": "integer",
+      "description": "Lower edge of the class, included; the first class also holds cells below zero"
+     },
+     {
+      "name": "to_m",
+      "type": "integer",
+      "description": "Upper edge, not included; empty means no upper limit"
+     },
+     {
+      "name": "area_km2",
+      "type": "number",
+      "description": "Area in km2"
+     },
+     {
+      "name": "share_pct",
+      "type": "number",
+      "description": "Share of the scope's land area"
+     }
+    ]
+   }
+  },
+  {
+   "name": "fact-checks",
+   "path": "csv/fact_checks.csv",
+   "description": "Every published figure used, next to a second source",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "check_id",
+      "type": "integer",
+      "description": "Row number"
+     },
+     {
+      "name": "topic",
+      "type": "string",
+      "description": "Group of facts"
+     },
+     {
+      "name": "item",
+      "type": "string",
+      "description": "Place the fact is about"
+     },
+     {
+      "name": "fact",
+      "type": "string",
+      "description": "What was checked"
+     },
+     {
+      "name": "value_used",
+      "type": "string",
+      "description": "Value in this project"
+     },
+     {
+      "name": "comparison_value",
+      "type": "string",
+      "description": "Value in the second source or method"
+     },
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Unit of both values"
+     },
+     {
+      "name": "difference",
+      "type": "number",
+      "description": "value_used minus comparison_value"
+     },
+     {
+      "name": "difference_pct",
+      "type": "number",
+      "description": "Difference as a share of the comparison value"
+     },
+     {
+      "name": "result",
+      "type": "string",
+      "description": "match; close; consistent (a summit reads higher than its 1 km cell, as it should); differs; sources disagree; one source only; grid used"
+     },
+     {
+      "name": "comparison_source",
+      "type": "string",
+      "description": "Who published the comparison value"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Where the height or area comes from"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Anything a user should know"
+     },
+     {
+      "name": "checked_on",
+      "type": "string",
+      "description": "Date of the check"
+     }
+    ]
+   }
+  },
+  {
+   "name": "copernicus-comparison",
+   "path": "csv/copernicus_comparison.csv",
+   "description": "SRTM30 against a second satellite",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "region",
+      "type": "string",
+      "description": "Area compared"
+     },
+     {
+      "name": "cells",
+      "type": "integer",
+      "description": "Number of 1 km cells compared"
+     },
+     {
+      "name": "srtm30_mean_m",
+      "type": "number",
+      "description": "Mean elevation in SRTM30"
+     },
+     {
+      "name": "copernicus_mean_m",
+      "type": "number",
+      "description": "Mean elevation in Copernicus GLO-90"
+     },
+     {
+      "name": "mean_difference_m",
+      "type": "number",
+      "description": "SRTM30 minus Copernicus"
+     },
+     {
+      "name": "rmse_m",
+      "type": "number",
+      "description": "Root mean square difference"
+     },
+     {
+      "name": "correlation",
+      "type": "number",
+      "description": "Pearson correlation"
+     }
+    ]
+   }
+  },
+  {
+   "name": "sources",
+   "path": "csv/sources.csv",
+   "description": "Sources and licences",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "Short name"
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "Name of the source"
+     },
+     {
+      "name": "url",
+      "type": "string",
+      "description": "Link"
+     },
+     {
+      "name": "licence",
+      "type": "string",
+      "description": "Terms of the source"
+     },
+     {
+      "name": "used_for",
+      "type": "string",
+      "description": "What it is used for here"
+     }
+    ]
+   }
+  },
+  {
+   "name": "data-dictionary",
+   "path": "csv/data_dictionary.csv",
+   "description": "Meaning of every column",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "table_name",
+      "type": "string",
+      "description": "Table"
+     },
+     {
+      "name": "field",
+      "type": "string",
+      "description": "Column"
+     },
+     {
+      "name": "meaning",
+      "type": "string",
+      "description": "What it holds"
+     }
+    ]
+   }
+  }
+ ]
+}

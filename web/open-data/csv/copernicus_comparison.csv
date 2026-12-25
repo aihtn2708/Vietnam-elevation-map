@@ -1,0 +1,5 @@
+﻿region,cells,srtm30_mean_m,copernicus_mean_m,mean_difference_m,rmse_m,correlation
+Far north (22-24N),51004,699.8366,701.6772,-1.8406,29.2464,0.9981
+Northwest (19-22N),36218,767.7629,766.6735,1.0894,28.4052,0.9981
+Centre and highlands (11-19N),74728,559.6797,559.1962,0.4835,18.3829,0.9991
+All tiles,161950,650.3553,650.4683,-0.1129,24.6121,0.9986

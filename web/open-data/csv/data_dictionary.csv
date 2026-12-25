@@ -1,0 +1,134 @@
+﻿table_name,field,meaning
+provinces_2025,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
+provinces_2025,gso_code,"Official province code of the General Statistics Office, as text with its leading zero"
+provinces_2025,name_vi,Name in Vietnamese
+provinces_2025,name_ascii,"Name without accents, for tools that cannot match them"
+provinces_2025,type,"city (centrally run) or province, as of December 2026"
+provinces_2025,city_since,"Date a province became a centrally run city, if that happened in 2026"
+provinces_2025,former_provinces,Provinces merged to form this one
+provinces_2025,special_zone,Offshore special zone that belongs to this province; not in the land area
+provinces_2025,official_area_km2,"Area stated by the government, which may include tidal flats and the special zones"
+provinces_2025,official_population,Population as stated in Resolution 202 or on Wikipedia
+provinces_2025,land_area_km2,Land area measured on the grid
+provinces_2025,mean_m,"Average elevation, weighted by area"
+provinces_2025,p10_m,10% of the land is at or below this elevation
+provinces_2025,median_m,Half of the land is at or below this elevation
+provinces_2025,p90_m,90% of the land is at or below this elevation
+provinces_2025,min_m,Lowest 1 km cell
+provinces_2025,max_cell_m,Highest 1 km cell; true summits are higher
+provinces_2025,pct_0_10,"Share of land from 0 m up to 10 m, in %"
+provinces_2025,pct_10_50,"Share of land from 10 m up to 50 m, in %"
+provinces_2025,pct_50_200,"Share of land from 50 m up to 200 m, in %"
+provinces_2025,pct_200_500,"Share of land from 200 m up to 500 m, in %"
+provinces_2025,pct_500_1000,"Share of land from 500 m up to 1000 m, in %"
+provinces_2025,pct_1000_1500,"Share of land from 1000 m up to 1500 m, in %"
+provinces_2025,pct_1500_2000,"Share of land from 1500 m up to 2000 m, in %"
+provinces_2025,pct_2000_up,"Share of land from 2000 m upwards, in %"
+provinces_pre2025,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
+provinces_pre2025,gso_code,"Official province code of the General Statistics Office, as text with its leading zero"
+provinces_pre2025,name_vi,Name in Vietnamese
+provinces_pre2025,name_ascii,"Name without accents, for tools that cannot match them"
+provinces_pre2025,now_province_id,province_id of today's province
+provinces_pre2025,now_province,Name of today's province
+provinces_pre2025,special_zone,Offshore special zone that belongs to this province; not in the land area
+provinces_pre2025,official_area_km2,"Area stated by the government, which may include tidal flats and the special zones"
+provinces_pre2025,population_2022,"Population in 2022, statistics office"
+provinces_pre2025,land_area_km2,Land area measured on the grid
+provinces_pre2025,mean_m,"Average elevation, weighted by area"
+provinces_pre2025,p10_m,10% of the land is at or below this elevation
+provinces_pre2025,median_m,Half of the land is at or below this elevation
+provinces_pre2025,p90_m,90% of the land is at or below this elevation
+provinces_pre2025,min_m,Lowest 1 km cell
+provinces_pre2025,max_cell_m,Highest 1 km cell; true summits are higher
+provinces_pre2025,pct_0_10,"Share of land from 0 m up to 10 m, in %"
+provinces_pre2025,pct_10_50,"Share of land from 10 m up to 50 m, in %"
+provinces_pre2025,pct_50_200,"Share of land from 50 m up to 200 m, in %"
+provinces_pre2025,pct_200_500,"Share of land from 200 m up to 500 m, in %"
+provinces_pre2025,pct_500_1000,"Share of land from 500 m up to 1000 m, in %"
+provinces_pre2025,pct_1000_1500,"Share of land from 1000 m up to 1500 m, in %"
+provinces_pre2025,pct_1500_2000,"Share of land from 1500 m up to 2000 m, in %"
+provinces_pre2025,pct_2000_up,"Share of land from 2000 m upwards, in %"
+province_changes,former_province_id,province_id before the merger
+province_changes,former_gso_code,Code before the merger
+province_changes,former_province,Name before the merger
+province_changes,now_province_id,province_id of today's province
+province_changes,now_province,Name of today's province
+special_zones,zone,Name of the special zone
+special_zones,name_ascii,"Name without accents, for tools that cannot match them"
+special_zones,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
+special_zones,now_province,Name of today's province
+special_zones,outline_area_km2,"Area inside the outline, mostly reef under water"
+peaks,peak_id,"Row number, highest first"
+peaks,name,Name; empty for summits found in the grid with no confirmed name
+peaks,name_ascii,"Name without accents, for tools that cannot match them"
+peaks,is_named,True (1 in the GeoPackage) if the summit has a confirmed name
+peaks,height_m,"Best height: published if there is one, else the grid value"
+peaks,height_source,published or grid
+peaks,grid_height_m,Highest 1 km cell at the summit
+peaks,foothill_m,Height of the foothills: the lowest 1 km cell in Vietnam within 10 km of the summit; sea level counts as 0
+peaks,rise_m,The climb: height_m minus foothill_m
+peaks,longitude,WGS84 degrees east
+peaks,latitude,WGS84 degrees north
+peaks,foothill_longitude,"Centre of that cell, WGS84 degrees east"
+peaks,foothill_latitude,"Centre of that cell, WGS84 degrees north"
+peaks,foothill_distance_km,Straight line from the summit to the foothills
+peaks,foothill_direction,Direction of the foothills seen from the summit
+peaks,foothill_commune,"Today's commune, ward or special zone at the foothills"
+peaks,foothill_province,Today's province or city at the foothills
+peaks,provinces_2025,Today's provinces the feature lies in or touches
+peaks,provinces_pre2025,Former provinces the feature lies in or touches
+peaks,source_url,Where the height or area comes from
+peaks,note,Anything a user should know
+national_parks,park_id,"Row number, largest first"
+national_parks,name,Name; empty for summits found in the grid with no confirmed name
+national_parks,name_ascii,"Name without accents, for tools that cannot match them"
+national_parks,year_founded,Year it became a national park
+national_parks,area_ha,Official area in hectares
+national_parks,area_km2,Area in km2
+national_parks,longitude,WGS84 degrees east
+national_parks,latitude,WGS84 degrees north
+national_parks,provinces_2025,Today's provinces the feature lies in or touches
+national_parks,provinces_pre2025,Former provinces the feature lies in or touches
+national_parks,source_url,Where the height or area comes from
+national_parks,note,Anything a user should know
+elevation_bands,scope,"country, 2025 (34 provinces) or pre2025 (63)"
+elevation_bands,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
+elevation_bands,from_m,"Lower edge of the class, included; the first class also holds cells below zero"
+elevation_bands,to_m,"Upper edge, not included; empty means no upper limit"
+elevation_bands,area_km2,Area in km2
+elevation_bands,share_pct,Share of the scope's land area
+elevation_histogram,scope,"country, 2025 (34 provinces) or pre2025 (63)"
+elevation_histogram,province_id,"Row number used in this dataset: 1-34 today, 1-63 before the merger"
+elevation_histogram,from_m,"Lower edge of the class, included; the first class also holds cells below zero"
+elevation_histogram,to_m,"Upper edge, not included; empty means no upper limit"
+elevation_histogram,area_km2,Area in km2
+elevation_histogram,share_pct,Share of the scope's land area
+fact_checks,check_id,Row number
+fact_checks,topic,Group of facts
+fact_checks,item,Place the fact is about
+fact_checks,fact,What was checked
+fact_checks,value_used,Value in this project
+fact_checks,comparison_value,Value in the second source or method
+fact_checks,unit,Unit of both values
+fact_checks,difference,value_used minus comparison_value
+fact_checks,difference_pct,Difference as a share of the comparison value
+fact_checks,result,"match; close; consistent (a summit reads higher than its 1 km cell, as it should); differs; sources disagree; one source only; grid used"
+fact_checks,comparison_source,Who published the comparison value
+fact_checks,source_url,Where the height or area comes from
+fact_checks,note,Anything a user should know
+fact_checks,checked_on,Date of the check
+copernicus_comparison,region,Area compared
+copernicus_comparison,cells,Number of 1 km cells compared
+copernicus_comparison,srtm30_mean_m,Mean elevation in SRTM30
+copernicus_comparison,copernicus_mean_m,Mean elevation in Copernicus GLO-90
+copernicus_comparison,mean_difference_m,SRTM30 minus Copernicus
+copernicus_comparison,rmse_m,Root mean square difference
+copernicus_comparison,correlation,Pearson correlation
+sources,source_id,Short name
+sources,title,Name of the source
+sources,url,Link
+sources,licence,Terms of the source
+sources,used_for,What it is used for here
+data_dictionary,table_name,Table
+data_dictionary,field,Column
+data_dictionary,meaning,What it holds
