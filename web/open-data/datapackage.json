@@ -772,7 +772,7 @@
      },
      {
       "name": "seconds",
-      "type": "number",
+      "type": "integer",
       "description": "Length of the recording"
      },
      {
