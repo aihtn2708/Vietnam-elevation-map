@@ -48,7 +48,7 @@ globalThis.i18n = (() => {
     ring1: ["Under 50 m", "Dưới 50 m"], ring2: ["50–500 m", "50–500 m"], ring3: ["Above 500 m", "Trên 500 m"],
     pAll: ["All", "Tất cả"], pLow: ["Lowlands, under 10 m", "Đất thấp, dưới 10 m"], pHill: ["Hills, 200–500 m", "Đồi, 200–500 m"], pHigh: ["Highlands, 500–1,500 m", "Vùng cao, 500–1.500 m"], pTop: ["High mountains, over 1,500 m", "Núi cao, trên 1.500 m"],
 
-    peakHead: ["Highest peaks in {place}", "Các đỉnh cao nhất: {place}"],
+    peakTop: ["Highest peaks", "Các đỉnh cao nhất"], peakHead: ["Highest peaks in {place}", "Các đỉnh cao nhất: {place}"],
     peakNote: ["Foothills are where a mountain starts to rise: the lowest ground in Vietnam within 10 km of its top. Pick a peak to see its climb on the map.",
       "Chân núi là nơi ngọn núi bắt đầu nhô lên: điểm thấp nhất trên đất Việt Nam trong vòng 10 km quanh đỉnh. Chọn một đỉnh để xem trên bản đồ."],
     noPeaks: ["No peaks here. This is flat delta land.", "Không có đỉnh núi nào. Đây là vùng đồng bằng bằng phẳng."],
