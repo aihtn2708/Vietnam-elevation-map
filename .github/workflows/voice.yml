@@ -1,7 +1,7 @@
 name: Record voices
 # Run by hand from the Actions tab after names or descriptions change. Eight machines record the
 # missing and outdated voice files side by side with VieNeu-TTS. The last job saves them to
-# web/audio and starts "Update and publish".
+# web/audio, and Cloudflare Pages then updates the live site.
 on:
   workflow_dispatch:
     inputs:
@@ -63,7 +63,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,9 +75,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/parts
       - run: python pipeline/voice.py --collect "$RUNNER_TEMP/parts"
-      - name: Save and publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Save the recordings
         run: |
           git add -A data web
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
@@ -87,4 +84,3 @@ jobs:
           git commit -q -m "Record voice descriptions"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
-          gh workflow run pages.yml --ref main

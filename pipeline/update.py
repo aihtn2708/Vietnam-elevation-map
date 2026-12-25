@@ -4,7 +4,7 @@
     python pipeline/update.py --check    # check only, write nothing
 
 Edit data/*.csv, run this, done. It needs no download and takes a few seconds. GitHub runs the
-same script on every pull request and on every change to data/ (see .github/workflows/pages.yml).
+same script on every pull request and on every change to data/ (see .github/workflows/update.yml).
 The meaning of every column is in data/dictionary.csv, and the checks below read their rules from it.
 """
 import csv, datetime, hashlib, io, json, math, os, re, sys, unicodedata

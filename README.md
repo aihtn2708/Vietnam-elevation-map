@@ -50,6 +50,8 @@ After editing `data/`, this is all it takes. It needs no download and runs in se
     pip install -r pipeline/requirements.txt
     python pipeline/update.py
 
+GitHub does the same after every change to `main`, and the live map updates a minute or two later.
+
 The terrain and the provinces are built separately, and only need it when they change. The first run downloads about 85 MB to `pipeline/cache`:
 
     python pipeline/build.py      # terrain and provinces for the map, in web/data
