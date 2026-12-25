@@ -335,6 +335,11 @@
    "seconds": 39,
    "voice": "Adam"
   },
+  "P040": {
+   "text": "46bdb16bd537",
+   "seconds": 34,
+   "voice": "Adam"
+  },
   "P043": {
    "text": "a62d19f89401",
    "seconds": 32,
@@ -489,498 +494,663 @@
    "text": "99b7f8210180",
    "seconds": 26,
    "voice": "Adam"
+  },
+  "P207": {
+   "text": "09031840300b",
+   "seconds": 33,
+   "voice": "Adam"
+  },
+  "P217": {
+   "text": "8d96567f5583",
+   "seconds": 29,
+   "voice": "Adam"
+  },
+  "P219": {
+   "text": "3cfa07a2cfe4",
+   "seconds": 31,
+   "voice": "Adam"
+  },
+  "P220": {
+   "text": "30335336a6de",
+   "seconds": 30,
+   "voice": "Adam"
+  },
+  "P221": {
+   "text": "9e372993bd88",
+   "seconds": 40,
+   "voice": "Adam"
+  },
+  "P222": {
+   "text": "4cda108a5d21",
+   "seconds": 32,
+   "voice": "Adam"
+  },
+  "P223": {
+   "text": "48fc8512a75b",
+   "seconds": 36,
+   "voice": "Adam"
+  },
+  "P224": {
+   "text": "e14a7c435bb2",
+   "seconds": 38,
+   "voice": "Adam"
+  },
+  "P225": {
+   "text": "b342a8d77a3e",
+   "seconds": 34,
+   "voice": "Adam"
+  },
+  "P226": {
+   "text": "8dd52e81979a",
+   "seconds": 36,
+   "voice": "Adam"
+  },
+  "P227": {
+   "text": "8ed849fc29a5",
+   "seconds": 37,
+   "voice": "Adam"
+  },
+  "P228": {
+   "text": "ab9e38644ae6",
+   "seconds": 40,
+   "voice": "Adam"
+  },
+  "P229": {
+   "text": "cb190afeca45",
+   "seconds": 39,
+   "voice": "Adam"
+  },
+  "P230": {
+   "text": "a359e5852f5c",
+   "seconds": 36,
+   "voice": "Adam"
+  },
+  "P231": {
+   "text": "1944aaa6f30c",
+   "seconds": 35,
+   "voice": "Adam"
+  },
+  "P232": {
+   "text": "2e6494674a64",
+   "seconds": 47,
+   "voice": "Adam"
   }
  },
  "vi": {
   "N001": {
    "text": "dcdce2b41804",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 27,
+   "voice": "Mỹ Duyên"
   },
   "N002": {
    "text": "06cfb2d2d040",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "N003": {
    "text": "a08801ede7c2",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 26,
+   "voice": "Mỹ Duyên"
   },
   "N004": {
    "text": "148ac378f47c",
-   "seconds": 16,
-   "voice": "Thùy Dung"
+   "seconds": 23,
+   "voice": "Mỹ Duyên"
   },
   "N005": {
    "text": "14936334df16",
-   "seconds": 22,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "N006": {
    "text": "ad46abaeeef8",
-   "seconds": 15,
-   "voice": "Thùy Dung"
+   "seconds": 22,
+   "voice": "Mỹ Duyên"
   },
   "N007": {
    "text": "3ed8e8beedf6",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "N008": {
    "text": "8f8186c2cdb2",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
   },
   "N009": {
    "text": "020f42985788",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "N010": {
    "text": "47507e0bc3e3",
-   "seconds": 17,
-   "voice": "Thùy Dung"
+   "seconds": 23,
+   "voice": "Mỹ Duyên"
   },
   "N011": {
    "text": "bc8d12b301d9",
-   "seconds": 18,
-   "voice": "Thùy Dung"
+   "seconds": 27,
+   "voice": "Mỹ Duyên"
   },
   "N012": {
    "text": "63b87007ab67",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
   },
   "N013": {
    "text": "117483e85a49",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "N014": {
    "text": "b3b6f2be8f00",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
   },
   "N015": {
    "text": "83e57904a38e",
-   "seconds": 15,
-   "voice": "Thùy Dung"
+   "seconds": 22,
+   "voice": "Mỹ Duyên"
   },
   "N016": {
    "text": "214efed553c3",
-   "seconds": 18,
-   "voice": "Thùy Dung"
+   "seconds": 25,
+   "voice": "Mỹ Duyên"
   },
   "N017": {
    "text": "cd034d9e6d57",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "N018": {
    "text": "62f5d3b8a5b0",
-   "seconds": 17,
-   "voice": "Thùy Dung"
+   "seconds": 25,
+   "voice": "Mỹ Duyên"
   },
   "N019": {
    "text": "ae7f6631f0a2",
-   "seconds": 16,
-   "voice": "Thùy Dung"
+   "seconds": 23,
+   "voice": "Mỹ Duyên"
   },
   "N020": {
    "text": "09e0c7dc20e4",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "N021": {
    "text": "a308c542f4fd",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "N022": {
    "text": "f79256c1ab1f",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "N023": {
    "text": "2825bc6f1169",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 27,
+   "voice": "Mỹ Duyên"
   },
   "N024": {
    "text": "9b00732fb948",
-   "seconds": 18,
-   "voice": "Thùy Dung"
+   "seconds": 26,
+   "voice": "Mỹ Duyên"
   },
   "N025": {
    "text": "8996a202b054",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 26,
+   "voice": "Mỹ Duyên"
   },
   "N026": {
    "text": "8fc91692d347",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "N027": {
    "text": "129e6c1216e8",
-   "seconds": 18,
-   "voice": "Thùy Dung"
+   "seconds": 25,
+   "voice": "Mỹ Duyên"
   },
   "N028": {
    "text": "4c62f81cc9d4",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "N029": {
    "text": "a18b9477f0a3",
-   "seconds": 18,
-   "voice": "Thùy Dung"
+   "seconds": 25,
+   "voice": "Mỹ Duyên"
   },
   "N030": {
    "text": "2cf11a1029fb",
-   "seconds": 16,
-   "voice": "Thùy Dung"
+   "seconds": 24,
+   "voice": "Mỹ Duyên"
   },
   "N031": {
    "text": "d953a3fa60ae",
-   "seconds": 16,
-   "voice": "Thùy Dung"
+   "seconds": 23,
+   "voice": "Mỹ Duyên"
   },
   "N032": {
    "text": "53d26e5e9266",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "N033": {
    "text": "4afb21685817",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "N034": {
    "text": "728255af5d9d",
-   "seconds": 17,
-   "voice": "Thùy Dung"
+   "seconds": 25,
+   "voice": "Mỹ Duyên"
   },
   "N035": {
    "text": "83ceaf55498d",
-   "seconds": 16,
-   "voice": "Thùy Dung"
+   "seconds": 22,
+   "voice": "Mỹ Duyên"
   },
   "N036": {
    "text": "b1523f30bb92",
-   "seconds": 15,
-   "voice": "Thùy Dung"
+   "seconds": 21,
+   "voice": "Mỹ Duyên"
   },
   "N037": {
    "text": "3b7cf3d1f141",
-   "seconds": 17,
-   "voice": "Thùy Dung"
+   "seconds": 24,
+   "voice": "Mỹ Duyên"
   },
   "N038": {
    "text": "c9408b5902ec",
-   "seconds": 15,
-   "voice": "Thùy Dung"
+   "seconds": 22,
+   "voice": "Mỹ Duyên"
   },
   "P001": {
    "text": "803a2e15f508",
-   "seconds": 33,
-   "voice": "Thùy Dung"
+   "seconds": 48,
+   "voice": "Mỹ Duyên"
   },
   "P002": {
    "text": "c3ed5b069b9a",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P003": {
    "text": "5cfa8feb220c",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 35,
+   "voice": "Mỹ Duyên"
   },
   "P004": {
    "text": "a83f495ab9ca",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 36,
+   "voice": "Mỹ Duyên"
   },
   "P005": {
    "text": "17ff92be9e51",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P006": {
    "text": "a7512c4443de",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 36,
+   "voice": "Mỹ Duyên"
   },
   "P007": {
    "text": "1f21ae2b380f",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P008": {
    "text": "1b08f3dd3304",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P009": {
    "text": "59ad0e2a8cfa",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 36,
+   "voice": "Mỹ Duyên"
   },
   "P010": {
    "text": "b26ac236efa3",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P011": {
    "text": "46755b4d4440",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 35,
+   "voice": "Mỹ Duyên"
   },
   "P012": {
    "text": "0c73567b4598",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 35,
+   "voice": "Mỹ Duyên"
   },
   "P014": {
    "text": "47643a09fb20",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 37,
+   "voice": "Mỹ Duyên"
   },
   "P015": {
    "text": "a52f3cb62bc1",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 36,
+   "voice": "Mỹ Duyên"
   },
   "P016": {
    "text": "066e051e2834",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P017": {
    "text": "a1eaf2e7da39",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
   },
   "P018": {
    "text": "2159cca50540",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "P019": {
    "text": "4d44f7676d20",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "P020": {
    "text": "9a141966f41d",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 35,
+   "voice": "Mỹ Duyên"
   },
   "P022": {
    "text": "c65be4ec2ed2",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "P023": {
    "text": "757e65a0f075",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P024": {
    "text": "0ed3877e18c5",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P025": {
    "text": "a33207514613",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P028": {
    "text": "b3b888ce6910",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 36,
+   "voice": "Mỹ Duyên"
   },
   "P031": {
    "text": "f08ed11c46c6",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 36,
+   "voice": "Mỹ Duyên"
   },
   "P032": {
    "text": "7ccc28a53947",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P034": {
    "text": "70c27d4c157b",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 35,
+   "voice": "Mỹ Duyên"
   },
   "P038": {
    "text": "4022b37d6c09",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 37,
+   "voice": "Mỹ Duyên"
   },
   "P039": {
    "text": "211e48d585ff",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
+  },
+  "P040": {
+   "text": "10caaffa83dd",
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "P043": {
    "text": "51fc1111b897",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "P044": {
    "text": "ed4cba5476bc",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P050": {
    "text": "f9f1e1c1fc9e",
-   "seconds": 22,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P053": {
    "text": "141d97362eac",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "P054": {
    "text": "5a48c52ae220",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "P055": {
    "text": "13b00de07d79",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 35,
+   "voice": "Mỹ Duyên"
   },
   "P059": {
    "text": "91d03091f0d7",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P061": {
    "text": "f6199827e470",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P062": {
    "text": "beaa50c70595",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P066": {
    "text": "4d668938b796",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P069": {
    "text": "eb5d518fc8e9",
-   "seconds": 25,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P071": {
    "text": "23f5e1eaaf56",
-   "seconds": 22,
-   "voice": "Thùy Dung"
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
   },
   "P073": {
    "text": "6605c8c3a943",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 33,
+   "voice": "Mỹ Duyên"
   },
   "P083": {
    "text": "d612e8c7d9db",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P086": {
    "text": "daa7d242aab4",
-   "seconds": 22,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "P088": {
    "text": "3c541a143706",
-   "seconds": 22,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P113": {
    "text": "854769c493a6",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
   },
   "P118": {
    "text": "498aa92ad0c9",
-   "seconds": 19,
-   "voice": "Thùy Dung"
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
   },
   "P130": {
    "text": "003439fc8ddb",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 27,
+   "voice": "Mỹ Duyên"
   },
   "P149": {
    "text": "18801f1fc05e",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "P153": {
    "text": "e7161bbb9574",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "P159": {
    "text": "e6f65c72c048",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "P161": {
    "text": "bce30eb8f834",
-   "seconds": 24,
-   "voice": "Thùy Dung"
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
   },
   "P162": {
    "text": "5d0f5ea40e3e",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P164": {
    "text": "78c0ca7b126a",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P167": {
    "text": "cfcfcd3a67b3",
-   "seconds": 21,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P178": {
    "text": "8657dab2cd64",
-   "seconds": 20,
-   "voice": "Thùy Dung"
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
   },
   "P179": {
    "text": "093a14d0fdce",
-   "seconds": 22,
-   "voice": "Thùy Dung"
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
   },
   "P185": {
    "text": "b26ee706c680",
-   "seconds": 23,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "P190": {
    "text": "408c2cc51c59",
-   "seconds": 22,
-   "voice": "Thùy Dung"
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
   },
   "P201": {
    "text": "685d6a7dd2fc",
-   "seconds": 16,
-   "voice": "Thùy Dung"
+   "seconds": 23,
+   "voice": "Mỹ Duyên"
+  },
+  "P207": {
+   "text": "698e4559f68a",
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
+  },
+  "P217": {
+   "text": "ae74a3a8e0be",
+   "seconds": 27,
+   "voice": "Mỹ Duyên"
+  },
+  "P219": {
+   "text": "4e6b5f4ac749",
+   "seconds": 27,
+   "voice": "Mỹ Duyên"
+  },
+  "P220": {
+   "text": "024bb16cf43f",
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
+  },
+  "P221": {
+   "text": "b4ba1ab4a5cf",
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
+  },
+  "P222": {
+   "text": "ee490d838e00",
+   "seconds": 27,
+   "voice": "Mỹ Duyên"
+  },
+  "P223": {
+   "text": "fd4e83d52d17",
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
+  },
+  "P224": {
+   "text": "b58251145e33",
+   "seconds": 30,
+   "voice": "Mỹ Duyên"
+  },
+  "P225": {
+   "text": "ff7dde18c96c",
+   "seconds": 29,
+   "voice": "Mỹ Duyên"
+  },
+  "P226": {
+   "text": "1227df4385dd",
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
+  },
+  "P227": {
+   "text": "41270b90fcb4",
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
+  },
+  "P228": {
+   "text": "5b6e1828622e",
+   "seconds": 34,
+   "voice": "Mỹ Duyên"
+  },
+  "P229": {
+   "text": "c5ef83cf68bf",
+   "seconds": 32,
+   "voice": "Mỹ Duyên"
+  },
+  "P230": {
+   "text": "af96aa2f3953",
+   "seconds": 31,
+   "voice": "Mỹ Duyên"
+  },
+  "P231": {
+   "text": "deea39112846",
+   "seconds": 28,
+   "voice": "Mỹ Duyên"
+  },
+  "P232": {
+   "text": "f56151f7e02a",
+   "seconds": 39,
+   "voice": "Mỹ Duyên"
   }
  }
 }
