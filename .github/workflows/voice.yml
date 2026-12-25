@@ -4,12 +4,12 @@ name: Record voices
 # web/audio, and Cloudflare Pages then updates the live site.
 #
 # The voices are part of VieNeu-TTS v3 Turbo, an open model from Hugging Face, so this needs no
-# account and no key. They are set by VOICES in pipeline/update.py.
+# account and no key. They are set by VOICES in voice/gen_voice.py.
 on:
   workflow_dispatch:
     inputs:
       places:
-        description: "Place numbers, such as P001 N001. Empty: all that need it"
+        description: "Place numbers, such as P001,N001. Empty: all that need it"
         default: ""
       lang:
         description: "Language"
@@ -38,23 +38,22 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: pipeline/requirements*.txt
+          cache-dependency-path: voice/requirements.txt
       - uses: actions/cache@v4
         with:
-          path: ~/.cache/huggingface
-          key: vieneu-${{ hashFiles('pipeline/requirements-voice.txt') }}
+          path: vieneu-model
+          key: vieneu-model-${{ hashFiles('voice/requirements.txt') }}
       - run: |
           sudo apt-get install -y -q ffmpeg > /dev/null
-          pip install -q -r pipeline/requirements-voice.txt
+          pip install -q -r voice/requirements.txt
       - name: Record
         env:
           PLACES: ${{ inputs.places }}
           SPEECH: ${{ inputs.lang }}
-          AGAIN: ${{ inputs.again && '--all' || '' }}
+          AGAIN: ${{ inputs.again && '--force' || '' }}
           SHARE: ${{ matrix.share }}
         run: |
-          read -r -a places <<< "$PLACES"
-          python pipeline/voice.py "${places[@]}" --lang "$SPEECH" $AGAIN --share "$SHARE/8" --out parts
+          python voice/gen_voice.py --only "$(tr -s ' ,' ',' <<< "$PLACES")" --lang "$SPEECH" $AGAIN --share "$SHARE/8" --out parts
       - uses: actions/upload-artifact@v4
         with:
           name: voices-${{ matrix.share }}
@@ -73,15 +72,17 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: pipeline/requirements*.txt
+          cache-dependency-path: pipeline/requirements.txt
       - run: pip install -q -r pipeline/requirements.txt
       - uses: actions/download-artifact@v4
         with:
           path: ${{ runner.temp }}/parts
-      - run: python pipeline/voice.py --collect "$RUNNER_TEMP/parts"
+      - run: |
+          python voice/gen_voice.py --collect "$RUNNER_TEMP/parts"
+          python pipeline/update.py
       - name: Save the recordings
         run: |
-          git add -A data web
+          git add -A data web voice
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

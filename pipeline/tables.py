@@ -9,7 +9,7 @@ import shapely
 from evidence import SOURCES
 from places import BREAKS
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 BANDS = list(zip(BREAKS, BREAKS[1:]))
 CHECK_COLUMNS = ["check_id", "topic", "item", "fact", "value_used", "comparison_value", "unit", "difference", "difference_pct", "result", "comparison_source", "source_url", "note", "checked_on"]
 TEXT = {"check_id", "gso_code", "former_gso_code", "commune_code", "value_used", "comparison_value"}         # never read these as numbers
@@ -31,7 +31,7 @@ FIELDS = {
     "p10_m": "10% of the land is at or below this elevation", "median_m": "Half of the land is at or below this elevation", "p90_m": "90% of the land is at or below this elevation",
     "min_m": "Lowest 1 km cell", "max_cell_m": "Highest 1 km cell; true summits are higher", "former_provinces": "Provinces merged to form this one", "special_zone": "Offshore special zone that belongs to this province; not in the land area",
     "now_province_id": "province_id of today's province", "now_province": "Name of today's province",
-    "peak_id": "Permanent number of the peak, P001 and up", "name": "Name; empty for summits found in the grid with no confirmed name", "is_named": "True (1 in the GeoPackage) if the summit has a confirmed name", "height_m": "Best height: published if there is one, else the grid value",
+    "peak_id": "Permanent number of the peak, P001 and up", "position": "exact, or approximate if no source gives the position of the summit itself", "name": "Name; empty for summits found in the grid with no confirmed name", "is_named": "True (1 in the GeoPackage) if the summit has a confirmed name", "height_m": "Best height: published if there is one, else the grid value",
     "height_source": "published or grid", "grid_height_m": "Highest 1 km cell at the summit", "rise_m": "The climb: height_m minus foothill_m",
     "foothill_m": "Height of the foothills: the lowest 1 km cell in Vietnam within 10 km of the summit; sea level counts as 0", "foothill_longitude": "Centre of that cell, WGS84 degrees east", "foothill_latitude": "Centre of that cell, WGS84 degrees north",
     "foothill_distance_km": "Straight line from the summit to the foothills", "foothill_direction": "Direction of the foothills seen from the summit", "foothill_commune": "Today's commune, ward or special zone at the foothills",

@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    paths: ["data/**", "pipeline/**", ".github/workflows/update.yml"]
+    paths: ["data/**", "pipeline/**", "voice/**", ".github/workflows/update.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,7 +34,7 @@ jobs:
       - name: Save the result
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
-          git add -A data web
+          git add -A data web voice
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

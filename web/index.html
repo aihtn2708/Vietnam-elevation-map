@@ -97,6 +97,7 @@
     <div id="caps"></div>
     <p class="key" id="peakkey"><span><i class="k1"></i><span data-t="keyFoot">Sea level to foothills</span></span> <span><i class="k2"></i><span data-t="keyClimb">Climb to the summit</span></span> <span id="trailkey" hidden><i class="k4"></i><span data-t="trailKey">Popular start of the climb</span></span></p>
     <div id="climb" class="info"></div>
+    <button type="button" class="text" id="missing" data-t="missing">Is a mountain missing? Suggest it</button>
   </section>
 
   <section class="card">
@@ -129,15 +130,30 @@
   <section class="notes">
     <h2 data-t="about">About the data</h2>
     <p data-h="note1">Elevation is NASA’s SRTM30, measured by radar from the Space Shuttle in February 2000. Each cell averages about 1 km², so sharp summits read low: Fansipan, surveyed at 3,147 m, reads 2,885 m here.</p>
-    <p data-h="note2">A peak’s climb is its height above its foothills. The foothills here are the lowest ground on the Vietnamese side within 10 km of the top, so they are a measure of the mountain, not a trailhead. Named peaks use published heights. Unnamed ones, and any peak marked ≈, use the 1 km grid and are really higher.</p>
+    <p data-h="note2">A peak’s climb is its height above its foothills. The foothills here are the lowest ground within 10 km of the top, so they are a measure of the mountain, not a trailhead. Named peaks use published heights. Unnamed ones, and any peak marked ≈, use the 1 km grid and are really higher.</p>
     <p data-h="slopeNote">The slope in the title is the direction of a flat plane fitted through the 1 km grid of the province’s mainland. The two heights are averages of the fifth of the land furthest to each side. Steepness is measured between neighbouring 1 km cells, so real hillsides are much steeper.</p>
     <p data-h="note3">Park circles show each park’s true size around its approximate centre, not its boundary.</p>
     <p data-h="note4">Terrain and vegetation come from published descriptions, some of them about 20 years old, so forest cover may have changed. Where a peak has no description, the page says what the school geography books expect at that height. A synthetic voice reads the texts: <a href="https://github.com/pnnbao97/VieNeu-TTS">VieNeu-TTS</a>.</p>
-    <p data-h="note5">Hoàng Sa and Trường Sa are drawn as part of Vietnam, as on Vietnam’s official maps, from the outlines of the two special zones. Those outlines include reefs under water, so they are left out of the land area figures.</p>
-    <p data-h="note6">Radar also catches tree tops and roofs. In the Mekong Delta this kind of data runs about 2 m too high (<a href="https://doi.org/10.1038/s41467-019-11602-1">Minderhoud et al., 2019</a>), so don’t use this map to judge flood or sea-level risk.</p>
     <p id="credits" data-h="credits">Sources: <a href="https://www.usgs.gov/centers/eros/science/shuttle-radar-topography-mission-srtm">NASA/NGA SRTM</a> (public domain), <a href="https://github.com/thanglequoc/vietnamese-provinces-database">Vietnamese Provinces Database</a> (MIT), <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain). Peak positions from <a href="https://www.geonames.org">GeoNames</a> (CC BY) and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Drawn with <a href="https://maplibre.org">MapLibre GL JS</a>.</p>
   </section>
 </section>
+
+<dialog id="suggest" aria-labelledby="sgtitle">
+  <form class="card" id="sgform" novalidate>
+    <h2 id="sgtitle"></h2>
+    <label id="sgkind"><span data-t="formWhat">What to change</span>
+      <select id="sgwhat"><option value="name" data-t="whatName">Name</option><option value="height" data-t="whatHeight">Height</option><option value="position" data-t="whatPosition">Position</option><option value="trail" data-t="whatTrail">Start of the climb</option><option value="nature" data-t="whatNature">Terrain or vegetation</option><option value="other" data-t="whatOther">Something else</option></select></label>
+    <label><span id="sglabel"></span><textarea id="sgtext" rows="3" maxlength="1500" required></textarea></label>
+    <label><span data-t="formSource">How do you know? A web link is best</span><textarea id="sgsource" rows="2" maxlength="800" required aria-describedby="sgrule"></textarea></label>
+    <p class="small" id="sgrule" data-t="formSourceNote">Please don’t copy from Google Maps: its terms do not allow it.</p>
+    <label><span data-t="formThanks">Your name, to be thanked on the map (optional)</span><input id="sgthanks" maxlength="60" autocomplete="nickname"></label>
+    <label class="trap" aria-hidden="true">Website<input id="sgwebsite" tabindex="-1" autocomplete="off"></label>
+    <p class="small" id="sgnote" role="status"></p>
+    <div class="row"><button type="button" id="sgcancel" data-t="formCancel">Cancel</button><button type="submit" id="sgsend" class="go"></button><a id="sggithub" class="go" target="_blank" rel="noopener" data-t="formGithub">Continue on GitHub</a></div>
+  </form>
+  <div class="card" id="sgdone" hidden><p id="sgthankyou" data-t="formDone">Thank you! Your suggestion was sent. The map changes once it has been checked.</p>
+    <div class="row"><a id="sgsee" target="_blank" rel="noopener" data-t="formSee">See it on GitHub</a><button type="button" id="sgclose" class="go" data-t="close">Close</button></div></div>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script src="i18n.js"></script>

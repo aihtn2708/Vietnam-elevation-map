@@ -1,11 +1,11 @@
 {
- "total": 363,
+ "total": 402,
  "checked_on": "2026-12-25",
- "match": 206,
- "consistent": 59,
- "one_source_only": 39,
- "close": 27,
- "sources_disagree": 18,
+ "match": 210,
+ "consistent": 73,
+ "one_source_only": 44,
+ "close": 32,
+ "sources_disagree": 26,
  "differs": 13,
- "grid_used": 1
+ "grid_used": 4
 }

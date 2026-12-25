@@ -1,7 +1,7 @@
 {
  "name": "vietnam-elevation",
  "title": "Vietnam elevation open data",
- "version": "1.1.0",
+ "version": "1.2.0",
  "created": "2026-12-25",
  "homepage": "https://github.com/aihtn2708/vietnam-elevation-map",
  "contributors": [
@@ -587,6 +587,11 @@
       "description": "WGS84 degrees north"
      },
      {
+      "name": "position",
+      "type": "string",
+      "description": "exact, or approximate if no source gives the position of the summit itself"
+     },
+     {
       "name": "summit_place",
       "type": "string",
       "description": "Commune and province at the summit"
@@ -849,7 +854,7 @@
      },
      {
       "name": "seconds",
-      "type": "integer",
+      "type": "number",
       "description": "Length of the recording"
      },
      {

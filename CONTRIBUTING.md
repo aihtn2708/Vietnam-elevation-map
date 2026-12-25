@@ -7,13 +7,13 @@ Every peak and park on the map comes from the files in [`data/`](data). Many pea
 ## Without any tools
 
 1. On the map, pick the peak or park. Its number, such as `P013`, and its position are shown under it.
-2. Choose **suggest a name** or **suggest a change**. A form opens on GitHub with the place already filled in.
-3. Write what it should say and where that comes from.
+2. Choose **suggest a name** or **suggest a change**. For a mountain that is not there at all, choose **Is a mountain missing?** below the chart.
+3. Write what it should say and where that comes from, then send it. If the form says so, it continues on GitHub, where you need a free account.
 
 ## Edit the file yourself
 
 1. Open [`data/peaks.csv`](data/peaks.csv) on GitHub and choose the pencil.
-2. Find the row by its number. To name a peak, fill in `name`, `name_link` and `checked_on`. If you have a published height, add `published_height_m` and `height_link`.
+2. Find the row by its number. To name a peak, fill in `name`, `name_link` and `checked_on`. If you have a published height, add `published_height_m` and `height_link`. If no source gives the position of the summit itself, write `approximate` under `position`.
 3. Commit to a new branch and open a pull request. GitHub checks the file and says in plain words what needs fixing, if anything.
 
 When the change is merged, the climb, the foothills, the charts, the open dataset and the text for the voice are all worked out again.
@@ -44,7 +44,7 @@ By contributing you agree that your additions are shared under the [licences of 
 
 Mọi đỉnh núi và vườn quốc gia trên bản đồ đều lấy từ các tệp trong thư mục [`data/`](data). Nhiều đỉnh núi vẫn chưa có tên. Nếu bạn biết, hãy bổ sung giúp.
 
-**Cách dễ nhất:** chọn đỉnh núi trên bản đồ, bấm **suggest a name** (góp ý tên) hoặc **suggest a change** (góp ý sửa), rồi điền vào mẫu trên GitHub. Bạn có thể viết bằng tiếng Việt.
+**Cách dễ nhất:** chọn đỉnh núi trên bản đồ, bấm **góp ý tên** hoặc **góp ý sửa** rồi điền vào mẫu. Nếu thiếu cả ngọn núi, bấm **Thiếu ngọn núi nào?** bên dưới biểu đồ. Khi mẫu chuyển sang GitHub, bạn cần đăng nhập bằng tài khoản miễn phí.
 
 **Sửa trực tiếp:** mở [`data/peaks.csv`](data/peaks.csv) trên GitHub, bấm biểu tượng bút chì, tìm dòng theo mã (ví dụ `P013`), điền `name`, `name_link` và `checked_on`, rồi tạo pull request. GitHub sẽ tự kiểm tra và báo lỗi nếu có. Khi thay đổi được duyệt, bản đồ và bộ dữ liệu tự cập nhật.
 

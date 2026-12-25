@@ -62,12 +62,13 @@ The terrain and the provinces are built separately, and only need it when they c
 |---|---|
 | `pipeline/update.py` | Checks `data/` and updates the map and dataset from it |
 | `pipeline/tables.py` | The tables of the open dataset and the meaning of their columns |
-| `pipeline/voice.py` | Records the voice descriptions |
 | `pipeline/build.py` | Grid, provinces and relief tiles for the map |
 | `pipeline/export.py` | Province tables and rasters of the open dataset |
 | `pipeline/places.py` | Provinces, codes and mergers |
 | `pipeline/evidence.py` | Official province figures and the list of sources |
 | `pipeline/former_communes.csv` | Which former province each of today's communes was in |
+| `voice/gen_voice.py` | Records the voice descriptions, reading them from `voice/scripts.json` |
+| `functions/api/suggest.js` | Receives suggestions from the form on the map |
 
 ### Method
 
@@ -87,14 +88,43 @@ When the page can reach the free [AWS terrain tiles](https://registry.opendata.a
 
 The texts of the page are in [`web/i18n.js`](web/i18n.js), each in English and Vietnamese.
 
-`update.py` writes a voice text in both languages for each named peak and park: where the climb starts, how much it gains, the summit, then terrain and vegetation. The result is in [`voice_texts.csv`](web/open-data/csv/voice_texts.csv). Descriptions come from [`data/descriptions.csv`](data/descriptions.csv). Where a peak has none, the text gives its setting and slope from the elevation grid, and what the school geography books expect to grow at that height.
+The voices work the same way as in [train-for-trail](https://github.com/aihtn2708/train-for-trail). Everything is in [`voice/`](voice):
 
-[VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo), an open model (Apache-2.0) from Hugging Face, reads each text once, and the website plays the MP3 files. No account, no key and no voice server, so it stays free. Thùy Dung reads Vietnamese. Adam reads English, slowed to 0.88× because the texts are full of Vietnamese names. `VOICES` in `pipeline/update.py` sets who reads. To record:
+| File | What it is |
+|---|---|
+| `voice/scripts.json` | The text of every clip, as `vi/P001` and `en/P001`. `pipeline/update.py` writes it from `data/`, so change the text there |
+| `voice/gen_voice.py` | Reads the texts aloud with VieNeu-TTS and saves `web/audio/vi/*.mp3` and `web/audio/en/*.mp3` |
+| `voice/requirements.txt` | What the generator needs |
 
-- **On GitHub:** open the Actions tab, choose "Record voices" and run it. Eight machines record what is missing or out of date. Tick "Record everything again" to redo all of it.
-- **On your computer:** `pip install -r pipeline/requirements-voice.txt`, then `python pipeline/voice.py`.
+[VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) is an open model (Apache-2.0) that runs on an ordinary CPU. The website only plays the MP3 files, so there is no account, no key and no voice server. The default voices are Mỹ Duyên for Vietnamese and Adam for English, with English slowed to 0.88× and a pause before terrain and vegetation. To change a voice for good, edit `VOICES` in `voice/gen_voice.py`.
 
-If a text changes, its old recording is hidden until it is recorded again, and the visitor's own browser reads the new text. If only the voice changes, the old recording keeps playing until then.
+**On GitHub:** open the Actions tab, choose "Record voices" and run it. Eight machines record what is missing or out of date. Tick "Record everything again" to redo all of it.
+
+**On your computer:**
+
+```bash
+pip install -r voice/requirements.txt           # ffmpeg must be on PATH
+python voice/gen_voice.py                       # every clip that is missing or out of date
+python voice/gen_voice.py --only P001 --force   # one place
+python voice/gen_voice.py --list-voices         # then try one with --voice-vi or --voice-en
+python pipeline/update.py                       # put the new clips on the map
+```
+
+The first run downloads the model (about 540 MB) into `vieneu-model/`, which git ignores.
+
+Each text says where the climb starts, how much it gains, the summit, then terrain and vegetation. Descriptions come from [`data/descriptions.csv`](data/descriptions.csv). Where a peak has none, the text gives its setting and slope from the elevation grid, and what the school geography books expect to grow at that height. If a text changes, its old recording is hidden until it is recorded again, and the visitor's own browser reads the new text. If only the voice changes, the old recording keeps playing until then.
+
+## Suggestions from the map
+
+Under every peak and park, and below the peaks chart, visitors can suggest a name, a correction or a missing mountain. There are two ways it can arrive as an [issue](https://github.com/aihtn2708/vietnam-elevation-map/issues):
+
+- **As it comes:** the form opens GitHub with everything filled in. The visitor needs a free GitHub account.
+- **Without an account:** `functions/api/suggest.js` files the issue. It is off until you give it a key, once:
+  1. On GitHub, open Settings → Developer settings → Fine-grained tokens and make a token for **this repository only**, with the permission **Issues: read and write** and nothing else.
+  2. On Cloudflare, open Workers & Pages → your project → Settings → Variables and Secrets. Add `GITHUB_TOKEN` with type **Secret** and paste the token there. Never put it in the repository.
+  3. Deploy again. The form now says "No account needed".
+
+Issues sent this way are opened in the token owner's name and carry the label `from the map`. The function stores nothing about the sender, takes at most 40 suggestions a day, and puts all text in code blocks so that it cannot mention people or show pictures. Nothing on the map changes until someone edits `data/`.
 
 ## Limits
 

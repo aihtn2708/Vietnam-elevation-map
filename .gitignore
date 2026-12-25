@@ -1,2 +1,4 @@
 pipeline/cache/
 __pycache__/
+vieneu-model/
+parts/

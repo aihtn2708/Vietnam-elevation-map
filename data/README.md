@@ -43,6 +43,7 @@ This part is written from `dictionary.csv`. Each meaning is followed by the Viet
 | `height_link` | if there is a height | link | https://… | Web page that gives this height<br>*Đường dẫn tới nguồn của độ cao này* |
 | `latitude` | yes | number | 21.5792 | Degrees north of the summit, WGS84, at least 4 decimals<br>*Vĩ độ của đỉnh (WGS84), ít nhất 4 số lẻ* |
 | `longitude` | yes | number | 104.2958 | Degrees east of the summit, WGS84, at least 4 decimals<br>*Kinh độ của đỉnh (WGS84), ít nhất 4 số lẻ* |
+| `position` | no | choice: exact, approximate | approximate | Write approximate if no source gives the position of the summit itself. The map then says so. Empty means exact<br>*Ghi approximate nếu chưa có nguồn cho vị trí đỉnh, bản đồ sẽ ghi rõ là gần đúng. Để trống nghĩa là chính xác* |
 | `trail_start` | if there is a trail start m | text | Trạm Tôn | Popular place to start the climb on foot. The page and the voice name it next to the foothills<br>*Điểm bắt đầu leo phổ biến, hiện cùng với chân núi trên trang và trong lời đọc* |
 | `trail_start_m` | if there is a trail start | whole number | 1900 | Height of that place in metres<br>*Độ cao của điểm bắt đầu (mét)* |
 | `trail_start_latitude` | if there is a trail start longitude | number | 22.3527 | Degrees north of that place, at least 4 decimals. With it the map can show the place<br>*Vĩ độ của điểm bắt đầu, ít nhất 4 số lẻ. Có vị trí thì bản đồ mới vẽ được điểm này* |

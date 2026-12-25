@@ -7,7 +7,7 @@ Edit data/*.csv, run this, done. It needs no download and takes a few seconds. G
 same script on every pull request and on every change to data/ (see .github/workflows/update.yml).
 The meaning of every column is in data/dictionary.csv, and the checks below read their rules from it.
 """
-import csv, datetime, hashlib, io, json, math, os, re, sys, unicodedata
+import csv, datetime, io, json, math, os, re, sys, unicodedata
 from pathlib import Path
 
 import cv2
@@ -22,6 +22,9 @@ from evidence import SOURCES
 from places import FORMER, NAMES34, NORTH, WEST, CPD, CITIES34
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.append(str(ROOT / "voice"))
+from gen_voice import VOICES, text_key           # who reads each language
+
 DATA, WEB, OPEN = ROOT / "data", ROOT / "web" / "data", ROOT / "web" / "open-data"
 AUDIO = ROOT / "web" / "audio"
 FILES = {"peaks.csv": "peak_id", "national_parks.csv": "park_id", "descriptions.csv": "place_id", "second_sources.csv": "place_id"}
@@ -29,10 +32,9 @@ WAYS = ["north", "northeast", "east", "southeast", "south", "southwest", "west",
 LANDFORMS = {"high mountain": "núi cao", "medium mountain": "núi trung bình", "low mountain": "núi thấp", "hill": "đồi"}
 KINDS_VI = {"commune": "xã", "ward": "phường", "special zone": "đặc khu"}
 LANGUAGES = ("vi", "en")
-VOICES = {"vi": "Thùy Dung", "en": "Adam"}     # who reads the descriptions; "Record voices" redoes what another voice has read
 STARTS = set("""Flat Green A An The At It Its On One Most Mostly Low High Steep Rugged Mountainous Medium-high Forest Evergreen Mountain Lowland Limestone Tidal Hilly Pine Dry Thorny Large Dense Some Mixed
 Part Very Mangrove Melaleuca Half-evergreen Above Below Natural Subtropical Mountains
-Đây Ở Trên Dưới Từ Vùng Phần Rừng Dãy Những Khối Đỉnh Ngọn Núi Nằm Thuộc Điểm Mũi Phía Một Chủ Sườn Bãi Quần Hòn Bán Địa Đồng Còn Tên Cả Khu""".split())
+Đây Ở Trên Dưới Từ Vùng Phần Rừng Dãy Những Khối Vách Đỉnh Ngọn Núi Nằm Thuộc Điểm Mũi Phía Một Chủ Sườn Bãi Quần Hòn Bán Địa Đồng Còn Tên Cả Khu""".split())
 # Sentences for places nobody has described yet, worked out from the elevation grid and the height.
 SETTINGS = {"alone": ("that stands alone above low ground", "đứng riêng trên vùng đất thấp"),
             "above": ("that rises above lower hills and valleys", "nổi lên trên vùng đồi và thung lũng thấp hơn"),
@@ -377,8 +379,9 @@ def work_out(tables, ground, bad):
         elif pub and pub - grid > 330:
             say("warning", "published_height_m", f"{pub} m is {pub - grid} m above the 1 km average there. That is unusual, so please check the position")
         for o in shown:
-            if o is not r and o["peak_id"] < r["peak_id"] and r["show"] == "yes" and km(la, lo, float(o["latitude"]), float(o["longitude"])) < 1.5:
-                say("warning", "latitude", f"is within 1.5 km of {o['peak_id']} {o['name'] or '(unnamed)'}. Is it the same mountain?")
+            twins = o["peak_id"] in r["note"] or r["peak_id"] in o["note"]          # a note names the neighbour, so somebody has checked
+            if o is not r and o["peak_id"] < r["peak_id"] and r["show"] == "yes" and not twins and km(la, lo, float(o["latitude"]), float(o["longitude"])) < 1.5:
+                say("warning", "latitude", f"is within 1.5 km of {o['peak_id']} {o['name'] or '(unnamed)'}. Is it the same mountain? If not, name {o['peak_id']} in the note")
         h = pub or grid
         if r["trail_start_m"] and int(r["trail_start_m"]) >= h:
             say("error", "trail_start_m", f"must be lower than the summit, {h} m")
@@ -494,10 +497,6 @@ def voice_text(r, d, lang):
     return " ".join(said + tail)
 
 
-def text_key(text):
-    return hashlib.sha256(text.encode()).hexdigest()[:12]
-
-
 def voice_table(tables):
     """Every named place in both languages: the text, and whether its recording is there and up to date."""
     made = json.loads((AUDIO / "index.json").read_text("utf8")) if (AUDIO / "index.json").exists() else {}
@@ -562,7 +561,7 @@ def write_web(tables, voices, tilt):
     about = {d["place_id"]: d for d in tables["descriptions.csv"]}
     sound = {}
     for v in voices.itertuples():
-        if v.status == "ready":
+        if v.audio_file:
             sound.setdefault(v.place_id, {})[v.language] = v.seconds
     code = {n: i + 1 for i, n in enumerate(NAMES34)}
 
@@ -583,7 +582,7 @@ def write_web(tables, voices, tilt):
                       "b": f["height"], "fx": f["x"], "fy": f["y"], "fd": f["km"], "fw": f["way"], "fc": [f["place"]["name_vi"], f["place"]["type"]], "fp": int(f["place"]["province_id"]),
                       "x": float(r["longitude"]), "y": float(r["latitude"]), "p34": [code[n] for n in r["auto_provinces_2025"].split("; ")], "p63": r["_p63"],
                       "c": [r["_top"]["name_vi"], r["_top"]["type"]] if r["_top"] else None,
-                      **({"trail": trail(r)} if r["trail_start"] else {}), **extra(r, r["peak_id"])})
+                      **({"trail": trail(r)} if r["trail_start"] else {}), **({"ap": 1} if r["position"] == "approximate" else {}), **extra(r, r["peak_id"])})
     peaks.sort(key=lambda p: -p["h"])
     for r in tables["national_parks.csv"]:
         if r["show"] != "yes":
@@ -608,7 +607,7 @@ def open_tables(tables, voices):
         return {key: r[key], "name": r["name"], "name_ascii": T.ascii_name(r["name"]), "other_names": r["other_names"]}
     peaks = pd.DataFrame([{
         **place(r, "peak_id"), "is_named": bool(r["name"]), "height_m": r["auto_height_m"], "height_source": "published" if r["published_height_m"] else "grid", "grid_height_m": r["auto_grid_height_m"],
-        "foothill_m": r["auto_foothill_m"], "rise_m": r["auto_climb_m"], "landform": r["auto_landform"], "natural_belt": r["auto_natural_belt"], "longitude": float(r["longitude"]), "latitude": float(r["latitude"]),
+        "foothill_m": r["auto_foothill_m"], "rise_m": r["auto_climb_m"], "landform": r["auto_landform"], "natural_belt": r["auto_natural_belt"], "longitude": float(r["longitude"]), "latitude": float(r["latitude"]), "position": r["position"] or "exact",
         "summit_place": r["auto_summit_place"], "foothill_longitude": r["_foot"]["x"], "foothill_latitude": r["_foot"]["y"], "foothill_distance_km": r["_foot"]["km"], "foothill_direction": r["_foot"]["way"],
         "foothill_commune": f"{r['_foot']['place']['name_vi']} {r['_foot']['place']['type']}", "foothill_province": NAMES34[int(r["_foot"]["place"]["province_id"]) - 1],
         "provinces_2025": r["auto_provinces_2025"], "provinces_pre2025": r["auto_provinces_pre2025"], "trail_start": r["trail_start"], "trail_start_m": num(r["trail_start_m"]),
@@ -686,6 +685,8 @@ def main(argv):
     changed = write_source_files(rules, tables)
     tilt = slopes(ground)
     changed += [f"web/data/{f}" for f in write_web(tables, voices, tilt)]
+    if write_text(ROOT / "voice" / "scripts.json", json.dumps({f"{v.language}/{v.place_id}": v.text for v in voices.sort_values("language", ascending=False, kind="stable").itertuples()}, ensure_ascii=False, indent=1) + "\n"):
+        changed.append("voice/scripts.json")
     ready, places = T.read_all(OPEN), {**open_tables(tables, voices), "province_slopes": tilt}
     ready.update(places)
     fixed = ready["fact_checks"]

@@ -81,6 +81,14 @@ i.k4,#climb .k4::before{box-sizing:border-box;width:12px!important;height:12px!i
 #climb li strong{font-weight:600;display:block}
 .info p{font-size:15px;line-height:1.4}
 .info p+p,.info .listen+p{margin-top:8px}.info .listen{margin-top:10px;background:var(--orange);color:var(--dark)}.info .listen:hover{background:#efb98d}
+.card button.text{display:inline;min-height:0;padding:4px 0;border-radius:4px;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:400}.card button.text:hover{background:none;text-decoration-thickness:2px}
+#missing{margin-top:12px;min-height:32px}
+/* the form for a name or a correction */
+#suggest{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:28px;background:none;color:#fff;overflow:auto}#suggest::backdrop{background:#0a2a33b3}
+#suggest .card{display:grid;gap:12px}#suggest [hidden]{display:none!important}#suggest label{display:grid;gap:5px;font-size:15px;font-weight:500}
+#suggest textarea,#suggest input,#suggest select{width:100%;border:0;border-radius:14px;background:var(--well);color:#fff;padding:10px 12px;font:16px/1.4 "Fira Sans",system-ui,sans-serif}#suggest textarea{display:block;resize:vertical;min-height:52px}#suggest input{height:44px}
+#suggest [aria-invalid=true]{outline:3px solid var(--orange)}#suggest .trap{position:absolute;left:-9999px}
+#suggest .row{margin-top:4px}#suggest .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:var(--orange);color:var(--dark);font-weight:500;text-decoration:none}#suggest .go:hover{background:#efb98d}#suggest .go:disabled{opacity:.7}
 .info .wide{margin-top:12px;width:100%;background:var(--sand);color:var(--dark)}.info .wide:hover{background:#ecd9a4}
 .links{margin:12px 0}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:var(--well);color:#fff;text-decoration:none;font-size:15px;font-weight:500}.links a:first-child{background:var(--sand);color:var(--dark)}.links a:hover{text-decoration:underline}.small{font-size:15px}.small+.small{margin-top:8px}
 #parks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}

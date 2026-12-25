@@ -85,6 +85,7 @@ peaks,landform,"high mountain above 2,000 m, medium from 1,000 m, low below; hil
 peaks,natural_belt,"Natural belt at the height of the summit, by the school geography classes; not a survey of what grows there"
 peaks,longitude,WGS84 degrees east
 peaks,latitude,WGS84 degrees north
+peaks,position,"exact, or approximate if no source gives the position of the summit itself"
 peaks,summit_place,Commune and province at the summit
 peaks,foothill_longitude,"Centre of that cell, WGS84 degrees east"
 peaks,foothill_latitude,"Centre of that cell, WGS84 degrees north"

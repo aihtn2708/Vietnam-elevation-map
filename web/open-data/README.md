@@ -1,6 +1,6 @@
 # Vietnam elevation open data
 
-Elevation, peaks and national parks for Vietnam and its provinces, before and after the July 2025 merger. Version 1.1.0.
+Elevation, peaks and national parks for Vietnam and its provinces, before and after the July 2025 merger. Version 1.2.0.
 
 These files are made by `pipeline/update.py`. To correct something, edit the files in [`data/`](../../data/README.md) instead.
 

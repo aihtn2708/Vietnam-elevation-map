@@ -275,16 +275,61 @@ function details(o, isPeak) {
     };
     out.push(b);
   }
-  const at = el("p", "small"), link = (text, href) => { const a = el("a", "", text); a.href = href; return a; }, q = new URLSearchParams({
-    template: "suggest-a-change.yml", title: `${o.id} ${o.n || "unnamed peak"}: `, place: o.id,
-    now: isPeak ? `${o.n || "no name"}, ${o.h} m, ${o.y}, ${o.x}` : `${o.n}, ${o.ha} ha, since ${o.year}, ${o.y}, ${o.x}` });
-  at.append(`${o.id}, ${o.y}° N ${o.x}° E. `, link(t("topo"), `https://opentopomap.org/#marker=${isPeak ? 14 : 11}/${o.y}/${o.x}`), t("or"),
-    link(t(o.n ? "suggest" : "suggestName"), REPO + "issues/new?" + q), ".");
+  const at = el("p", "small"), topo = el("a", "", t("topo")), ask = el("button", "text", t(o.n ? "suggest" : "suggestName"));
+  topo.href = `https://opentopomap.org/#marker=${isPeak ? 14 : 11}/${o.y}/${o.x}`; ask.type = "button"; ask.onclick = () => suggest(o);
+  at.append(`${o.id}, ${o.y}° N ${o.x}° E. `, topo, t("or"), ask, ".");
+  if (o.ap) out.push(el("p", "small", t("roughly")));
   if (o.o) at.prepend(t("also", { name: o.o }));
   if (o.by) at.append(t("thanks", { name: o.by }));
   out.push(at);
   return out;
 }
+/* The form for a name or a correction. functions/api/suggest.js files it as an issue on GitHub, without an account.
+   Where that is not set up, the form opens GitHub with everything filled in. */
+let about = null, direct;                            // the place the form is about, and whether it can be sent from here
+const WHATS = { name: "Name / Tên", height: "Height / Độ cao", position: "Position / Vị trí", trail: "Start of the trail / Điểm bắt đầu leo", nature: "Terrain or vegetation / Địa hình, thực vật", other: "Something else / Khác" };
+const today = o => !o ? "" : "h" in o ? `${o.n || "no name"}, ${o.h} m, ${o.y}, ${o.x}` : `${o.n}, ${o.ha} ha, since ${o.year}, ${o.y}, ${o.x}`;
+function suggest(o) {
+  about = o;
+  $("sgform").reset(); $("sgform").hidden = false; $("sgdone").hidden = true;
+  $("sgwhat").value = !o || !o.n ? "name" : o.ap ? "position" : "height"; $("sgkind").hidden = !o?.n;
+  direct ??= fetch("api/suggest").then(r => r.json()).then(r => r.open === true).catch(() => false);
+  labelForm(); $("suggest").showModal();
+}
+async function labelForm(failed = false) {
+  const o = about, what = $("sgwhat").value;
+  $("sgtitle").textContent = !o ? t("formNew") : o.n ? t("formChange", { name: o.n }) : t("formName", o);
+  $("sglabel").textContent = t(!o ? "formTextNew" : what === "name" ? "formTextName" : "formText");
+  $("sgsend").hidden = $("sggithub").hidden = true; $("sgnote").textContent = "";
+  const here = await direct && !failed;
+  $("sgsend").textContent = t("formSend"); $("sgsend").disabled = false; $("sgsend").hidden = !here; $("sggithub").hidden = here;
+  $("sgnote").textContent = t(failed ? "formFailed" : here ? "formPublic" : "formAccount");
+}
+const filled = () => { const bad = [$("sgtext"), $("sgsource")].find(e => !e.value.trim()); $("sgform").querySelectorAll("[required]").forEach(e => e.setAttribute("aria-invalid", !e.value.trim())); bad?.focus(); return !bad; };
+$("sgwhat").onchange = () => labelForm();
+$("sgcancel").onclick = $("sgclose").onclick = () => $("suggest").close();
+$("suggest").onclick = e => { if (e.target === $("suggest") && !$("sgtext").value) $("suggest").close(); };
+$("missing").onclick = () => suggest(null);
+$("sggithub").onclick = e => {
+  if (!filled()) { e.preventDefault(); return; }
+  const o = about, text = $("sgtext").value.trim();
+  $("sggithub").href = REPO + "issues/new?" + new URLSearchParams({ template: "suggest-a-change.yml", title: `${o ? `${o.id} ${o.n || "unnamed peak"}` : "New"}: ${text.split("\n")[0].slice(0, 70)}`,
+    place: o?.id ?? "new", now: today(o), what: WHATS[$("sgwhat").value], new: text, source: $("sgsource").value.trim(), thanks: $("sgthanks").value.trim() });
+};
+$("sgform").onsubmit = async e => {
+  e.preventDefault();
+  if ($("sgsend").hidden) { $("sggithub").click(); return; }
+  if (!filled()) return;
+  $("sgsend").disabled = true; $("sgsend").textContent = t("formSending");
+  try {
+    const r = await fetch("api/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ place: about?.id ?? "new", now: today(about), what: $("sgwhat").value,
+      text: $("sgtext").value, source: $("sgsource").value, thanks: $("sgthanks").value, website: $("sgwebsite").value }) });
+    const { url } = await r.json();
+    if (!r.ok) throw r.status;
+    $("sgsee").hidden = !url; if (url) $("sgsee").href = url;
+    $("sgform").hidden = true; $("sgdone").hidden = false; $("sgclose").focus();
+  } catch { labelForm(true); }
+};
 /** The three figures behind a tube: where the climb starts, how high it is, where it ends. */
 function showClimb(p) {
   for (const b of $("caps").children) b.setAttribute("aria-pressed", b.peak === p);

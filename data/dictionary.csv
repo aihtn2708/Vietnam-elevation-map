@@ -7,6 +7,7 @@ peaks.csv,published_height_m,you,no,whole number,30,3200,2985,"Height in metres 
 peaks.csv,height_link,you,if published_height_m,link,,,https://…,Web page that gives this height,Đường dẫn tới nguồn của độ cao này
 peaks.csv,latitude,you,yes,number,8,23.5,21.5792,"Degrees north of the summit, WGS84, at least 4 decimals","Vĩ độ của đỉnh (WGS84), ít nhất 4 số lẻ"
 peaks.csv,longitude,you,yes,number,102,109.6,104.2958,"Degrees east of the summit, WGS84, at least 4 decimals","Kinh độ của đỉnh (WGS84), ít nhất 4 số lẻ"
+peaks.csv,position,you,no,"choice: exact, approximate",,,approximate,Write approximate if no source gives the position of the summit itself. The map then says so. Empty means exact,"Ghi approximate nếu chưa có nguồn cho vị trí đỉnh, bản đồ sẽ ghi rõ là gần đúng. Để trống nghĩa là chính xác"
 peaks.csv,trail_start,you,if trail_start_m,text,,,Trạm Tôn,Popular place to start the climb on foot. The page and the voice name it next to the foothills,"Điểm bắt đầu leo phổ biến, hiện cùng với chân núi trên trang và trong lời đọc"
 peaks.csv,trail_start_m,you,if trail_start,whole number,0,3200,1900,Height of that place in metres,Độ cao của điểm bắt đầu (mét)
 peaks.csv,trail_start_latitude,you,if trail_start_longitude,number,8,23.5,22.3527,"Degrees north of that place, at least 4 decimals. With it the map can show the place","Vĩ độ của điểm bắt đầu, ít nhất 4 số lẻ. Có vị trí thì bản đồ mới vẽ được điểm này"
