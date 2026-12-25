@@ -16,7 +16,7 @@ Every peak and park on the map comes from the files in [`data/`](data). Many pea
 2. Find the row by its number. To name a peak, fill in `name`, `name_link` and `checked_on`. If you have a published height, add `published_height_m` and `height_link`.
 3. Commit to a new branch and open a pull request. GitHub checks the file and says in plain words what needs fixing, if anything.
 
-When the change is merged, the climb, the foothills, the charts, the open dataset and the text for the voice are all worked out again, and the map is published.
+When the change is merged, the climb, the foothills, the charts, the open dataset and the text for the voice are all worked out again.
 
 The [data dictionary](data/README.md) explains every column.
 

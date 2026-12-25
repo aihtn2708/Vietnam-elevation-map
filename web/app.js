@@ -1,7 +1,8 @@
 "use strict";
 {
 const $ = id => document.getElementById(id);
-const nf = new Intl.NumberFormat("en-US");
+const { t, place, commune, way } = i18n;             // texts in the chosen language, see i18n.js
+let nf = i18n.number(), nf1 = i18n.number(1);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- settings ---------- */
@@ -15,10 +16,10 @@ const DETAIL = {
 };
 // The open dataset lives beside this page in open-data/ and in the repository.
 const REPO = "https://github.com/aihtn2708/vietnam-elevation-map/";
-const FILES = [["All files and guide", "tree/main/web/open-data"], ["Name a peak or fix a fact", "blob/main/CONTRIBUTING.md"], ["Database (GeoPackage)", "raw/main/web/open-data/vietnam-elevation.gpkg"],
-  ["34 provinces, CSV", "blob/main/web/open-data/csv/provinces_2025.csv"], ["63 provinces, CSV", "blob/main/web/open-data/csv/provinces_pre2025.csv"],
-  ["Peaks, CSV", "blob/main/web/open-data/csv/peaks.csv"], ["National parks, CSV", "blob/main/web/open-data/csv/national_parks.csv"],
-  ["Fact checks, CSV", "blob/main/web/open-data/csv/fact_checks.csv"]];
+const FILES = [["fileAll", "tree/main/web/open-data"], ["fileHelp", "blob/main/CONTRIBUTING.md"], ["fileDb", "raw/main/web/open-data/vietnam-elevation.gpkg"],
+  ["file34", "blob/main/web/open-data/csv/provinces_2025.csv"], ["file63", "blob/main/web/open-data/csv/provinces_pre2025.csv"],
+  ["filePeaks", "blob/main/web/open-data/csv/peaks.csv"], ["fileParks", "blob/main/web/open-data/csv/national_parks.csv"],
+  ["fileChecks", "blob/main/web/open-data/csv/fact_checks.csv"]];
 const LOCAL_MAX = 8;
 const TOP = 3000;                                   // top of the slider, open-ended
 const RAMP = [[0, "#0f6b52"], [10, "#1f8257"], [50, "#4f9a55"], [200, "#8bb05a"], [500, "#c4bd63"],
@@ -26,12 +27,13 @@ const RAMP = [[0, "#0f6b52"], [10, "#1f8257"], [50, "#4f9a55"], [200, "#8bb05a"]
 const BANDS = [[0, "#0f6b52"], [10, "#35905a"], [50, "#6aa757"], [200, "#a5b95c"], [500, "#d9bd61"],
                [1000, "#e9b273"], [1500, "#f3cda8"], [2000, "#ffffff"]];
 const MUTED = "#2d5a66", SEA = "#0e3a47", ABROAD = "#1d4a57";
-const PRESETS = [["All", 0, TOP], ["Lowlands, under 10 m", 0, 10], ["Hills, 200–500 m", 200, 500],
-                 ["Highlands, 500–1,500 m", 500, 1500], ["High mountains, over 1,500 m", 1500, TOP]];
-const LINES = [["Fansipan to the Red River Delta", [103.775, 22.303], [106.5, 20.3]],
-               ["Laos border to Đà Nẵng", [107.2, 15.75], [108.22, 16.06]],
-               ["Central Highlands to Nha Trang", [107.6, 12.75], [109.19, 12.24]],
-               ["Across the Mekong Delta", [104.95, 10.6], [106.65, 9.85]]];
+const PRESETS = [["pAll", 0, TOP], ["pLow", 0, 10], ["pHill", 200, 500],
+                 ["pHigh", 500, 1500], ["pTop", 1500, TOP]];
+const LINES = [[() => t("line1"), [103.775, 22.303], [106.5, 20.3]],
+               [() => t("line2"), [107.2, 15.75], [108.22, 16.06]],
+               [() => t("line3"), [107.6, 12.75], [109.19, 12.24]],
+               [() => t("line4"), [104.95, 10.6], [106.65, 9.85]]];
+const LINE_KEYS = ["line1", "line2", "line3", "line4"];
 const PLACES = [["Hà Nội", 105.85, 21.03], ["Hồ Chí Minh City", 106.70, 10.776], ["Đà Nẵng", 108.21, 16.06, "left"],
   ["Hải Phòng", 106.68, 20.86, "minor"], ["Huế", 107.59, 16.46, "minor"], ["Vinh", 105.68, 18.68, "minor"],
   ["Nha Trang", 109.19, 12.24, "minor"], ["Đà Lạt", 108.44, 11.94, "minor left"], ["Cần Thơ", 105.78, 10.03, "minor left"],
@@ -41,7 +43,7 @@ const ZONES = [
   { n: "Hoàng Sa", x: 111.95, y: 16.45, box: [[111.0, 15.6], [112.9, 17.25]], of: { 34: "Đà Nẵng", 63: "Đà Nẵng" } },
   { n: "Trường Sa", x: 113.9, y: 9.6, box: [[109.3, 7.0], [118.0, 11.7]], of: { 34: "Khánh Hòa", 63: "Khánh Hòa" } }];
 // Provinces that became centrally run cities after the merger.
-const CITIES = { "Đồng Nai": "30 April 2026", "Quảng Ninh": "1 September 2026", "Bắc Ninh": "20 September 2026" };
+const CITIES = { "Đồng Nai": "2026-04-30", "Quảng Ninh": "2026-09-01", "Bắc Ninh": "2026-09-20" };
 const HOME = [[102.1, 7.0], [117.9, 23.4]];
 const HOMEPAD = { top: 84, bottom: 20, left: 12, right: 12 };
 const NEAR = 7;                                     // zoom from which peaks and parks show without a selection
@@ -149,21 +151,22 @@ const svgEl = (tag, at, text) => {
   if (text != null) n.textContent = text;
   return n;
 };
-const pct = v => v > 0 && v < .1 ? "under 0.1%" : v.toFixed(v < 10 ? 1 : 0) + "%";
+const fine = v => (v < 10 ? nf1 : nf).format(v);
+const pct = v => v > 0 && v < .1 ? t("under", { v: nf1.format(.1) + "%" }) : fine(v) + "%";
 
 const GUTTER = 44, BINS = 44;
 let histHover = -1;
 function drawHist() {
   const el = $("hist"), W = el.clientWidth, H = el.clientHeight;
   if (!W || !hist) return;
-  const n = BINS, w = (W - GUTTER) / n, t = 10, X = i => GUTTER + i * w, bins = [];
+  const n = BINS, w = (W - GUTTER) / n, pad = 10, X = i => GUTTER + i * w, bins = [];
   const below = e => { const h = hist[S.prov], k = Math.floor(e); return h[k] + (h[Math.min(TOP, k + 1)] - h[k]) * (e - k); };
   for (let i = 0; i < n; i++) {
     const a = Math.round(toE(i / n)), b = i === n - 1 ? TOP + 1 : Math.max(a + 1, Math.round(toE((i + 1) / n)));
     bins.push([a, b, (b > TOP ? area[S.prov] : hist[S.prov][b]) - hist[S.prov][a], (i === n - 1 ? area[S.prov] : below(toE((i + 1) / n))) - below(toE(i / n))]);
   }
   const max = Math.max(...bins.map(b => b[3])), step = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].find(s => max / s <= 4.2) || 50000;
-  const top = Math.max(max, step), Y = v => H - 2 - v / top * (H - t - 2);
+  const top = Math.max(max, step), Y = v => H - 2 - v / top * (H - pad - 2);
   el.replaceChildren();
   for (let v = step; v <= top; v += step) el.append(svgEl("text", { x: GUTTER - 9, y: Y(v) + 5, "text-anchor": "end" }, v >= 1000 ? v / 1000 + "K" : v));
   el.append(svgEl("text", { x: GUTTER - 9, y: H, "text-anchor": "end" }, "km²"));
@@ -182,54 +185,55 @@ function drawHist() {
     const [a, b, v, y] = bins[i];
     el.append(svgEl("line", { x1: X(i + .5), x2: X(i + .5), y1: 4, y2: H - 2, style: "stroke:#fff;stroke-width:2" }));
     el.append(svgEl("circle", { cx: X(i + .5), cy: Y(y), r: 5, style: "fill:#fff" }));
-    $("hinfo").textContent = `${nf.format(a)}${b > TOP ? " m and up" : "–" + nf.format(b) + " m"}: ${nf.format(Math.round(v))} km²`;
-  } else $("hinfo").textContent = "Land area at each elevation";
+    $("hinfo").textContent = t(b > TOP ? "upwards" : "between", { a: nf.format(a), b: nf.format(b), v: nf.format(v) });
+  } else $("hinfo").textContent = t("histNote");
 }
 
 function drawRings() {
   const all = area[S.prov];
-  $("rings").replaceChildren(...[["Under 50 m", 0, 50, "var(--sand)"], ["50–500 m", 50, 500, "var(--orange)"], ["Above 500 m", 500, TOP, "var(--clay2)"]].map(([t, lo, hi, c]) => {
+  $("rings").replaceChildren(...[["ring1", 0, 50, "var(--sand)"], ["ring2", 50, 500, "var(--orange)"], ["ring3", 500, TOP, "var(--clay2)"]].map(([key, lo, hi, c]) => {
     const v = km2(S.prov, lo, hi) / all * 100, box = document.createElement("div"), L = 2 * Math.PI * 40;
-    const g = svgEl("svg", { viewBox: "0 0 108 108", role: "img", "aria-label": `${t}: ${pct(v)}` });
+    const g = svgEl("svg", { viewBox: "0 0 108 108", role: "img", "aria-label": `${t(key)}: ${pct(v)}` });
     g.append(svgEl("circle", { cx: 54, cy: 54, r: 40, style: "fill:none;stroke:var(--well);stroke-width:14" }));
     if (v >= .5) g.append(svgEl("circle", { cx: 54, cy: 54, r: 40, transform: "rotate(-90 54 54)", "stroke-dasharray": `${v / 100 * L} ${L}`, style: `fill:none;stroke:${c};stroke-width:14;stroke-linecap:${v > 97 ? "butt" : "round"}` }));
     g.append(svgEl("text", { x: 54, y: 60, "text-anchor": "middle", style: "font-size:18px;font-weight:600" }, v > 0 && v < .5 ? "<1%" : Math.round(v) + "%"));
-    box.append(g, t);
+    box.append(g, t(key));
     return box;
   }));
 }
 
 const here = list => S.prov ? list.filter(o => o["p" + S.adm].includes(S.prov)) : list;
 const approx = p => (p.pub ? "" : "≈") + nf.format(p.h) + " m";
-const where = () => S.prov ? G.names[S.prov - 1] : "Vietnam";
+const where = () => S.prov ? place(G.names[S.prov - 1]) : t("vietnam");
+const listed = l => l.length > 1 ? l.slice(0, -1).join(", ") + t("and") + l.at(-1) : l[0];
+const capital = s => s[0].toUpperCase() + s.slice(1);
+const homes = o => listed(o["p" + S.adm].map(q => place(G.names[q - 1])));
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 let climb = null;                                    // the peak whose climb is drawn on the map
 function drawPlaces() {
   const all = here(P.peaks), list = S.prov ? all : all.slice(0, 12), top = list[0]?.h ?? 0;
   const max = [500, 1000, 1500, 2000, 2500, 3200].find(m => m >= top) ?? 3200, at = v => v / max * 100;
-  $("peakhead").textContent = "Highest peaks in " + where();
-  $("peaknote").textContent = list.length ? "Foothills are where a mountain starts to rise: the lowest ground in Vietnam within 10 km of its top. Pick a peak to see its climb on the map."
-    : "No peaks here. This is flat delta land.";
+  $("peakhead").textContent = t("peakHead", { place: where() });
+  $("peaknote").textContent = t(list.length ? "peakNote" : "noPeaks");
   $("caps").hidden = $("peakkey").hidden = $("climb").hidden = !list.length;
   $("caps").replaceChildren(...list.map(p => {
-    const b = el("button"), t = el("div", "tube"), lo = el("i", "k1"), hi = el("i", "k2");
+    const b = el("button"), tube = el("div", "tube"), lo = el("i", "k1"), hi = el("i", "k2");
     b.type = "button"; lo.style.height = `calc(${at(p.b)}% + 15px)`; hi.style.bottom = at(p.b) + "%"; hi.style.height = at(p.r) + "%";
-    if (at(p.b) > 2) t.append(lo);
-    t.append(hi); b.append(el("b", "", approx(p)), t, el("em", "", "+" + nf.format(p.r) + " m"), el("small", "", "from " + nf.format(p.b) + " m"), el("span", "", p.n || "Unnamed " + p.id));
+    if (at(p.b) > 2) tube.append(lo);
+    tube.append(hi); b.append(el("b", "", approx(p)), tube, el("em", "", "+" + nf.format(p.r) + " m"), el("small", "", t("fromHeight", { v: nf.format(p.b) })), el("span", "", p.n || t("noName", p)));
     b.onclick = () => flyPeak(p); b.peak = p;
     return b;
   }));
   $("caps").scrollLeft = 0;
   if (list.length) showClimb(climb ?? list[0]);
   const parks = here(P.parks).toSorted((a, b) => b.ha - a.ha), some = S.prov ? parks : parks.slice(0, 5);
-  $("parkhead").textContent = S.prov ? "National parks in " + where() : "Largest national parks";
-  $("parknote").textContent = !S.prov ? `Vietnam has ${P.parks.length}. Choose a province to see its own.`
-    : parks.length ? "" : "There is no national park in this province.";
+  $("parkhead").textContent = S.prov ? t("parkHead", { place: where() }) : t("parkTop");
+  $("parknote").textContent = !S.prov ? t("parkCount", { n: P.parks.length }) : parks.length ? "" : t("noParks");
   $("parknote").hidden = !$("parknote").textContent;
   $("parks").replaceChildren(...some.map(k => {
-    const li = document.createElement("li"), b = document.createElement("button"), v = svgEl("svg", { "aria-hidden": "true" }), t = document.createElement("span"), y = document.createElement("small"), a = document.createElement("span");
-    v.append(svgEl("use", { href: "#i-tree" })); b.type = "button"; t.textContent = k.n; y.textContent = "National park since " + k.year; t.append(y); a.textContent = nf.format(Math.round(k.ha / 100)) + " km²";
-    b.append(v, t, a); b.onclick = () => flyPark(k); b.park = k; li.append(b);
+    const li = el("li"), b = el("button"), tree = svgEl("svg", { "aria-hidden": "true" }), name = el("span", "", k.n);
+    tree.append(svgEl("use", { href: "#i-tree" })); name.append(el("small", "", t("parkSince", k)));
+    b.type = "button"; b.append(tree, name, el("span", "", nf.format(k.ha / 100) + " km²")); b.onclick = () => flyPark(k); b.park = k; li.append(b);
     return li;
   }));
   $("parks").hidden = !some.length; showPark(null);
@@ -239,16 +243,17 @@ function drawPlaces() {
 const player = new Audio();
 function details(o, isPeak) {
   const out = [], line = (label, text) => { const e = el("p"); e.append(el("strong", "", label + " "), text); out.push(e); };
-  if (o.t) line("Terrain", o.t); else if (isPeak) line("Landform", o.lf[0].toUpperCase() + o.lf.slice(1) + ".");
-  if (o.v) line("Vegetation", o.v); else if (isPeak) line("Natural belt", `${o.nb[0].toUpperCase() + o.nb.slice(1)}, going by the height of the summit.`);
+  if (o.t) line(t("terrain"), o.t[i18n.lang]);
+  if (o.v) line(t(o.ve ? "expected" : "vegetation"), o.v[i18n.lang]);
   player.pause(); player.onplay = player.onpause = player.onerror = null;
-  if (o.au) {
-    const b = el("button", "listen"), idle = `Listen in Vietnamese, ${o.au} s`;
-    b.type = "button"; b.textContent = idle; b.title = "Synthetic voice, VieNeu-TTS";
+  const seconds = o.au?.[i18n.lang], file = `audio/${i18n.lang}/${o.id}.mp3`;
+  if (seconds) {
+    const b = el("button", "listen"), idle = t("listen", { s: seconds });
+    b.type = "button"; b.textContent = idle; b.title = t("voice");
     b.onclick = () => {
       if (!player.paused) { player.pause(); return; }
-      if (!player.src.endsWith(`audio/${o.id}.mp3`)) player.src = `audio/${o.id}.mp3`;
-      player.onplay = () => { b.textContent = "Pause"; }; player.onpause = () => { b.textContent = idle; }; player.onerror = () => { b.textContent = "The recording could not be loaded"; };
+      if (!player.src.endsWith(file)) player.src = file;
+      player.onplay = () => { b.textContent = t("pause"); }; player.onpause = () => { b.textContent = idle; }; player.onerror = () => { b.textContent = t("noSound"); };
       player.play().catch(() => {});
     };
     out.push(b);
@@ -256,10 +261,10 @@ function details(o, isPeak) {
   const at = el("p", "small"), link = (text, href) => { const a = el("a", "", text); a.href = href; return a; }, q = new URLSearchParams({
     template: "suggest-a-change.yml", title: `${o.id} ${o.n || "unnamed peak"}: `, place: o.id,
     now: isPeak ? `${o.n || "no name"}, ${o.h} m, ${o.y}, ${o.x}` : `${o.n}, ${o.ha} ha, since ${o.year}, ${o.y}, ${o.x}` });
-  at.append(`${o.id}, ${o.y}° N ${o.x}° E. `, link("Find it on OpenTopoMap", `https://opentopomap.org/#marker=${isPeak ? 14 : 11}/${o.y}/${o.x}`), " or ",
-    link(o.n ? "suggest a change" : "suggest a name", REPO + "issues/new?" + q), ".");
-  if (o.o) at.prepend(`Also called ${o.o}. `);
-  if (o.by) at.append(` Thanks to ${o.by}.`);
+  at.append(`${o.id}, ${o.y}° N ${o.x}° E. `, link(t("topo"), `https://opentopomap.org/#marker=${isPeak ? 14 : 11}/${o.y}/${o.x}`), t("or"),
+    link(t(o.n ? "suggest" : "suggestName"), REPO + "issues/new?" + q), ".");
+  if (o.o) at.prepend(t("also", { name: o.o }));
+  if (o.by) at.append(t("thanks", { name: o.by }));
   out.push(at);
   return out;
 }
@@ -267,36 +272,35 @@ function details(o, isPeak) {
 function showClimb(p) {
   for (const b of $("caps").children) b.setAttribute("aria-pressed", b.peak === p);
   const step = (cls, value, name, text) => { const li = el("li", cls), d = el("div"); d.append(el("strong", "", name), text); li.append(el("b", "", value), d); return li; };
-  const steps = el("ol"), side = el("button", "wide", "See the slope from the side");
-  steps.append(step("k1", nf.format(p.b) + " m", "Foothills", `${p.fc}, ${G.names34[p.fp - 1]}, ${p.fd} km ${p.fw} of the top`),
-    step("k2", "+" + nf.format(p.r) + " m", "Climb", ""),
-    step("k3", approx(p), "Summit", (p.c ? p.c + ", " : "") + p["p" + S.adm].map(q => G.names[q - 1]).join(" and ")));
+  const steps = el("ol"), side = el("button", "wide", t("side"));
+  steps.append(step("k1", nf.format(p.b) + " m", t("foothills"), t("away", { place: `${capital(commune(p.fc))}, ${place(G.names34[p.fp - 1])}`, km: nf1.format(p.fd), way: way(p.fw) })),
+    step("k2", "+" + nf.format(p.r) + " m", t("climb"), ""),
+    step("k3", approx(p), t("summit"), (p.c ? capital(commune(p.c)) + ", " : "") + homes(p)));
   side.type = "button"; side.onclick = () => sideView(p);
   const left = p.trail && Math.round((p.h - p.trail[1]) / 50) * 50;
-  $("climb").replaceChildren(el("h3", "", p.n || "Unnamed peak " + p.id), steps,
-    el("p", "", p.trail ? `The trailhead is higher than the foothills. The usual trail starts at ${p.trail[0]}, about ${nf.format(p.trail[1])} m, which leaves about ${nf.format(left)} m to climb.`
-      : "Trails often start higher than the foothills, so a hike may climb less than this."), ...details(p, true), side);
+  $("climb").replaceChildren(el("h3", "", p.n || t("noNameTitle", p)), steps,
+    el("p", "", p.trail ? t("trail", { place: p.trail[0], v: nf.format(p.trail[1]), left: nf.format(left) }) : t("noTrail")), ...details(p, true), side);
 }
 function showPark(k) {
   const box = $("park");
   box.hidden = !k;
-  if (k) box.replaceChildren(el("h3", "", k.n + " National Park"), el("p", "", `${nf.format(k.ha)} ha, a national park since ${k.year}, in ${k["p" + S.adm].map(q => G.names[q - 1]).join(", ")}.`), ...details(k, false));
+  if (k) box.replaceChildren(el("h3", "", t("parkTitle", { name: k.n })), el("p", "", t("parkText", { ha: nf.format(k.ha), year: k.year, place: homes(k) })), ...details(k, false));
   for (const b of $("parks").querySelectorAll("button")) b.setAttribute("aria-pressed", b.park === k);
 }
 
 function drawList() {
   const key = { mean: p => info[p].mean, max: p => info[p].max, km2: p => km2(p), share: p => km2(p) / area[p] * 100 }[S.sort];
   const show = { mean: v => nf.format(Math.round(v)) + " m", max: v => nf.format(v) + " m",
-                 km2: v => nf.format(Math.round(v)) + " km²", share: v => v.toFixed(v < 10 ? 1 : 0) + "%" }[S.sort];
+                 km2: v => nf.format(Math.round(v)) + " km²", share: v => fine(v) + "%" }[S.sort];
   const rows = G.names.map((n, i) => [i + 1, n, key(i + 1)]).sort((a, b) => b[2] - a[2]);
   const top = S.sort === "share" ? 100 : Math.max(1e-9, rows[0][2]);
   const focus = document.activeElement?.dataset?.p;
   $("list").replaceChildren(...rows.map(([p, n, v]) => {
     const li = document.createElement("li"), b = document.createElement("button"), a = document.createElement("span"), c = document.createElement("b"), i = document.createElement("i");
     b.type = "button"; b.dataset.p = p; b.setAttribute("aria-pressed", p === S.prov);
-    a.textContent = n; c.textContent = show(v); i.style.setProperty("--w", Math.max(0, v / top * 100) + "%");
+    a.textContent = place(n); c.textContent = show(v); i.style.setProperty("--w", Math.max(0, v / top * 100) + "%");
     const now = S.adm === 63 && G.names34[G.parent63[p - 1] - 1];
-    if (now && now !== n && n !== "Thừa Thiên Huế") { const s = document.createElement("small"); s.textContent = ", now " + now; a.append(s); }
+    if (now && now !== n && n !== "Thừa Thiên Huế") { const s = document.createElement("small"); s.textContent = t("nowIn", { name: place(now) }); a.append(s); }
     b.append(a, c, i); li.append(b);
     return li;
   }));
@@ -305,33 +309,32 @@ function drawList() {
 
 /** One line on how the chosen province relates to the July 2025 merger. */
 function lineage() {
-  if (!S.prov) return S.adm === 34 ? "34 provinces and cities, in place since 1 July 2025" : "63 provinces and cities, as they were before 1 July 2025";
-  const and = l => l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l.at(-1) : l[0], n = G.names[S.prov - 1];
-  const parts = q => G.names63.filter((_, i) => G.parent63[i] === q);
-  const zone = ZONES.find(z => z.of[S.adm] === n), tail = zone ? ` Includes the ${zone.n} special zone.` : "";
-  if (S.adm === 34) { const l = parts(S.prov); return (l.length > 1 ? `Formed in 2025 from ${and(l)}.` : "Not merged in 2025.") + (CITIES[n] ? ` A centrally run city since ${CITIES[n]}.` : "") + tail; }
+  if (!S.prov) return t("is" + S.adm);
+  const n = G.names[S.prov - 1], parts = q => G.names63.filter((_, i) => G.parent63[i] === q);
+  const zone = ZONES.find(z => z.of[S.adm] === n), tail = zone ? t("hasZone", { name: zone.n }) : "", list = l => listed(l.map(place));
+  if (S.adm === 34) { const l = parts(S.prov); return (l.length > 1 ? t("formed", { list: list(l) }) : t("unmerged")) + (CITIES[n] ? t("citySince", { date: i18n.date(CITIES[n]) }) : "") + tail; }
   const q = G.parent63[S.prov - 1], l = parts(q).filter(x => x !== n);
-  return (l.length ? `Merged in 2025 with ${and(l)} to form ${G.names34[q - 1]}.` : "Not merged in 2025.") + tail;
+  return (l.length ? t("merged", { list: list(l), name: place(G.names34[q - 1]) }) : t("unmerged")) + tail;
 }
 function fillPicker() {
   const opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; return o; };
   const g = (label, items) => { const o = document.createElement("optgroup"); o.label = label; o.append(...items); return o; };
-  const sorted = G.names.map((n, i) => [i + 1, n]).sort((a, b) => a[1].localeCompare(b[1], "vi"));
-  $("pick").replaceChildren(opt(0, "All Vietnam"), g("Provinces and cities", sorted.map(([p, n]) => opt(p, n))),
-    g("Special zones", ZONES.map((z, i) => opt("z" + i, `${z.n} (${z.of[S.adm]})`))));
+  const sorted = G.names.map((n, i) => [i + 1, place(n)]).sort((a, b) => a[1].localeCompare(b[1], "vi"));
+  $("pick").replaceChildren(opt(0, t("all")), g(t("provinces"), sorted.map(([p, n]) => opt(p, n))),
+    g(t("zones"), ZONES.map((z, i) => opt("z" + i, `${z.n} (${z.of[S.adm]})`))));
 }
 
 let queued = 0, shown = "";
 function refresh() { if (!queued) queued = requestAnimationFrame(() => { queued = 0; paint(); }); }
 function paint() {
   const v = km2(S.prov), part = v / area[S.prov] * 100;
-  $("scope").textContent = S.prov ? G.names[S.prov - 1] : "All Vietnam"; $("sub").textContent = lineage();
+  $("scope").textContent = S.prov ? place(G.names[S.prov - 1]) : t("all"); $("sub").textContent = lineage();
   $("km2").textContent = nf.format(Math.round(v));
-  $("share").textContent = `${pct(part)} of ${S.prov ? "the area" : "the country"}`;
+  $("share").textContent = t(S.prov ? "area" : "country", { share: pct(part) });
   $("a34").setAttribute("aria-pressed", S.adm === 34); $("a63").setAttribute("aria-pressed", S.adm === 63);
   if (!$("pick").value.startsWith("z") || !zoneOpen) $("pick").value = S.prov;
   $("lo").value = toS(S.lo) * 1000; $("hi").value = toS(S.hi) * 1000;
-  $("lo").setAttribute("aria-valuetext", S.lo + " metres"); $("hi").setAttribute("aria-valuetext", S.hi + " metres");
+  $("lo").setAttribute("aria-valuetext", t("metres", { v: S.lo })); $("hi").setAttribute("aria-valuetext", t("metres", { v: S.hi }));
   $("lo").style.zIndex = S.lo > 1500 ? 2 : 1; $("hi").style.zIndex = S.lo > 1500 ? 1 : 2;
   if (document.activeElement !== $("nlo")) $("nlo").value = S.lo;
   if (document.activeElement !== $("nhi")) $("nhi").value = S.hi;
@@ -402,7 +405,7 @@ function setAdm(adm) {
 
 /* ---------- peaks and parks on the map ---------- */
 
-const pins = [];                                     // every marker that stands on the ground
+const pins = new Set();                                   // every marker that stands on the ground
 const marks = new Map();                             // place -> marker, created the first time it shows
 function mark(o, isPeak) {
   let m = marks.get(o);
@@ -420,15 +423,15 @@ function mark(o, isPeak) {
     ic.append(svgEl("path", { d: `M0,${h}L${w * .5},0L${w},${h}Z`, style: "fill:#a14a33;stroke:#fff;stroke-width:2;stroke-linejoin:round" }),
       svgEl("path", { d: `M${w * .33},${h * .34}L${w * .5},0L${w * .67},${h * .34}L${w * .5},${h * .24}Z`, style: "fill:#fff" }));
     off = w / 2 + 5; tx.textContent = o.n || approx(o);
-    lines(o.n ? approx(o) : "", nf.format(o.r) + " m climb");
+    lines(o.n ? approx(o) : "", t("climbLabel", { v: nf.format(o.r) }));
   } else {
     ic = svgEl("svg", { viewBox: "0 0 24 24", class: "ic" }); ic.append(svgEl("use", { href: "#i-tree" }));
-    off = 17; tx.textContent = o.n; lines("National park", nf.format(Math.round(o.ha / 100)) + " km²");
+    off = 17; tx.textContent = o.n; lines(t("park"), nf.format(Math.round(o.ha / 100)) + " km²");
   }
   tx.append(sub); tx.style.left = off + "px"; el.append(ic, tx);
   el.addEventListener("click", e => { if (!$("profile").hidden) return; e.stopPropagation(); isPeak ? flyPeak(o) : flyPark(o); });
   m = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([o.x, o.y]);
-  pins.push(m); m.rank = isPeak ? o.h + (o.n ? 5000 : 0) : 4500 + o.ha / 1000; m.on = false; m.off = off;
+  pins.add(m); m.rank = isPeak ? o.h + (o.n ? 5000 : 0) : 4500 + o.ha / 1000; m.on = false; m.off = off;
   marks.set(o, m);
   return m;
 }
@@ -447,16 +450,16 @@ function placeMarkers() {
   declutter();
 }
 /** Foothills, summit and the straight line between them, for the peak that was picked. */
-let foot = null, footOf = null, foot0 = -1;
+let foot = null, footOf = null;
 function drawClimb() {
   const p = S.peaks ? climb : null;
   if (p === footOf) return;
-  footOf = p; foot?.remove(); foot = null;
+  footOf = p; foot?.remove(); pins.delete(foot); foot = null;
   map.getSource("climb").setData(p ? { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[p.fx, p.fy], [p.x, p.y]] } } : { type: "FeatureCollection", features: [] });
   if (!p) return;
-  const e = el("div", "foot"), t = el("div", "tx", "Foothills"); t.append(el("span", "", nf.format(p.b) + " m")); e.append(el("div", "ic"), t);
+  const e = el("div", "foot"), tx = el("div", "tx", t("foothills")); tx.append(el("span", "", nf.format(p.b) + " m")); e.append(el("div", "ic"), tx);
   foot = new maplibregl.Marker({ element: e, anchor: "center" }).setLngLat([p.fx, p.fy]).addTo(map);
-  if (foot0 >= 0) pins[foot0] = foot; else foot0 = pins.push(foot) - 1;
+  pins.add(foot);
 }
 /** Hide labels that would overlap a more important one; the symbols always stay. */
 function declutter() {
@@ -496,9 +499,8 @@ function flyPeak(p) {
 function sideView(p) {
   climb = p; S.peaks = true; showClimb(p); refresh();
   if (on3d) set3d(false, 0, false);
-  const l = ["Foothills to " + (p.n || "the summit"), [p.fx, p.fy], [p.x, p.y]];
+  const l = [() => t("footTo", { name: p.n || t("theSummit") }), [p.fx, p.fy], [p.x, p.y], () => t(p.pub ? "sideInfo" : "sideInfo2", { km: nf1.format(p.fd), h: approx(p) })];
   profileMode(true, l);
-  $("pinfo").textContent = `${p.fd} km in a straight line, not a trail. The 1 km grid rounds off the top, so ${p.pub ? `it reads lower than ${approx(p)}` : "the real one is higher"}.`;
   if (narrow()) $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
   showLine(l, 10.4);
 }
@@ -506,20 +508,20 @@ function flyPark(k) { S.parks = true; showPark(k); refresh(); flyTo(k, Math.min(
 
 /* ---------- profile ---------- */
 
-let prof = null;
+let prof = null, facts = null;
 const dist = ([a, b], [c, d]) => new maplibregl.LngLat(a, b).distanceTo(new maplibregl.LngLat(c, d)) / 1000;
-function setProfile(title, a, b) {
+/** title and note are functions, so that both follow a change of language. */
+function setProfile(title, a, b, note) {
   line = [a, b];
   const N = 300, L = dist(a, b), pts = [];
   for (let i = 0; i <= N; i++) { const t = i / N, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; pts.push([t * L, sample(...p), p]); }
-  prof = { title, L, pts };
+  prof = { title, note, L, pts };
   const ok = pts.filter(p => p[1] !== null).map(p => p[1]);
-  $("ptitle").textContent = title;
-  $("pinfo").textContent = ok.length ? `${nf.format(Math.round(L))} km, from ${nf.format(Math.round(Math.min(...ok)))} to ${nf.format(Math.round(Math.max(...ok)))} m. Click two points on the map to draw your own.`
-    : "That line is outside the area covered. Click two points in Vietnam.";
+  $("ptitle").textContent = title();
+  $("pinfo").textContent = note ? note() : ok.length ? t("lineInfo", { km: nf.format(L), lo: nf.format(Math.min(...ok)), hi: nf.format(Math.max(...ok)) }) : t("lineOut");
   dots.forEach(d => d.remove()); dots = line.map(p => pin(p));
   map.getSource("line").setData({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: line } });
-  for (const c of $("ppresets").children) c.setAttribute("aria-pressed", c.textContent === title);
+  for (const c of $("ppresets").children) c.setAttribute("aria-pressed", LINES[c.dataset.i][0] === title);
   drawProfile();
 }
 function pin(p, cls = "") {
@@ -529,9 +531,9 @@ function pin(p, cls = "") {
 function drawProfile(hx = -1) {
   const el = $("pchart"), W = el.clientWidth, H = el.clientHeight;
   if (!prof || !W) return;
-  const l = 46, b = 22, t = 16, max = Math.max(10, ...prof.pts.map(p => p[1] ?? 0));
+  const l = 46, b = 22, top = 16, max = Math.max(10, ...prof.pts.map(p => p[1] ?? 0));
   const step = [5, 10, 20, 50, 100, 200, 500, 1000, 2000].find(s => max / s <= 3.2) || 2000, yMax = Math.max(max, step);
-  const X = k => l + k / prof.L * (W - l - 8), Y = e => H - b - Math.max(0, e) / yMax * (H - b - t);
+  const X = k => l + k / prof.L * (W - l - 8), Y = e => H - b - Math.max(0, e) / yMax * (H - b - top);
   el.replaceChildren();
   for (let e = 0; e <= yMax; e += step) {
     el.append(svgEl("line", { x1: l, x2: W - 8, y1: Y(e), y2: Y(e), style: "stroke:#ffffff40" }));
@@ -554,10 +556,10 @@ function drawProfile(hx = -1) {
     el.append(svgEl("text", { x: X(k), y: H - 3, "text-anchor": k ? "middle" : "start" }, k ? k : "0 km"));
   if (hx >= 0) {
     const i = Math.round(Math.min(1, Math.max(0, (hx - l) / (W - l - 8))) * 300), p = prof.pts[i], x = X(p[0]);
-    el.append(svgEl("line", { x1: x, x2: x, y1: t, y2: H - b, style: "stroke:#fff;stroke-width:2" }));
+    el.append(svgEl("line", { x1: x, x2: x, y1: top, y2: H - b, style: "stroke:#fff;stroke-width:2" }));
     if (p[1] !== null) el.append(svgEl("circle", { cx: x, cy: Y(p[1]), r: 6, style: "fill:var(--clay);stroke:#fff;stroke-width:2" }));
     el.append(svgEl("text", { x: x + (i > 150 ? -8 : 8), y: 12, class: "v", "text-anchor": i > 150 ? "end" : "start" },
-      p[1] === null ? "Not covered" : `${nf.format(Math.round(p[1]))} m at ${nf.format(Math.round(p[0]))} km`));
+      p[1] === null ? t("notCovered") : t("atKm", { v: nf.format(p[1]), km: nf.format(p[0]) })));
     hoverDot ??= pin(p[2], "hover"); hoverDot.setLngLat(p[2]);
   } else { hoverDot?.remove(); hoverDot = null; }
 }
@@ -568,7 +570,7 @@ function showLine([, a, b], maxZoom) {
 function profileMode(on, l) {
   document.body.classList.toggle("profiling", on);
   $("tprofile").setAttribute("aria-pressed", on); $("profile").hidden = !on; first = null;
-  if (on) { setProfile(...(l ?? (prof && line.length ? [prof.title, ...line] : LINES[0]))); return; }
+  if (on) { setProfile(...(l ?? (prof && line.length ? [prof.title, ...line, prof.note] : LINES[0]))); return; }
   dots.forEach(d => d.remove()); dots = []; hoverDot?.remove(); hoverDot = null;
   map.getSource("line").setData({ type: "FeatureCollection", features: [] });
 }
@@ -647,9 +649,9 @@ function makeMap(mask, islands, circles) {
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), "bottom-right");
   for (const [n, x, y, c = ""] of PLACES) {
-    const el = document.createElement("div"); el.className = "lab " + c; el.textContent = n;
+    const el = document.createElement("div"); el.className = "lab " + c; el.textContent = place(n); el.dataset.n = n;
     const left = c.includes("left");
-    pins.push(new maplibregl.Marker({ element: el, anchor: left ? "right" : "left", offset: [left ? 4 : -4, 0] }).setLngLat([x, y]).addTo(map));
+    pins.add(new maplibregl.Marker({ element: el, anchor: left ? "right" : "left", offset: [left ? 4 : -4, 0] }).setLngLat([x, y]).addTo(map));
   }
   for (const z of ZONES) {
     const el = document.createElement("div"); el.className = "lab sea"; el.append("Quần đảo " + z.n, document.createElement("br"), `(${z.of[34]})`);
@@ -666,8 +668,8 @@ function makeMap(mask, islands, circles) {
       const p = [e.lngLat.lng, e.lngLat.lat];
       if (!first) { first = p; dots.forEach(d => d.remove()); dots = [pin(p)];
         map.getSource("line").setData({ type: "FeatureCollection", features: [] });
-        $("ptitle").textContent = "Now click the end point"; $("pinfo").textContent = "The profile runs in a straight line between the two."; }
-      else { const a = first; first = null; setProfile("Your line", a, p); }
+        $("ptitle").textContent = t("clickEnd"); $("pinfo").textContent = t("clickNote"); }
+      else { const a = first; first = null; setProfile(() => t("yourLine"), a, p); }
       return;
     }
     const i = cell(e.lngLat.lng, e.lngLat.lat);
@@ -683,10 +685,10 @@ const zoneAt = pt => map.queryRenderedFeatures([[pt.x - 4, pt.y - 4], [pt.x + 4,
 function read({ lng, lat }, pt) {
   const i = cell(lng, lat), p = i < 0 ? 0 : G.prov[i], el = $("readout"), at = `${lat.toFixed(3)}°N ${lng.toFixed(3)}°E`;
   const zone = !p && pt && map.getLayer("isl-fill") && zoneAt(pt);
-  if (zone) { el.textContent = `${zone.zone} special zone: reefs and low islets, close to sea level`; return; }
-  if (!p) { el.textContent = `Outside Vietnam’s land area, ${at}`; return; }
+  if (zone) { el.textContent = t("zoneRead", { name: zone.zone }); return; }
+  if (!p) { el.textContent = t("outside", { at }); return; }
   const b = document.createElement("b"); b.textContent = nf.format(G.elev[i]) + " m";
-  el.replaceChildren(b, ` ${G.names[p - 1]}, ${at}`);
+  el.replaceChildren(b, ` ${place(G.names[p - 1])}, ${at}`);
 }
 function setExag(v) {
   $("exag").value = v; $("exagout").textContent = v + "×";
@@ -700,20 +702,43 @@ function set3d(on, height, move = true) {
 
 /* ---------- wiring ---------- */
 
+/** Buttons, ticks and links that are the same for every province. */
+function fillTexts() {
+  const chip = (key, d) => { const b = el("button", "", t(key)); b.type = "button"; Object.assign(b.dataset, d); return b; };
+  $("presets").replaceChildren(...PRESETS.map(([key, lo, hi]) => chip(key, { lo, hi })));
+  $("ppresets").replaceChildren(...LINE_KEYS.map((key, i) => chip(key, { i })));
+  $("ticks").replaceChildren(...[0, 50, 200, 500, 1000, 2000, 3000].map(e => { const s = el("span", e === 2000 ? "opt" : "", e ? nf.format(e) : "0 m"); s.style.left = toS(e) * 100 + "%"; return s; }));
+  $("files").replaceChildren(...FILES.map(([key, f]) => { const a = el("a", "", t(key)); a.href = REPO + f; return a; }));
+  if (facts) {
+    const other = facts.total - (facts.match ?? 0) - (facts.close ?? 0) - (facts.consistent ?? 0);
+    $("checks").textContent = t("checks", { total: facts.total, date: i18n.date(facts.checked_on), ok: facts.total - other, other });
+  }
+  const blank = P.peaks.filter(p => !p.n).length;
+  $("unnamed").textContent = blank ? t("unnamed", { n: blank }) : "";
+  if (useDetail) { const a = el("a", "", DETAIL.credit[0]); a.href = DETAIL.credit[1]; $("credits").append(t("closeUp"), a, "."); }
+}
+/** The language has changed: write everything again and keep the place that is open. */
+function relabel() {
+  const open = $("parks").querySelector("[aria-pressed=true]")?.park;
+  nf = i18n.number(); nf1 = i18n.number(1);
+  fillTexts(); fillPicker();
+  for (const m of [...marks.values(), foot]) { m?.remove(); pins.delete(m); }
+  marks.clear(); foot = footOf = null;
+  for (const e of document.querySelectorAll(".lab[data-n]")) e.textContent = place(e.dataset.n);
+  drawRings(); drawPlaces(); if (open) showPark(open);
+  if (!$("profile").hidden && line.length && !first) setProfile(prof.title, ...line, prof.note);
+  refresh();
+}
 function wire() {
-  const chip = (t, d = {}) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; Object.assign(b.dataset, d); return b; };
-  $("presets").append(...PRESETS.map(([t, lo, hi]) => chip(t, { lo, hi })));
+  fillTexts();
   $("presets").onclick = e => { const b = e.target.closest("button"); if (b) setRange(+b.dataset.lo, +b.dataset.hi); };
-  $("ppresets").append(...LINES.map(l => chip(l[0])));
   $("ppresets").onclick = e => {
-    const l = LINES.find(l => l[0] === e.target.textContent);
+    const l = LINES[e.target.dataset.i];
     if (!l) return;
     first = null; setProfile(...l);
     showLine(l, 9);
   };
-  for (const e of [0, 50, 200, 500, 1000, 2000, 3000]) {
-    const s = document.createElement("span"); s.style.left = toS(e) * 100 + "%"; if (e === 2000) s.className = "opt"; s.textContent = e ? nf.format(e) : "0 m"; $("ticks").append(s);
-  }
+  i18n.onchange = relabel;
   $("lo").oninput = e => { const v = snap(toE(e.target.value / 1000)); setRange(Math.min(v, S.hi - 1), S.hi); };
   $("hi").oninput = e => { const v = snap(toE(e.target.value / 1000)); setRange(S.lo, Math.max(v, S.lo + 1)); };
   const typed = () => { const a = Math.round(+$("nlo").value || 0), b = Math.round(+$("nhi").value || TOP); if (b > a) setRange(a, b); };
@@ -730,7 +755,6 @@ function wire() {
   $("exag").oninput = e => setExag(e.target.value);
   $("a34").onclick = () => setAdm(34); $("a63").onclick = () => setAdm(63);
   $("pick").onchange = e => { const v = e.target.value; if (v[0] === "z") openZone(ZONES[v[1]]); else if (+v !== S.prov) select(+v || S.prov); };
-  $("files").append(...FILES.map(([t, f]) => { const a = document.createElement("a"); a.textContent = t; a.href = REPO + f; return a; }));
   $("tpeaks").onclick = () => { S.peaks = !S.peaks; refresh(); };
   $("tparks").onclick = () => { S.parks = !S.parks; refresh(); };
   $("tprofile").onclick = () => profileMode($("profile").hidden);
@@ -761,29 +785,20 @@ async function start(saved = {}) {
   try {
     let now, before, mask, islands, circles;
     [G, P, now, before, mask, islands, circles, useDetail] = await Promise.all([loadGrid(), ...["places.json", "provinces.geojson", "provinces63.geojson", "mask.geojson", "islands.geojson", "parks.geojson"].map(f => json("data/" + f)), probeDetail(), pack("4-6")]);
-    json("data/fact_check_summary.json").then(c => {
-      const other = c.total - (c.match ?? 0) - (c.close ?? 0) - (c.consistent ?? 0);
-      $("checks").textContent = `${c.total} facts were checked against a second source or method, last on ${new Date(c.checked_on + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. ${c.total - other} agree; the other ${other} are listed with the reason or the conflicting figure.`;
-    }).catch(() => {});
-    const blank = P.peaks.filter(p => !p.n).length;
-    if (blank) $("unnamed").textContent = `${blank} peaks still have no name here. If you know one, pick it in the peaks chart and choose “suggest a name”.`;
     shapes = { 34: now, 63: before };
     sets = { 34: buildHistograms(34), 63: buildHistograms(63) };
     useSet(S.adm === 63 ? 63 : 34); fillPicker();
+    facts = await json("data/fact_check_summary.json").catch(() => null);
     const fromHash = wire();
     paint();
-    if (useDetail) {
-      const a = document.createElement("a"); [a.textContent, a.href] = DETAIL.credit;
-      $("credits").append(" Close-up terrain: ", a, ".");
-    }
     await makeMap(mask, islands, circles);
     paint(); fromHash();
     $("loading").remove();
     globalThis.__map = map;
   } catch (e) {
     console.error(e);
-    $("loading").textContent = /webgl/i.test(String(e?.message ?? e)) ? "This map needs WebGL, which this browser has turned off. The figures beside it still work."
-      : "The map could not be loaded. Reload the page to try again.";
+    const key = /webgl/i.test(String(e?.message ?? e)) ? "noGl" : "failed";
+    $("loading").dataset.t = key; $("loading").textContent = t(key);
   }
 }
 globalThis.claude?.hot?.snapshot?.(() => ({ ...S }));

@@ -724,7 +724,7 @@
   {
    "name": "voice-texts",
    "path": "csv/voice_texts.csv",
-   "description": "Vietnamese text for a voice recording of each named peak and park",
+   "description": "Text for a voice recording of each named peak and park, in Vietnamese and English",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
@@ -743,7 +743,7 @@
      {
       "name": "language",
       "type": "string",
-      "description": "Language of the text"
+      "description": "vi for Vietnamese, en for English"
      },
      {
       "name": "text",

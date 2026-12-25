@@ -39,7 +39,7 @@ FIELDS = {
     "other_names": "Other names, separated by semicolons", "landform": "high mountain above 2,000 m, medium from 1,000 m, low below; hill if the climb is under 200 m", "natural_belt": "Natural belt at the height of the summit, by the school geography classes; not a survey of what grows there",
     "summit_place": "Commune and province at the summit", "trail_start": "Where the usual hiking trail starts", "trail_start_m": "Height of that place", "contributor": "Person who added or corrected the entry",
     "place_id": "peak_id or park_id", "terrain": "Rock, shape and slopes, in English", "vegetation": "What grows there, in English", "terrain_vi": "The same in Vietnamese", "vegetation_vi": "The same in Vietnamese",
-    "language": "Language of the text", "text": "What the voice says", "status": "ready, not recorded, or out of date because the text has changed", "audio_file": "MP3 file, next to the web page", "seconds": "Length of the recording", "voice": "VieNeu-TTS voice used",
+    "language": "vi for Vietnamese, en for English", "text": "What the voice says", "status": "ready, not recorded, or out of date because the text has changed", "audio_file": "MP3 file, next to the web page", "seconds": "Length of the recording", "voice": "VieNeu-TTS voice used",
     "commune_code": "Official commune code of the General Statistics Office, as text with leading zeros; also the cell value in commune_code_30arcsec.tif", "province_name": "Name of today's province", "longitude": "WGS84 degrees east", "latitude": "WGS84 degrees north",
     "provinces_2025": "Today's provinces the feature lies in or touches", "provinces_pre2025": "Former provinces the feature lies in or touches", "source_url": "Where the height or area comes from", "note": "Anything a user should know",
     "park_id": "Permanent number of the park, N001 and up", "year_founded": "Year it became a national park", "area_ha": "Official area in hectares", "area_km2": "Area in km2",
@@ -56,7 +56,7 @@ for lo, hi in BANDS:
 TABLES = {
     "provinces_2025": "The 34 provinces and cities since 1 July 2025, with elevation statistics", "provinces_pre2025": "The 63 provinces and cities before the merger, with elevation statistics",
     "province_changes": "Which former province went into which new one", "special_zones": "Outlines of Hoàng Sa and Trường Sa", "peaks": "Summits with height, foothills and climb", "national_parks": "National parks, as centre points",
-    "descriptions": "Terrain and vegetation of peaks and parks, in English and Vietnamese", "voice_texts": "Vietnamese text for a voice recording of each named peak and park", "communes": "Today's 3,321 communes, wards and special zones, to go with the commune grid",
+    "descriptions": "Terrain and vegetation of peaks and parks, in English and Vietnamese", "voice_texts": "Text for a voice recording of each named peak and park, in Vietnamese and English", "communes": "Today's 3,321 communes, wards and special zones, to go with the commune grid",
     "elevation_bands": "Land area in 8 elevation bands, for the country and every province", "elevation_histogram": "Land area in 10 m steps, for the country and every province",
     "fact_checks": "Every published figure used, next to a second source", "copernicus_comparison": "SRTM30 against a second satellite", "sources": "Sources and licences", "data_dictionary": "Meaning of every column",
 }

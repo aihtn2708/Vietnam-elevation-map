@@ -26,7 +26,7 @@ These files are made by `pipeline/update.py`. To correct something, edit the fil
 | `peaks` | Summits with height, position, foothills, climb, landform and natural belt. Where `is_named` is false, the peak still needs a name |
 | `national_parks` | Year, area and approximate centre |
 | `descriptions` | Terrain and vegetation of peaks and parks, in English and Vietnamese |
-| `voice_texts` | Vietnamese text for a recording of each named peak and park |
+| `voice_texts` | Text for a recording of each named peak and park, in Vietnamese and English |
 | `elevation_bands` | Land area in 8 bands, for the country and each province |
 | `elevation_histogram` | Land area in 10 m steps, for the country and each province |
 | `fact_checks` | Every published figure used here, next to a second source |

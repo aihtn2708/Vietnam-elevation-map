@@ -47,10 +47,11 @@ national_parks.csv,auto_provinces_2025,script,,list,,,Ninh Bình; Thanh Hóa; Ph
 national_parks.csv,auto_map_link,script,,link,,,https://…,The centre on OpenTopoMap,Vị trí tâm trên OpenTopoMap
 descriptions.csv,place_id,you,yes,id,,,P001,peak_id or park_id of the place. One row per place,Mã đỉnh núi hoặc vườn quốc gia. Mỗi nơi một dòng
 descriptions.csv,terrain,you,no,text,,,A granite massif with steep ridges.,"Rock, shape and slopes, in English. One or two sentences","Địa hình, viết bằng tiếng Anh"
-descriptions.csv,vegetation,you,no,text,,,Bamboo grassland and dwarf rhododendron near the top.,"What grows there, in English. One or two sentences","Thực vật, viết bằng tiếng Anh"
+descriptions.csv,vegetation,you,no,text,,,Bamboo grassland and dwarf rhododendron near the top.,"What grows there, in English. One or two sentences. If it is empty, the script writes what to expect at that height","Thực vật, viết bằng tiếng Anh"
 descriptions.csv,terrain_vi,you,if terrain,text,,,"Khối núi đá hoa cương, sườn dốc.",The same in Vietnamese. The voice reads this,"Địa hình, viết bằng tiếng Việt. Giọng đọc dùng câu này"
 descriptions.csv,vegetation_vi,you,if vegetation,text,,,Gần đỉnh có trúc thấp và đỗ quyên.,The same in Vietnamese. The voice reads this,"Thực vật, viết bằng tiếng Việt. Giọng đọc dùng câu này"
-descriptions.csv,voice_text_vi,you,no,text,,,,"Full text for the voice, only if you want to replace the one the script writes","Toàn bộ lời đọc, chỉ điền khi muốn thay lời do chương trình viết"
+descriptions.csv,voice_text_vi,you,no,text,,,,"Full Vietnamese text for the voice, only if you want to replace the one the script writes","Toàn bộ lời đọc tiếng Việt, chỉ điền khi muốn thay lời do chương trình viết"
+descriptions.csv,voice_text_en,you,no,text,,,,"The same for the English voice","Tương tự cho giọng đọc tiếng Anh"
 descriptions.csv,source_link,you,yes,links,,,https://…,Where the description comes from. Separate several links with semicolons,Nguồn của phần mô tả
 descriptions.csv,checked_on,you,yes,date,,,2026-12-25,"Day the link was last opened, as year-month-day",Ngày kiểm tra nguồn
 descriptions.csv,contributor,you,no,text,,,,Person to thank. It appears on the public map,"Người đóng góp, hiện công khai trên bản đồ"

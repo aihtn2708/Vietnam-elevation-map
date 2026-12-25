@@ -1,26 +1,56 @@
 {
- "N001": {
-  "text": "7f51a277c8da",
-  "seconds": 17,
-  "voice": "Thanh Bình",
-  "language": "vi"
+ "en": {
+  "P001": {
+   "text": "3dd55a8b064a",
+   "seconds": 39,
+   "voice": "Adam"
+  },
+  "P002": {
+   "text": "01d6eac4f510",
+   "seconds": 32,
+   "voice": "Adam"
+  },
+  "P003": {
+   "text": "8f4931ded8b1",
+   "seconds": 31,
+   "voice": "Adam"
+  }
  },
- "N037": {
-  "text": "76f928dc0540",
-  "seconds": 15,
-  "voice": "Thanh Bình",
-  "language": "vi"
- },
- "P001": {
-  "text": "9aa707d81f88",
-  "seconds": 28,
-  "voice": "Thanh Bình",
-  "language": "vi"
- },
- "P130": {
-  "text": "e9912ac1bdc7",
-  "seconds": 14,
-  "voice": "Thanh Bình",
-  "language": "vi"
+ "vi": {
+  "N001": {
+   "text": "7f51a277c8da",
+   "seconds": 17,
+   "voice": "Thanh Bình"
+  },
+  "N037": {
+   "text": "76f928dc0540",
+   "seconds": 15,
+   "voice": "Thanh Bình"
+  },
+  "P001": {
+   "text": "c45bf6d24be8",
+   "seconds": 30,
+   "voice": "Thanh Bình"
+  },
+  "P002": {
+   "text": "c3ed5b069b9a",
+   "seconds": 23,
+   "voice": "Thanh Bình"
+  },
+  "P003": {
+   "text": "5cfa8feb220c",
+   "seconds": 23,
+   "voice": "Thanh Bình"
+  },
+  "P004": {
+   "text": "a83f495ab9ca",
+   "seconds": 24,
+   "voice": "Thanh Bình"
+  },
+  "P130": {
+   "text": "e9912ac1bdc7",
+   "seconds": 14,
+   "voice": "Thanh Bình"
+  }
  }
 }

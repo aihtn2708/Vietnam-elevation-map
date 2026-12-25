@@ -103,10 +103,11 @@ Filled in by the script. Anything typed here is replaced:
 |---|---|---|---|---|
 | `place_id` | yes | id | P001 | peak_id or park_id of the place. One row per place<br>*Mã đỉnh núi hoặc vườn quốc gia. Mỗi nơi một dòng* |
 | `terrain` | no | text | A granite massif with steep ridges. | Rock, shape and slopes, in English. One or two sentences<br>*Địa hình, viết bằng tiếng Anh* |
-| `vegetation` | no | text | Bamboo grassland and dwarf rhododendron near the top. | What grows there, in English. One or two sentences<br>*Thực vật, viết bằng tiếng Anh* |
+| `vegetation` | no | text | Bamboo grassland and dwarf rhododendron near the top. | What grows there, in English. One or two sentences. If it is empty, the script writes what to expect at that height<br>*Thực vật, viết bằng tiếng Anh* |
 | `terrain_vi` | if there is a terrain | text | Khối núi đá hoa cương, sườn dốc. | The same in Vietnamese. The voice reads this<br>*Địa hình, viết bằng tiếng Việt. Giọng đọc dùng câu này* |
 | `vegetation_vi` | if there is a vegetation | text | Gần đỉnh có trúc thấp và đỗ quyên. | The same in Vietnamese. The voice reads this<br>*Thực vật, viết bằng tiếng Việt. Giọng đọc dùng câu này* |
-| `voice_text_vi` | no | text |  | Full text for the voice, only if you want to replace the one the script writes<br>*Toàn bộ lời đọc, chỉ điền khi muốn thay lời do chương trình viết* |
+| `voice_text_vi` | no | text |  | Full Vietnamese text for the voice, only if you want to replace the one the script writes<br>*Toàn bộ lời đọc tiếng Việt, chỉ điền khi muốn thay lời do chương trình viết* |
+| `voice_text_en` | no | text |  | The same for the English voice<br>*Tương tự cho giọng đọc tiếng Anh* |
 | `source_link` | yes | links | https://… | Where the description comes from. Separate several links with semicolons<br>*Nguồn của phần mô tả* |
 | `checked_on` | yes | date | 2026-12-25 | Day the link was last opened, as year-month-day<br>*Ngày kiểm tra nguồn* |
 | `contributor` | no | text |  | Person to thank. It appears on the public map<br>*Người đóng góp, hiện công khai trên bản đồ* |

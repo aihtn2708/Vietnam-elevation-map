@@ -26,8 +26,19 @@ AUDIO = ROOT / "web" / "audio"
 FILES = {"peaks.csv": "peak_id", "national_parks.csv": "park_id", "descriptions.csv": "place_id", "second_sources.csv": "place_id"}
 WAYS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
 LANDFORMS = {"high mountain": "núi cao", "medium mountain": "núi trung bình", "low mountain": "núi thấp", "hill": "đồi"}
-BELTS = {"tropical lowland": "đai nhiệt đới gió mùa", "subtropical mountain": "đai cận nhiệt đới gió mùa trên núi", "temperate mountain": "đai ôn đới gió mùa trên núi"}
 KINDS_VI = {"commune": "xã", "ward": "phường", "special zone": "đặc khu"}
+LANGUAGES = ("vi", "en")
+STARTS = set("""Flat Green A An The At It Its On One Most Mostly Low High Steep Rugged Mountainous Medium-high Forest Evergreen Mountain Lowland Limestone Tidal Hilly Pine Dry Thorny Large Dense Some Mixed
+Part Very Mangrove Melaleuca Half-evergreen Above Below Natural Subtropical Mountains
+Đây Ở Trên Dưới Từ Vùng Phần Rừng Dãy Những Khối Đỉnh Ngọn Núi Nằm Thuộc Điểm Mũi Phía Một Chủ Sườn Bãi Quần Hòn Bán Địa Đồng Còn Tên Cả Khu""".split())
+# Sentences for places nobody has described yet, worked out from the elevation grid and the height.
+SETTINGS = {"alone": ("that stands alone above low ground", "đứng riêng trên vùng đất thấp"),
+            "above": ("that rises above lower hills and valleys", "nổi lên trên vùng đồi và thung lũng thấp hơn"),
+            "range": ("in the middle of a wide mountain area", "nằm giữa một vùng núi rộng lớn")}
+COVER = [(2600, "At this height, temperate plants such as rhododendron, fir and hemlock can be expected.", "Ở độ cao này thường gặp các loài cây ôn đới như đỗ quyên, lãnh sam và thiết sam."),
+         (1650, "At this height, natural forest grows low, with few species, and temperate trees begin to appear.", "Ở độ cao này, rừng tự nhiên thấp và ít loài, bắt đầu xuất hiện các loài cây ôn đới."),
+         (None, "At this height, the natural cover is subtropical forest of broadleaf trees and conifers.", "Ở độ cao này, thảm thực vật tự nhiên là rừng cận nhiệt đới lá rộng và lá kim."),
+         (0, "At this height, the natural cover is tropical forest, either evergreen or half-evergreen.", "Ở độ cao này, thảm thực vật tự nhiên là rừng nhiệt đới thường xanh hoặc nửa rụng lá.")]
 
 
 # ---------------------------------------------------------------- reading and checking
@@ -266,6 +277,12 @@ class Ground:
         way = math.degrees(math.atan2((x - lo) * math.cos(math.radians(la)), y - la)) % 360
         return {"height": max(0, int(e)), "y": round(y, 4), "x": round(x, 4), "km": round(d, 1), "way": WAYS[round(way / 45) % 8], "place": self.place(i, j)}
 
+    def setting(self, la, lo, foot, climb):
+        """Does the mountain stand alone, above lower hills, or among other mountains? By the middle height of the land within 10 km."""
+        around = [self.elev[i, j] for i, j in self.near(la, lo, 13) if self.prov[i, j] and km(la, lo, NORTH - (i + .5) / CPD, WEST + (j + .5) / CPD) <= 10]
+        share = (float(np.median(around)) - foot) / max(climb, 1)
+        return "alone" if share < .1 else "above" if share < .33 else "range"
+
     def touching(self, adm, la, lo, tol):
         pt = shapely.Point(lo, la)
         return [i + 1 for i, g in enumerate(self.shapes[adm]) if g.distance(pt) <= tol]
@@ -280,6 +297,12 @@ def belt(height, la):
     """Natural belts of the grade 12 geography book. The tropical belt ends at 600-700 m in the north
     and 900-1,000 m in the south, here taken as 650 and 950 m, with Bạch Mã (16.2 N) as the divide."""
     return "temperate mountain" if height >= 2600 else "subtropical mountain" if height >= (650 if la >= 16.2 else 950) else "tropical lowland"
+
+
+def expected_cover(height, la):
+    """What the grade 12 geography book expects to grow at this height. Its belts change at the limits used in belt()."""
+    low = 650 if la >= 16.2 else 950
+    return next((en, vi) for limit, en, vi in COVER if height >= (low if limit is None else limit))
 
 
 def map_link(r, zoom):
@@ -322,7 +345,7 @@ def work_out(tables, ground, bad):
                  auto_foothill_latitude=foot["y"], auto_foothill_longitude=foot["x"], auto_foothill_distance_km=foot["km"], auto_foothill_direction=foot["way"],
                  auto_summit_place=place_name(top) if top else "", auto_provinces_2025="; ".join(NAMES34[q - 1] for q in p34),
                  auto_provinces_pre2025="; ".join(ground.names63[q - 1] for q in p63),
-                 auto_landform=landform(h, climb), auto_natural_belt=belt(h, la), auto_map_link=map_link(r, 14), _foot=foot, _top=top, _p63=p63)
+                 auto_landform=landform(h, climb), auto_natural_belt=belt(h, la), auto_map_link=map_link(r, 14), _foot=foot, _top=top, _p63=p63, _setting=ground.setting(la, lo, foot["height"], climb))
     for r in tables["national_parks.csv"]:
         names = r["provinces_pre2025"].split("; ")
         wrong = [n for n in names if n not in ground.names63]
@@ -344,44 +367,74 @@ def work_out(tables, ground, bad):
             seen[k] = r[FILES[name]]
 
 
-# ---------------------------------------------------------------- text for the voice
+# ---------------------------------------------------------------- texts for the page and the voice
 
-def metres(n):
-    return f"{int(n):,}".replace(",", ".") + " mét"
+def about_place(r, d):
+    """Terrain and vegetation as (English, Vietnamese), and whether the vegetation is only what to expect at that height."""
+    terrain, cover = (d.get("terrain"), d.get("terrain_vi")), (d.get("vegetation"), d.get("vegetation_vi"))
+    guess = False
+    if "peak_id" in r:
+        if not any(terrain):
+            form, (en, vi) = r["auto_landform"], SETTINGS[r["_setting"]]
+            slope = max(1, round(r["auto_climb_m"] / r["_foot"]["km"] / 10))
+            terrain = (f"A {form} {en}. From the foothills to the top, the average slope is about {slope}%.",
+                       f"Đây là {LANDFORMS[form]}, {vi}. Từ chân núi lên đỉnh, độ dốc trung bình khoảng {slope}%.")
+        if not any(cover):
+            cover, guess = expected_cover(r["auto_height_m"], float(r["latitude"])), True
+    both = lambda t: (t[0] or t[1] or "", t[1] or t[0] or "")
+    return both(terrain), both(cover), guess
 
 
-def province_vi(q):
-    n = NAMES34[q - 1]
-    return "Thành phố Hồ Chí Minh" if n.startswith("Hồ Chí Minh") else ("thành phố " if CITIES34[q - 1] else "tỉnh ") + n
+def metres(n, lang):
+    return f"{int(n):,} metres" if lang == "en" else f"{int(n):,}".replace(",", ".") + " mét"
 
 
-def commune_vi(c):
-    return f"{KINDS_VI[c['type']]} {c['name_vi']}, {province_vi(int(c['province_id']))}"
+def listed(items, lang):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + (" and " if lang == "en" else " và ") + items[-1]
 
 
-def listed(items):
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " và " + items[-1]
+def provinces(ids, lang):
+    names = [NAMES34[q - 1] for q in ids]
+    if lang == "vi":
+        return listed(["Thành phố Hồ Chí Minh" if n.startswith("Hồ Chí Minh") else ("thành phố " if CITIES34[q - 1] else "tỉnh ") + n for q, n in zip(ids, names)], lang)
+    if all(not CITIES34[q - 1] for q in ids):
+        return listed(names, lang) + (" province" if len(ids) == 1 else " provinces")
+    return listed([n if n.endswith("City") else n + (" city" if CITIES34[q - 1] else " province") for q, n in zip(ids, names)], lang)
 
 
-def voice_text(r, d):
-    """What the voice says in Vietnamese: start, gain and summit, then terrain and vegetation."""
-    if d.get("voice_text_vi"):
-        return d["voice_text_vi"]
-    name = re.sub(r"\s*\((.+?)\)", r" ở \1", r["name"]).replace("–", " ")
+def voice_text(r, d, lang):
+    """What the voice says: where the climb starts, how much it gains, the summit, then terrain and vegetation."""
+    if d.get(f"voice_text_{lang}"):
+        return d[f"voice_text_{lang}"]
+    en, k = lang == "en", 0 if lang == "en" else 1
+    name = re.sub(r"\s*\((.+?)\)", r" on \1" if en else r" ở \1", r["name"]).replace("–", " ")
+    terrain, cover, _ = about_place(r, d)
+    lead = (("The terrain: ", "The vegetation: "), ("Về địa hình: ", "Về thảm thực vật: "))[k]
+    # In the middle of a sentence the text starts with a small letter, unless it starts with a name.
+    small = lambda s: s[0].lower() + s[1:] if s.split(" ")[0].rstrip(",") in STARTS else s
+    tail = [w + small(t[k]) for w, t in zip(lead, (terrain, cover)) if t[k]]
     if "park_id" in r:
-        size = f"{round(int(r['area_ha']) / 100):,}".replace(",", ".")
-        said = [f"Vườn quốc gia {name} được thành lập năm {r['year_founded']}, rộng khoảng {size} ki-lô-mét vuông, nằm ở {listed([province_vi(q) for q in r['_p34']])}."]
-        return " ".join(said + [d[k] for k in ("terrain_vi", "vegetation_vi") if d.get(k)])
-    foot, h, start = r["_foot"], r["auto_height_m"], "" if re.match("(Núi|Hòn|Đỉnh|Đồi) ", name) else "Đỉnh "
-    about = "" if r["published_height_m"] else "khoảng "
-    said = [f"{start}{name} cao {about}{metres(h)}, nằm ở {listed([province_vi(NAMES34.index(n) + 1) for n in r['auto_provinces_2025'].split('; ')])}.",
-            f"Chân núi ở {commune_vi(foot['place'])}, " + (f"cao khoảng {metres(foot['height'])}." if foot["height"] > 5 else "gần như ngang mực nước biển."),
-            f"Từ chân núi lên đỉnh, độ cao tăng khoảng {metres(r['auto_climb_m'])}."]
-    if r["trail_start"]:
-        said.append(f"Đường leo thông thường bắt đầu từ {r['trail_start']}, ở độ cao khoảng {metres(r['trail_start_m'])}.")
-    said.append(d.get("terrain_vi") or f"Đây là {LANDFORMS[r['auto_landform']]}.")
-    said.append(d.get("vegetation_vi") or f"Xét theo độ cao, đỉnh núi thuộc {BELTS[r['auto_natural_belt']]}.")
-    return " ".join(said)
+        size = round(int(r["area_ha"]) / 100)
+        size = f"{size:,}" if en else f"{size:,}".replace(",", ".")
+        return " ".join([f"{name} National Park was founded in {r['year_founded']}. It covers about {size} square kilometres in {provinces(r['_p34'], lang)}." if en else
+                         f"Vườn quốc gia {name} được thành lập năm {r['year_founded']}, rộng khoảng {size} ki-lô-mét vuông, nằm ở {provinces(r['_p34'], lang)}."] + tail)
+    foot, h, exact = r["_foot"], r["auto_height_m"], bool(r["published_height_m"])
+    ids, c = [NAMES34.index(n) + 1 for n in r["auto_provinces_2025"].split("; ")], foot["place"]
+    q, sea = [int(c["province_id"])], foot["height"] <= 5
+    if en:
+        said = [f"{name} is {'' if exact else 'about '}{metres(h, lang)} high. It stands in {provinces(ids, lang)}.",
+                f"The foothills are in {c['name_vi']} {c['type']}, {provinces(q, lang)}, " + ("almost at sea level." if sea else f"at about {metres(foot['height'], lang)}."),
+                f"From there to the top, the mountain climbs about {metres(r['auto_climb_m'], lang)}."]
+        if r["trail_start"]:
+            said.append(f"The usual trail starts at {r['trail_start']}, at about {metres(r['trail_start_m'], lang)}.")
+    else:
+        start = "" if re.match("(Núi|Hòn|Đỉnh|Đồi) ", name) else "Đỉnh "
+        said = [f"{start}{name} cao {'' if exact else 'khoảng '}{metres(h, lang)}, nằm ở {provinces(ids, lang)}.",
+                f"Chân núi ở {KINDS_VI[c['type']]} {c['name_vi']}, {provinces(q, lang)}, " + ("gần như ngang mực nước biển." if sea else f"cao khoảng {metres(foot['height'], lang)}."),
+                f"Từ chân núi lên đỉnh, độ cao tăng khoảng {metres(r['auto_climb_m'], lang)}."]
+        if r["trail_start"]:
+            said.append(f"Đường leo thông thường bắt đầu từ {r['trail_start']}, ở độ cao khoảng {metres(r['trail_start_m'], lang)}.")
+    return " ".join(said + tail)
 
 
 def text_key(text):
@@ -389,6 +442,7 @@ def text_key(text):
 
 
 def voice_table(tables):
+    """Every named place in both languages: the text, and whether its recording is there and up to date."""
     made = json.loads((AUDIO / "index.json").read_text("utf8")) if (AUDIO / "index.json").exists() else {}
     about = {d["place_id"]: d for d in tables["descriptions.csv"]}
     rows = []
@@ -396,10 +450,13 @@ def voice_table(tables):
         for r in tables[name]:
             if not r["name"] or r["show"] != "yes":
                 continue                                # an unnamed peak gets its text once it has a name
-            text, a = voice_text(r, about.get(r[key], {})), made.get(r[key])
-            state = "not recorded" if not a or not (AUDIO / f"{r[key]}.mp3").exists() else "ready" if a["text"] == text_key(text) else "out of date"
-            rows.append({"place_id": r[key], "name": r["name"], "language": "vi", "text": text, "text_key": text_key(text), "status": state,
-                         "audio_file": f"audio/{r[key]}.mp3" if state == "ready" else "", "seconds": a["seconds"] if state == "ready" else "", "voice": a["voice"] if state == "ready" else ""})
+            for lang in LANGUAGES:
+                i, text = r[key], voice_text(r, about.get(r[key], {}), lang)
+                a, file = made.get(lang, {}).get(i), f"audio/{lang}/{i}.mp3"
+                state = "not recorded" if not a or not (ROOT / "web" / file).exists() else "ready" if a["text"] == text_key(text) else "out of date"
+                ok = state == "ready"
+                rows.append({"place_id": i, "name": r["name"], "language": lang, "text": text, "text_key": text_key(text), "status": state,
+                             "audio_file": file if ok else "", "seconds": a["seconds"] if ok else "", "voice": a["voice"] if ok else ""})
     return pd.DataFrame(rows)
 
 
@@ -446,13 +503,16 @@ def write_source_files(rules, tables):
 
 def write_web(tables, voices):
     about = {d["place_id"]: d for d in tables["descriptions.csv"]}
-    sound = {v.place_id: v.seconds for v in voices.itertuples() if v.status == "ready"}
+    sound = {}
+    for v in voices.itertuples():
+        if v.status == "ready":
+            sound.setdefault(v.place_id, {})[v.language] = v.seconds
     code = {n: i + 1 for i, n in enumerate(NAMES34)}
 
-    def extra(r, i, src):
+    def extra(r, i):
         d = about.get(i, {})
-        e = {"o": r["other_names"], "t": d.get("terrain") or d.get("terrain_vi"), "v": d.get("vegetation") or d.get("vegetation_vi"),
-             "src": d.get("source_link", "").split("; ")[0], "by": "; ".join(dict.fromkeys(x for x in (r["contributor"], d.get("contributor")) if x)), "au": sound.get(i), "u": src}
+        terrain, cover, guess = about_place(r, d)
+        e = {"o": r["other_names"], "t": dict(zip(("en", "vi"), terrain)), "v": dict(zip(("en", "vi"), cover)), "ve": int(guess), "src": d.get("source_link", "").split("; ") if d.get("source_link") else None, "by": "; ".join(dict.fromkeys(x for x in (r["contributor"], d.get("contributor")) if x)), "au": sound.get(i)}
         return {k: v for k, v in e.items() if v}
     peaks, parks, circles = [], [], []
     for r in tables["peaks.csv"]:
@@ -460,16 +520,16 @@ def write_web(tables, voices):
             continue
         f = r["_foot"]
         peaks.append({"id": r["peak_id"], "n": r["name"], "h": r["auto_height_m"], "pub": bool(r["published_height_m"]), "g": r["auto_grid_height_m"], "r": r["auto_climb_m"],
-                      "b": f["height"], "fx": f["x"], "fy": f["y"], "fd": f["km"], "fw": f["way"], "fc": f"{f['place']['name_vi']} {f['place']['type']}", "fp": int(f["place"]["province_id"]),
+                      "b": f["height"], "fx": f["x"], "fy": f["y"], "fd": f["km"], "fw": f["way"], "fc": [f["place"]["name_vi"], f["place"]["type"]], "fp": int(f["place"]["province_id"]),
                       "x": float(r["longitude"]), "y": float(r["latitude"]), "p34": [code[n] for n in r["auto_provinces_2025"].split("; ")], "p63": r["_p63"],
-                      "c": f"{r['_top']['name_vi']} {r['_top']['type']}" if r["_top"] else "", "lf": r["auto_landform"], "nb": r["auto_natural_belt"],
-                      **({"trail": [r["trail_start"], int(r["trail_start_m"])]} if r["trail_start"] else {}), **extra(r, r["peak_id"], r["height_link"] or r["name_link"])})
+                      "c": [r["_top"]["name_vi"], r["_top"]["type"]] if r["_top"] else None,
+                      **({"trail": [r["trail_start"], int(r["trail_start_m"])]} if r["trail_start"] else {}), **extra(r, r["peak_id"])})
     peaks.sort(key=lambda p: -p["h"])
     for r in tables["national_parks.csv"]:
         if r["show"] != "yes":
             continue
         ha, la, lo = int(r["area_ha"]), float(r["latitude"]), float(r["longitude"])
-        parks.append({"id": r["park_id"], "n": r["name"], "year": int(r["year_founded"]), "ha": ha, "x": lo, "y": la, "p34": r["_p34"], "p63": r["_p63"], **extra(r, r["park_id"], r["source_link"])})
+        parks.append({"id": r["park_id"], "n": r["name"], "year": int(r["year_founded"]), "ha": ha, "x": lo, "y": la, "p34": r["_p34"], "p63": r["_p63"], **extra(r, r["park_id"])})
         rad = math.sqrt(ha / 100 / math.pi) / 111.2
         ring = [[round(lo + rad * math.cos(t) / math.cos(math.radians(la)), 4), round(la + rad * math.sin(t), 4)] for t in np.linspace(0, 2 * math.pi, 65)]
         circles.append({"type": "Feature", "properties": {"n": r["name"], "i": len(parks) - 1}, "geometry": {"type": "Polygon", "coordinates": [ring]}})
@@ -554,8 +614,8 @@ def main(argv):
         return 1
     unnamed = sum(not r["name"] for r in tables["peaks.csv"])
     voices = voice_table(tables)
-    print(f"{len(tables['peaks.csv'])} peaks ({unnamed} without a name), {len(tables['national_parks.csv'])} parks, {len(tables['descriptions.csv'])} descriptions, "
-          + ", ".join(f"{n} voice files {k}" for k, n in voices.status.value_counts().items()))
+    print(f"{len(tables['peaks.csv'])} peaks ({unnamed} without a name), {len(tables['national_parks.csv'])} parks, {len(tables['descriptions.csv'])} descriptions\nRecordings: "
+          + ", ".join(f"{n} {k}" for k, n in voices.status.value_counts().items()))
     if "--check" in argv:
         print("Everything is in order.")
         return 0

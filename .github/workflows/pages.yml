@@ -1,6 +1,12 @@
-name: Publish map
+name: Update and publish
 # On a pull request: check the data files. On main: check them, update everything that is
-# worked out from them, save the result to the repository, then publish the map.
+# worked out from them, save the result to the repository, then publish the web folder to
+# Cloudflare Pages (https://vietnam-elevation-map.pages.dev).
+#
+# Publishing needs two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_ACCOUNT_ID   the account ID from the Cloudflare dashboard
+#   CLOUDFLARE_API_TOKEN    a token with the permission Account > Cloudflare Pages > Edit
+# Without them everything else still runs, and the site is not changed.
 on:
   push:
     branches: [main]
@@ -10,16 +16,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: pages-${{ github.ref }}
+  group: publish-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: read
     outputs:
-      ready: ${{ steps.pages.outputs.ready }}
       sha: ${{ steps.save.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
@@ -47,34 +51,22 @@ jobs:
             git push -q origin HEAD:main
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Is GitHub Pages on?
-        id: pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::To publish the map, open Settings > Pages and set Source to GitHub Actions, then run this workflow again."
-          fi
-  deploy:
+  publish:
     needs: update
-    if: needs.update.outputs.ready == 'true'
+    if: needs.update.outputs.sha
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - if: env.TOKEN == ''
+        run: echo "::notice::Not published. Add the secrets CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to publish by itself, see the top of .github/workflows/pages.yml."
+      - if: env.TOKEN != ''
+        uses: actions/checkout@v4
         with:
           ref: ${{ needs.update.outputs.sha }}
-      - uses: actions/upload-pages-artifact@v3
+      - if: env.TOKEN != ''
+        uses: cloudflare/wrangler-action@v4
         with:
-          path: web
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web --project-name=vietnam-elevation-map --branch=main

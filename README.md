@@ -1,5 +1,7 @@
 # Vietnam elevation map
 
+**Live map: [vietnam-elevation-map.pages.dev](https://vietnam-elevation-map.pages.dev/)**, in Vietnamese and English.
+
 An interactive web map project of elevation across Vietnam, and an open dataset behind it. Built only from open data and open-source software: no server, no API key, no paid service.
 
 ![Elevation map of Vietnam with area charts beside it](docs/screenshot.png)
@@ -12,10 +14,10 @@ About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500
 - Any elevation range highlighted, with its area in km²
 - 34 provinces and cities in place since July 2025, or the 63 before them
 - Peaks, each one's foothills and the climb from there to the top, and national parks
-- Terrain and vegetation notes, some with a voice description in Vietnamese
+- Terrain and vegetation of every peak and park, with a voice description in Vietnamese and English
 - Hoàng Sa and Trường Sa, shown as part of Vietnam
 - An elevation profile between any two points, or from a peak's foothills to its top
-- Links to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one
+- Links to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one. Add `?lang=vi` or `?lang=en` in front to choose the language
 
 ![Fansipan in 3D, with its foothills, climb and summit](docs/climb.png)
 
@@ -32,7 +34,7 @@ Published figures are checked against a second source or method. The results are
 
 Many peaks still have no name here. [How to contribute](CONTRIBUTING.md) explains three ways to help, one of them without any tools. *Có hướng dẫn bằng tiếng Việt.*
 
-Every change to `data/` is checked on GitHub. Once it is merged, the map, the dataset and the text for the voice are updated and published by themselves.
+Every change to `data/` is checked on GitHub. Once it is merged, the map, the dataset and the voice texts are updated by themselves.
 
 ## Run it
 
@@ -77,16 +79,18 @@ The terrain and the provinces are built separately, and only need it when they c
 
 When the page can reach the free [AWS terrain tiles](https://registry.opendata.aws/terrain-tiles/), it uses them past zoom 8 for roughly 30 m detail. If it can't, it uses the bundled 1 km data. Set `DETAIL = null` in `web/app.js` to turn this off. Figures, readouts and profiles always use the 1 km grid.
 
-## Voice descriptions
+## Languages and voices
 
-`update.py` writes a Vietnamese text for each named peak and park: where the climb starts, how much it gains, the summit, then terrain and vegetation. The texts are in [`voice_texts.csv`](web/open-data/csv/voice_texts.csv). Add your own terrain and vegetation in [`data/descriptions.csv`](data/descriptions.csv).
+The texts of the page are in [`web/i18n.js`](web/i18n.js), each in English and Vietnamese.
 
-[VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache-2.0) reads them once, and the website plays the MP3 files. No voice server is needed, so it stays free:
+`update.py` writes a voice text in both languages for each named peak and park: where the climb starts, how much it gains, the summit, then terrain and vegetation. The result is in [`voice_texts.csv`](web/open-data/csv/voice_texts.csv). Descriptions come from [`data/descriptions.csv`](data/descriptions.csv). Where a peak has none, the text gives its setting and slope from the elevation grid, and what the school geography books expect to grow at that height.
 
-- **On GitHub:** open the Actions tab, choose "Record voices" and run it. It records what is missing or out of date, then publishes.
+[VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache-2.0) reads each text once, and the website plays the MP3 files. No voice server is needed, so it stays free:
+
+- **On GitHub:** open the Actions tab, choose "Record voices" and run it. Eight machines record what is missing or out of date.
 - **On your computer:** `pip install -r pipeline/requirements-voice.txt`, then `python pipeline/voice.py`.
 
-If a text changes, its old recording is hidden until it is recorded again. A recording of 28 seconds is about 230 KB, and took about 28 seconds to make on two CPU cores.
+If a text changes, its old recording is hidden until it is recorded again.
 
 ## Limits
 

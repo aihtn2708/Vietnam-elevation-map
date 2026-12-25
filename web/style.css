@@ -16,7 +16,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:0 14px
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 header{grid-area:head;padding:22px 20px 14px 24px}
 header .seg{background:light-dark(#dfe8e5,#1c403e);color:var(--ink)}header .seg button[aria-pressed=true]{background:var(--c-bot);color:#fff}
-header select{margin-top:10px;width:100%}
+.where{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:10px;margin-top:10px}.where select{width:100%}.where .seg{height:46px}.where .seg button{min-height:46px;padding:0}:lang(vi) h1{font-size:27px}
 select{height:46px;border:0;border-radius:14px;padding:0 12px;background:var(--well);color:#fff;font-weight:500;max-width:100%}
 #controls{grid-area:ctl;position:relative;overflow-y:auto;padding:4px 20px 28px 24px;display:grid;gap:16px;align-content:start}
 .card{background:linear-gradient(var(--c-top),var(--c-bot));color:#fff;border-radius:28px;padding:20px 22px 22px}
@@ -130,6 +130,6 @@ input[type=range].one::-moz-range-track{background:var(--well);height:12px;borde
 .far .mk.peak .ic{transform:translate(-50%,-50%) scale(.72)}
 .maplibregl-ctrl-scale{font-family:inherit;font-size:13px;border-radius:0}
 @media(max-width:900px){html,body{height:auto}body{display:block;overflow-x:clip}header{padding:18px 16px 14px}h1{font-size:29px}#stage{height:min(70vh,660px);margin:0 12px;border-radius:24px}#controls{overflow:visible;padding:14px 12px 32px}.card{padding:18px 18px 20px;border-radius:24px}#profile{padding:10px 16px 14px}#ppresets{flex-wrap:nowrap;overflow-x:auto}#ppresets button{flex:none}.notes{padding:10px 8px 0}}
-@media(max-width:480px){.tools{gap:6px;left:10px;top:10px;max-width:none}.tools button{width:52px;height:54px;font-size:13px}.tools svg{width:22px;height:22px}.exag{top:74px;left:10px}.maplibregl-ctrl-top-right .maplibregl-ctrl{margin:74px 10px 0 0}#readout{left:10px;bottom:10px}}
+@media(max-width:480px){.tools{gap:6px;left:10px;top:10px;max-width:none}.tools button{width:52px;height:54px;font-size:13px}.tools svg{width:22px;height:22px}:lang(vi) .tools{gap:5px}:lang(vi) .tools button{width:58px;padding:6px 0 5px;font-size:12.5px;white-space:nowrap}.exag{top:74px;left:10px}.maplibregl-ctrl-top-right .maplibregl-ctrl{margin:74px 10px 0 0}#readout{left:10px;bottom:10px}}
 @media(min-width:620px) and (max-width:900px){#controls{grid-template-columns:1fr 1fr;grid-auto-flow:dense;align-items:start}#controls>:first-child,#controls>:nth-child(3),#controls>:nth-child(5),.notes,#controls>:nth-child(6){grid-column:1/-1}.ticks .opt{display:inline}#list{columns:2;column-gap:20px}#list li{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
