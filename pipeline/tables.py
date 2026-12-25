@@ -49,13 +49,17 @@ FIELDS = {
     "difference": "value_used minus comparison_value", "difference_pct": "Difference as a share of the comparison value", "result": "match; close; consistent (a summit reads higher than its 1 km cell, as it should); differs; sources disagree; one source only; grid used", "comparison_source": "Who published the comparison value", "checked_on": "Date of the check",
     "source_id": "Short name", "title": "Name of the source", "url": "Link", "licence": "Terms of the source", "used_for": "What it is used for here",
     "region": "Area compared", "cells": "Number of 1 km cells compared", "srtm30_mean_m": "Mean elevation in SRTM30", "copernicus_mean_m": "Mean elevation in Copernicus GLO-90", "mean_difference_m": "SRTM30 minus Copernicus", "rmse_m": "Root mean square difference", "correlation": "Pearson correlation",
+    "slope_kind": "flat: nine tenths of the land within 15 m of height; tilt: one clear slope; lean: one side is higher, with high and low ground all over; mixed: no main slope", "high_side": "Side where the land is highest, from a flat plane fitted through the 1 km cells of the province's largest connected piece. Empty if no side is clearly higher",
+    "low_side": "The opposite side", "uphill_bearing": "Uphill direction of that plane in degrees, 0 = north, 90 = east", "high_side_m": "Average height of the fifth of the land furthest to the high side", "low_side_m": "The same for the low side",
+    "low_5pct_m": "A twentieth of the land is lower than this", "high_5pct_m": "A twentieth of the land is higher than this", "plane_fit": "Share of the relief that the plane explains (R squared), 0 to 1",
+    "steepness_m_per_km": "Average change of height over 1 km, between neighbouring 1 km cells; far gentler than single hillsides",
     "table_name": "Table", "field": "Column", "meaning": "What it holds",
 }
 for lo, hi in BANDS:
     FIELDS[f"pct_{lo}_{hi if hi < 9000 else 'up'}"] = f"Share of land from {lo} m " + (f"up to {hi} m" if hi < 9000 else "upwards") + ", in %"
 TABLES = {
     "provinces_2025": "The 34 provinces and cities since 1 July 2025, with elevation statistics", "provinces_pre2025": "The 63 provinces and cities before the merger, with elevation statistics",
-    "province_changes": "Which former province went into which new one", "special_zones": "Outlines of Hoàng Sa and Trường Sa", "peaks": "Summits with height, foothills and climb", "national_parks": "National parks, as centre points",
+    "province_slopes": "Which way the land of each province falls, and how steep it is", "province_changes": "Which former province went into which new one", "special_zones": "Outlines of Hoàng Sa and Trường Sa", "peaks": "Summits with height, foothills and climb", "national_parks": "National parks, as centre points",
     "descriptions": "Terrain and vegetation of peaks and parks, in English and Vietnamese", "voice_texts": "Text for a voice recording of each named peak and park, in Vietnamese and English", "communes": "Today's 3,321 communes, wards and special zones, to go with the commune grid",
     "elevation_bands": "Land area in 8 elevation bands, for the country and every province", "elevation_histogram": "Land area in 10 m steps, for the country and every province",
     "fact_checks": "Every published figure used, next to a second source", "copernicus_comparison": "SRTM30 against a second satellite", "sources": "Sources and licences", "data_dictionary": "Meaning of every column",

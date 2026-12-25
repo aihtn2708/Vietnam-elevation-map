@@ -357,6 +357,83 @@
    }
   },
   {
+   "name": "province-slopes",
+   "path": "csv/province_slopes.csv",
+   "description": "Which way the land of each province falls, and how steep it is",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "scope",
+      "type": "string",
+      "description": "country, 2025 (34 provinces) or pre2025 (63)"
+     },
+     {
+      "name": "province_id",
+      "type": "integer",
+      "description": "Row number used in this dataset: 1-34 today, 1-63 before the merger"
+     },
+     {
+      "name": "province_name",
+      "type": "string",
+      "description": "Name of today's province"
+     },
+     {
+      "name": "slope_kind",
+      "type": "string",
+      "description": "flat: nine tenths of the land within 15 m of height; tilt: one clear slope; lean: one side is higher, with high and low ground all over; mixed: no main slope"
+     },
+     {
+      "name": "high_side",
+      "type": "string",
+      "description": "Side where the land is highest, from a flat plane fitted through the 1 km cells of the province's largest connected piece. Empty if no side is clearly higher"
+     },
+     {
+      "name": "low_side",
+      "type": "string",
+      "description": "The opposite side"
+     },
+     {
+      "name": "uphill_bearing",
+      "type": "integer",
+      "description": "Uphill direction of that plane in degrees, 0 = north, 90 = east"
+     },
+     {
+      "name": "high_side_m",
+      "type": "number",
+      "description": "Average height of the fifth of the land furthest to the high side"
+     },
+     {
+      "name": "low_side_m",
+      "type": "number",
+      "description": "The same for the low side"
+     },
+     {
+      "name": "low_5pct_m",
+      "type": "integer",
+      "description": "A twentieth of the land is lower than this"
+     },
+     {
+      "name": "high_5pct_m",
+      "type": "integer",
+      "description": "A twentieth of the land is higher than this"
+     },
+     {
+      "name": "plane_fit",
+      "type": "number",
+      "description": "Share of the relief that the plane explains (R squared), 0 to 1"
+     },
+     {
+      "name": "steepness_m_per_km",
+      "type": "number",
+      "description": "Average change of height over 1 km, between neighbouring 1 km cells; far gentler than single hillsides"
+     }
+    ]
+   }
+  },
+  {
    "name": "province-changes",
    "path": "csv/province_changes.csv",
    "description": "Which former province went into which new one",

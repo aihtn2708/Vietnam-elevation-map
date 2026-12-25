@@ -12,11 +12,12 @@ About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500
 
 - Relief in smooth colours or elevation bands, with 3D terrain
 - Any elevation range highlighted, with its area in km²
-- 34 provinces and cities in place since July 2025, or the 63 before them
+- 34 provinces and cities in place since July 2025, or the 63 before them. Choose one and the title says which way its land slopes and how steep it is
 - Peaks, each one's foothills and the climb from there to the top, and national parks
 - Terrain and vegetation of every peak and park, with a voice description in Vietnamese and English
 - Hoàng Sa and Trường Sa, shown as part of Vietnam
 - An elevation profile between any two points, or from a peak's foothills to its top
+- A bar between the map and the panel: drag it to give either more room, double-click for the usual size
 - Links to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one. Add `?lang=vi` or `?lang=en` in front to choose the language
 
 ![Fansipan in 3D, with its foothills, Trạm Tôn, the climb and the summit](docs/climb.png)
@@ -76,6 +77,7 @@ The terrain and the provinces are built separately, and only need it when they c
 4. Rebuild the 63 former provinces by joining today's communes. Official commune codes run in one block per former province.
 5. Find every summit in the grid. Put a name on one only if a published position and height match it, then add each province's most prominent unnamed summits until it has six.
 6. Find each summit's foothills: the lowest ground on the Vietnamese side within 10 km. The climb is the summit's height minus that. Foothills measure the mountain; they are not where a hiking trail starts. Where a popular start is known, such as Trạm Tôn for Fansipan, the map shows it too (`trail_start` in `data/peaks.csv`).
+7. Fit a flat plane through the 1 km cells of each province's mainland. Its direction gives the slope in the title, unless it explains less than 8% of the relief (`slopes()` in `pipeline/update.py`, results in [`province_slopes.csv`](web/open-data/csv/province_slopes.csv)).
 
 ### Close-up terrain
 

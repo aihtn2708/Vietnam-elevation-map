@@ -51,7 +51,7 @@ const NEAR = 7;                                     // zoom from which peaks and
 /* ---------- state ---------- */
 
 const S = { lo: 0, hi: TOP, adm: 34, prov: 0, mode: "smooth", sort: "mean", peaks: true, parks: true };
-let G, P, shapes, map, sets = {}, hist, area, info, line = [], dots = [], hoverDot, on3d = false;
+let G, P, tilts, shapes, map, sets = {}, hist, area, info, line = [], dots = [], hoverDot, on3d = false;
 
 /* ---------- colour ---------- */
 
@@ -326,10 +326,23 @@ function fillPicker() {
     g(t("zones"), ZONES.map((z, i) => opt("z" + i, `${z.n} (${z.of[S.adm]})`))));
 }
 
+/** The title says what the site is for, or, once an area is open, which way its land slopes. Worked out by slopes() in pipeline/update.py. */
+function headline() {
+  const say = (title, lead) => { for (const [id, s] of [["headline", title], ["lead", lead]]) $(id).textContent = s.replace(/(\d) (k?m)\b/g, "$1\u00a0$2"); };
+  if (zoneOpen) return say(t("zoneTitle", { name: zoneOpen.n }), t("zoneLead"));
+  if (!S.prov) return say(t("headline"), t("lead"));
+  const [kind, up, down, high, low, p5, p95, steep] = tilts[S.adm][S.prov - 1], round = v => nf.format(v >= 100 ? Math.round(v / 10) * 10 : Math.round(v));
+  const v = { name: place(G.names[S.prov - 1]), hi: way(up), lo: way(down), h: round(high), l: round(low), a: round(p5), b: round(p95) }, level = [5, 20, 60, 110].filter(x => steep >= x).length;
+  const peak = here(P.peaks).find(p => p.n);          // the highest one with a name: the list runs from high to low
+  say(t(kind === "mixed" ? p5 >= 100 ? "mixedHigh" : "mixedLow" : kind, v),
+    [kind === "flat" ? up && t("tinyTilt", v) || peak && t("exceptPeak", { top: peak.n, h: nf.format(peak.h) }) : t(kind === "mixed" ? "range" : "sides", v), t("steep" + level) + t(steep < 1 ? "perKmTiny" : "perKm", { v: round(steep) })].filter(Boolean).join(" "));
+}
+
 let queued = 0, shown = "";
 function refresh() { if (!queued) queued = requestAnimationFrame(() => { queued = 0; paint(); }); }
 function paint() {
   const v = km2(S.prov), part = v / area[S.prov] * 100;
+  headline();
   $("scope").textContent = S.prov ? place(G.names[S.prov - 1]) : t("all"); $("sub").textContent = lineage();
   $("km2").textContent = nf.format(Math.round(v));
   $("share").textContent = t(S.prov ? "area" : "country", { share: pct(part) });
@@ -377,7 +390,12 @@ function bounds(p) {
 const PAD = { top: 92, bottom: 70, left: 40, right: 70 };
 const narrow = () => innerWidth <= 900;
 const time = () => still ? 0 : 1000;
-let zoneOpen = false;
+let zoneOpen = false;                                // the special zone that was picked, if any
+/** Show a box, and keep it in view when the map changes size, until the map is moved some other way. */
+let framed = null;
+function fit(box, how, duration = time()) { map.fitBounds(box, { ...how(), duration }); framed = [box, how]; }
+/** The title of the area that was picked is at the top of the page. */
+function toTitle() { if (narrow()) scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); else $("controls").scrollTop = 0; }
 function setHash() {
   const h = S.prov ? "#" + (S.adm === 63 ? "old-" : "") + slug(G.names[S.prov - 1]) : location.pathname + location.search;
   try { history.replaceState(null, "", h); } catch {}
@@ -385,12 +403,13 @@ function setHash() {
 function select(p, fly = true) {
   S.prov = p === S.prov ? 0 : p; zoneOpen = false; refresh(); setHash();
   if (!fly || !map) return;
-  map.fitBounds(S.prov ? bounds(S.prov) : HOME, { padding: PAD, duration: time(), pitch: map.getPitch(), bearing: map.getBearing() });
-  if (narrow()) $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }); else $("controls").scrollTop = 0;
+  fit(S.prov ? bounds(S.prov) : HOME, () => ({ padding: PAD, pitch: map.getPitch(), bearing: map.getBearing() }));
+  toTitle();
 }
 function openZone(z) {
-  S.prov = provId(z.of[S.adm]); zoneOpen = true; refresh(); setHash();
-  map?.fitBounds(z.box, { padding: PAD, duration: time() });
+  S.prov = provId(z.of[S.adm]); zoneOpen = z; refresh(); setHash();
+  if (map) fit(z.box, () => ({ padding: PAD }));
+  toTitle();
 }
 /** Swap between the 34 and 63 provinces, staying on the same place where possible. */
 function setAdm(adm) {
@@ -727,6 +746,7 @@ function fillTexts() {
   }
   const blank = P.peaks.filter(p => !p.n).length;
   $("unnamed").textContent = blank ? t("unnamed", { n: blank }) : "";
+  $("split").title = t("resize");
   if (useDetail) { const a = el("a", "", DETAIL.credit[0]); a.href = DETAIL.credit[1]; $("credits").append(t("closeUp"), a, "."); }
 }
 /** The language has changed: write everything again and keep the place that is open. */
@@ -740,6 +760,39 @@ function relabel() {
   drawRings(); drawPlaces(); if (open) showPark(open);
   if (!$("profile").hidden && line.length && !first) setProfile(prof.title, ...line, prof.note);
   refresh();
+}
+/** The bar between map and panel. Sideways on a wide screen, up and down on a narrow one; the size is kept for the next visit. */
+function splitter() {
+  const bar = $("split"), css = document.body.style, MIN = 320;
+  let size = {}, from = null;                         // size: { side: width of the panel, tall: height of the map }
+  try { size = JSON.parse(localStorage.getItem("size")) ?? {}; } catch {}
+  const key = () => narrow() ? "tall" : "side", now = () => narrow() ? $("stage").offsetHeight : $("controls").offsetWidth;
+  const limits = () => narrow() ? [220, Math.round(innerHeight * .92)] : [MIN, Math.max(MIN, innerWidth - MIN - 30)];
+  const apply = () => {
+    if (size.side > 0) css.setProperty("--side", `clamp(${MIN}px,${size.side}px,calc(100vw - ${MIN + 30}px))`); else css.removeProperty("--side");
+    if (size.tall > 0) css.setProperty("--tall", `clamp(220px,${size.tall}px,92vh)`); else css.removeProperty("--tall");
+    const [a, b] = limits();
+    bar.setAttribute("aria-orientation", narrow() ? "horizontal" : "vertical");
+    for (const [k, v] of [["valuemin", a], ["valuemax", b], ["valuenow", Math.min(b, Math.max(a, now()))]]) bar.setAttribute("aria-" + k, v);
+  };
+  const set = v => { const [a, b] = limits(); size[key()] = Math.round(Math.min(b, Math.max(a, v))); apply(); };
+  const done = () => {
+    try { localStorage.setItem("size", JSON.stringify(size)); } catch {}
+    if (map) map.resize();
+    if (framed) fit(...framed, 0);
+  };
+  bar.onpointerdown = e => { if (e.button) return; e.preventDefault(); bar.setPointerCapture(e.pointerId); from = [e.clientX, e.clientY + scrollY, now()]; document.body.classList.add("sizing"); };
+  bar.onpointermove = e => { if (from) set(from[2] + (narrow() ? e.clientY + scrollY - from[1] : e.clientX - from[0])); };
+  bar.onpointerup = bar.onpointercancel = () => { if (!from) return; from = null; document.body.classList.remove("sizing"); done(); };
+  bar.ondblclick = () => { delete size[key()]; apply(); done(); };
+  bar.onkeydown = e => {
+    const by = { ArrowLeft: -24, ArrowUp: -24, ArrowRight: 24, ArrowDown: 24 }[e.key];
+    if (by) set(now() + by); else if (e.key === "Home") set(0); else if (e.key === "End") set(1e5); else return;
+    e.preventDefault(); done();
+  };
+  const panel = $("controls"), roomy = () => panel.classList.toggle("roomy", panel.clientWidth >= (panel.classList.contains("roomy") ? 600 : 620));
+  new ResizeObserver(roomy).observe(panel); roomy();
+  addEventListener("resize", apply); apply();
 }
 function wire() {
   fillTexts();
@@ -775,7 +828,7 @@ function wire() {
     if (on3d) set3d(false);
     if (!$("profile").hidden) profileMode(false);
     S.prov = 0; S.mode = "smooth"; S.peaks = S.parks = true; zoneOpen = false; climb = null; if (!shown.endsWith("/0")) shown = ""; else showClimb(P.peaks[0]); setRange(0, TOP); setHash();
-    map.fitBounds(HOME, { padding: HOMEPAD, pitch: 0, bearing: 0, duration: still ? 0 : 900 });
+    fit(HOME, () => ({ padding: HOMEPAD, pitch: 0, bearing: 0 }));
   };
   const sizes = new ResizeObserver(() => { drawHist(); if (!$("profile").hidden) drawProfile(); });
   sizes.observe($("hist")); sizes.observe($("pchart"));
@@ -796,7 +849,7 @@ async function start(saved = {}) {
   const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(`${u} (${r.status})`); return r.json(); };
   try {
     let now, before, mask, islands, circles;
-    [G, P, now, before, mask, islands, circles, useDetail] = await Promise.all([loadGrid(), ...["places.json", "provinces.geojson", "provinces63.geojson", "mask.geojson", "islands.geojson", "parks.geojson"].map(f => json("data/" + f)), probeDetail(), pack("4-6")]);
+    [G, P, tilts, now, before, mask, islands, circles, useDetail] = await Promise.all([loadGrid(), ...["places.json", "slopes.json", "provinces.geojson", "provinces63.geojson", "mask.geojson", "islands.geojson", "parks.geojson"].map(f => json("data/" + f)), probeDetail(), pack("4-6")]);
     shapes = { 34: now, 63: before };
     sets = { 34: buildHistograms(34), 63: buildHistograms(63) };
     useSet(S.adm === 63 ? 63 : 34); fillPicker();
@@ -804,6 +857,10 @@ async function start(saved = {}) {
     const fromHash = wire();
     paint();
     await makeMap(mask, islands, circles);
+    framed = [HOME, () => ({ padding: HOMEPAD, pitch: 0, bearing: 0 })];
+    let kept = null;                                  // the map reports a change of size as a move first, then as "resize"
+    map.on("movestart", () => { kept = framed; framed = null; queueMicrotask(() => { kept = null; }); });
+    map.on("resize", () => { framed ??= kept; });
     paint(); fromHash();
     $("loading").remove();
     globalThis.__map = map;
@@ -813,6 +870,7 @@ async function start(saved = {}) {
     $("loading").dataset.t = key; $("loading").textContent = t(key);
   }
 }
+splitter();
 globalThis.claude?.hot?.snapshot?.(() => ({ ...S }));
 globalThis.claude?.hot?.ready ? globalThis.claude.hot.ready(start) : start(globalThis.claude?.hot?.data);
 }

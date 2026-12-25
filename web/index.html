@@ -21,7 +21,8 @@
 </defs></svg>
 
 <header>
-  <h1 data-t="headline">A fifth of Vietnam lies below 10 metres, a third above 500</h1>
+  <h1 id="headline" data-t="headline">Elevation, peaks and national parks of Vietnam</h1>
+  <p id="lead" data-t="lead">Choose a province to see which way its land slopes.</p>
   <div class="seg" role="group" aria-label="Province version" data-l="version">
     <button id="a34" type="button" aria-pressed="true" data-t="now34">34 provinces, today</button>
     <button id="a63" type="button" aria-pressed="false" data-t="old63">63 provinces, before 2025</button>
@@ -56,6 +57,8 @@
     <div class="chips" id="ppresets"></div>
   </section>
 </main>
+
+<div id="split" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the map and the panel" data-l="resize"></div>
 
 <section id="controls">
   <section class="card">
@@ -127,6 +130,7 @@
     <h2 data-t="about">About the data</h2>
     <p data-h="note1">Elevation is NASA’s SRTM30, measured by radar from the Space Shuttle in February 2000. Each cell averages about 1 km², so sharp summits read low: Fansipan, surveyed at 3,147 m, reads 2,885 m here.</p>
     <p data-h="note2">A peak’s climb is its height above its foothills. The foothills here are the lowest ground on the Vietnamese side within 10 km of the top, so they are a measure of the mountain, not a trailhead. Named peaks use published heights. Unnamed ones, and any peak marked ≈, use the 1 km grid and are really higher.</p>
+    <p data-h="slopeNote">The slope in the title is the direction of a flat plane fitted through the 1 km grid of the province’s mainland. The two heights are averages of the fifth of the land furthest to each side. Steepness is measured between neighbouring 1 km cells, so real hillsides are much steeper.</p>
     <p data-h="note3">Park circles show each park’s true size around its approximate centre, not its boundary.</p>
     <p data-h="note4">Terrain and vegetation come from published descriptions, some of them about 20 years old, so forest cover may have changed. Where a peak has no description, the page says what the school geography books expect at that height. A synthetic voice reads the texts: <a href="https://github.com/pnnbao97/VieNeu-TTS">VieNeu-TTS</a>.</p>
     <p data-h="note5">Hoàng Sa and Trường Sa are drawn as part of Vietnam, as on Vietnam’s official maps, from the outlines of the two special zones. Those outlines include reefs under water, so they are left out of the land area figures.</p>

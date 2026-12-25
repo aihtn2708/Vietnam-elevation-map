@@ -10,6 +10,7 @@ The meaning of every column is in data/dictionary.csv, and the checks below read
 import csv, datetime, hashlib, io, json, math, os, re, sys, unicodedata
 from pathlib import Path
 
+import cv2
 import numpy as np
 import pandas as pd
 import pyogrio
@@ -293,6 +294,43 @@ class Ground:
         return [i + 1 for i, g in enumerate(self.shapes[adm]) if g.distance(pt) <= tol]
 
 
+def slopes(ground):
+    """Which way the land of each province falls, and how steep it is, for both sets of provinces.
+
+    A flat plane is fitted through the 1 km cells of the province's largest connected piece, so far-off islands
+    do not count. Its direction gives the high and the low side; "fit" (R squared) says how much of the relief
+    it explains. The height of a side is the average of the fifth of the land that lies furthest that way.
+    Steepness is the average change of height over 1 km, measured between the neighbours of each cell, so it is
+    far gentler than the slope of a single hillside.
+        flat    nine tenths of the land lie within 15 m of height
+        tilt    the plane explains at least a fifth of the relief: one clear slope
+        lean    it explains 8 to 20%: one side is higher, with high and low ground all over
+        mixed   less than that: no main slope"""
+    rows = []
+    height = np.maximum(ground.elev.astype(float), 0)
+    lat = (NORTH - (np.arange(height.shape[0]) + .5) / CPD)[:, None]
+    ns = 111.2 / CPD                                                   # km between rows; columns are closer by cos(latitude)
+    land = np.where(ground.prov > 0, height, np.nan)
+    steep = np.full(height.shape, np.nan)
+    steep[1:-1, 1:-1] = np.hypot((land[:-2, 1:-1] - land[2:, 1:-1]) / (2 * ns), (land[1:-1, 2:] - land[1:-1, :-2]) / (2 * ns * np.cos(np.radians(lat[1:-1]))))
+    for scope, grid, names in (("2025", ground.prov, NAMES34), ("pre2025", ground.prov63, ground.names63)):
+        for q, name in enumerate(names, 1):
+            _, piece, size, _ = cv2.connectedComponentsWithStats((grid == q).astype(np.uint8), connectivity=8)
+            i, j = np.nonzero(piece == 1 + int(np.argmax(size[1:, cv2.CC_STAT_AREA])))
+            e, y = height[i, j], -i * ns
+            x = j * ns * np.cos(np.radians(lat[i, 0]))
+            a = np.c_[x - x.mean(), y - y.mean(), np.ones(len(e))]
+            c = np.linalg.lstsq(a, e, rcond=None)[0]
+            fit = 1 - ((a @ c - e) ** 2).sum() / ((e - e.mean()) ** 2).sum()
+            along, bearing = a[:, :2] @ c[:2], math.degrees(math.atan2(c[0], c[1])) % 360
+            lo, hi, p5, p95 = e[along <= np.quantile(along, .2)].mean(), e[along >= np.quantile(along, .8)].mean(), *np.quantile(e, (.05, .95))
+            kind = "flat" if p95 - p5 < 15 else "tilt" if fit >= .2 else "lean" if fit >= .08 and hi > lo else "mixed"
+            side, clear = round(bearing / 45) % 8, kind in ("tilt", "lean") or kind == "flat" and fit >= .2 and hi - lo >= 4      # 2 or 3 m may be trees or roofs
+            rows.append({"scope": scope, "province_id": q, "province_name": name, "slope_kind": kind, "high_side": WAYS[side] if clear else "", "low_side": WAYS[side - 4] if clear else "", "uphill_bearing": round(bearing),
+                         "high_side_m": round(hi) if clear else pd.NA, "low_side_m": round(lo) if clear else pd.NA, "low_5pct_m": round(p5), "high_5pct_m": round(p95), "plane_fit": round(fit, 2), "steepness_m_per_km": round(float(np.nanmean(steep[i, j])), 1)})
+    return pd.DataFrame(rows).astype({"high_side_m": "Int64", "low_side_m": "Int64"})
+
+
 def landform(height, climb):
     """Classes of the school geography books: a hill stands under 200 m above the land around it."""
     return "hill" if climb < 200 else "high mountain" if height > 2000 else "medium mountain" if height >= 1000 else "low mountain"
@@ -520,7 +558,7 @@ def write_source_files(rules, tables):
     return changed
 
 
-def write_web(tables, voices):
+def write_web(tables, voices, tilt):
     about = {d["place_id"]: d for d in tables["descriptions.csv"]}
     sound = {}
     for v in voices.itertuples():
@@ -556,7 +594,9 @@ def write_web(tables, voices):
         ring = [[round(lo + rad * math.cos(t) / math.cos(math.radians(la)), 4), round(la + rad * math.sin(t), 4)] for t in np.linspace(0, 2 * math.pi, 65)]
         circles.append({"type": "Feature", "properties": {"n": r["name"], "i": len(parks) - 1}, "geometry": {"type": "Polygon", "coordinates": [ring]}})
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
-    return [f for f, text in (("places.json", dump({"peaks": peaks, "parks": parks}).replace("},{", "},\n{")), ("parks.geojson", dump({"type": "FeatureCollection", "features": circles})))
+    return [f for f, text in (("places.json", dump({"peaks": peaks, "parks": parks}).replace("},{", "},\n{")), ("parks.geojson", dump({"type": "FeatureCollection", "features": circles})),
+                               ("slopes.json", dump({adm: [[r.slope_kind, r.high_side, r.low_side, *(0 if pd.isna(v) else int(v) for v in (r.high_side_m, r.low_side_m)), r.low_5pct_m, r.high_5pct_m, r.steepness_m_per_km] for r in tilt[tilt.scope == s].itertuples()]
+                                                     for adm, s in (("34", "2025"), ("63", "pre2025"))}).replace("],[", "],\n[")))
             if write_text(WEB / f, text)]
 
 
@@ -643,8 +683,9 @@ def main(argv):
         print("Everything is in order.")
         return 0
     changed = write_source_files(rules, tables)
-    changed += [f"web/data/{f}" for f in write_web(tables, voices)]
-    ready, places = T.read_all(OPEN), open_tables(tables, voices)
+    tilt = slopes(ground)
+    changed += [f"web/data/{f}" for f in write_web(tables, voices, tilt)]
+    ready, places = T.read_all(OPEN), {**open_tables(tables, voices), "province_slopes": tilt}
     ready.update(places)
     fixed = ready["fact_checks"]
     fixed = fixed[~fixed.topic.isin(["Peak height", "National park"])]

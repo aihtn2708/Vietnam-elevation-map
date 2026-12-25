@@ -20,6 +20,7 @@ These files are made by `pipeline/update.py`. To correct something, edit the fil
 |---|---|
 | `provinces_2025` | Today's 25 provinces and 9 cities with official and measured area, population, and elevation statistics |
 | `provinces_pre2025` | The same for the 63 former provinces |
+| `province_slopes` | Which way the land of each province falls, the average height of its high and low side, and how steep it is |
 | `province_changes` | Which former province went into which new one |
 | `special_zones` | Hoàng Sa and Trường Sa |
 | `communes` | Today's 3,321 communes, wards and special zones, to go with `raster/commune_code_30arcsec.tif` |
