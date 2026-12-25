@@ -26,27 +26,12 @@ About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500
 
 There is no server to run and no database to host. Everything is worked out ahead of time and kept in this repository as files. Cloudflare Pages puts the `web` folder online, and the visitor's browser draws the map.
 
-```mermaid
-flowchart TB
-  S1["Published names, heights<br>and descriptions"]
-  S2["NASA SRTM30 elevation,<br>and province outlines"]
-  subgraph R["This repository on GitHub"]
-    D["<b>data/*.csv</b><br>the files people edit"]
-    U["<b>pipeline/update.py</b><br>checks them and works out<br>climbs, slopes and texts"]
-    V["<b>voice/gen_voice.py</b><br>reads the texts aloud"]
-    B["<b>build.py, export.py</b><br>terrain and provinces"]
-    W["<b>web/</b><br>page, map data, MP3 files, open dataset"]
-  end
-  subgraph C["Cloudflare Pages"]
-    P["Website"]
-    F["<b>functions/api/suggest.js</b><br>suggestion form"]
-  end
-  N["Visitor's browser<br>draws the map with MapLibre GL JS"]
-  I["Issue on GitHub<br>someone checks it and edits data/"]
-  S1 --> D --> U --> V -- "MP3" --> W
-  U -- "map data" --> W
-  S2 --> B --> W
-  W -- "every change on main" --> P --> N -- "suggests a name" --> F --> I
+```
+names, heights, sources    →  data/*.csv  →  pipeline/update.py    →  web/
+elevation and outlines     →  pipeline/build.py, export.py         →  web/
+voice/scripts.json         →  voice/gen_voice.py                   →  web/audio/
+web/                       →  Cloudflare Pages                     →  visitor's browser
+suggestion on the map      →  functions/api/suggest.js             →  issue on GitHub
 ```
 
 | Part | Built with | What it does |
