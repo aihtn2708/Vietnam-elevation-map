@@ -1,8 +1,6 @@
 # Vietnam elevation map
 
-An interactive web map of elevation across Vietnam, and an open dataset behind it. Built only from open data and open-source software: no server, no API key, no paid service.
-
-By [aihtn2708](https://github.com/aihtn2708).
+An interactive web map project of elevation across Vietnam, and an open dataset behind it. Built only from open data and open-source software: no server, no API key, no paid service.
 
 ![Elevation map of Vietnam with area charts beside it](docs/screenshot.png)
 
