@@ -19,7 +19,7 @@ About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500
 - An elevation profile between any two points, or from a peak's foothills to its top
 - Links to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one. Add `?lang=vi` or `?lang=en` in front to choose the language
 
-![Fansipan in 3D, with its foothills, climb and summit](docs/climb.png)
+![Fansipan in 3D, with its foothills, Trạm Tôn, the climb and the summit](docs/climb.png)
 
 ## The data
 
