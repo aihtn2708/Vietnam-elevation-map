@@ -31,12 +31,6 @@ Everything is in [`web/open-data`](web/open-data): one GeoPackage database, CSV 
 
 Open http://localhost:8000. Opening `index.html` straight from disk does not work, because browsers block data loading from `file://`.
 
-## Put it online for free
-
-**GitHub Pages.** In this repository, open Settings > Pages and set Source to "GitHub Actions". Then run the "Publish map" workflow from the Actions tab, or push any change. The map appears at `https://aihtn2708.github.io/vietnam-elevation-map/`.
-
-**Cloudflare Pages, Netlify or Render static site.** Point it at the repository, leave the build command empty and set the output folder to `web`.
-
 ## Rebuild the data
 
     pip install -r pipeline/requirements.txt
