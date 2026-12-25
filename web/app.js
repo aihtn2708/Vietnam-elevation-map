@@ -374,7 +374,10 @@ function lineage() {
   if (!S.prov) return t("is" + S.adm);
   const n = G.names[S.prov - 1], parts = q => G.names63.filter((_, i) => G.parent63[i] === q);
   const zone = ZONES.find(z => z.of[S.adm] === n), tail = zone ? t("hasZone", { name: zone.n }) : "", list = l => listed(l.map(place));
-  if (S.adm === 34) { const l = parts(S.prov); return (l.length > 1 ? t("formed", { list: list(l) }) : t("unmerged")) + (CITIES[n] ? t("citySince", { date: i18n.date(CITIES[n]) }) : "") + tail; }
+  if (S.adm === 34) {
+    const l = parts(S.prov), city = key => CITIES[n] ? t(key, { date: i18n.date(CITIES[n]) }) : "";
+    return l.length > 1 ? t("formed", { list: list(l) }) + city("cityThen") + (zone ? t("withZone", { name: zone.n }) : "") : t("unmerged") + city("citySince") + tail;
+  }
   const q = G.parent63[S.prov - 1], l = parts(q).filter(x => x !== n);
   return (l.length ? t("merged", { list: list(l), name: place(G.names34[q - 1]) }) : t("unmerged")) + tail;
 }

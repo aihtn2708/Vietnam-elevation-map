@@ -54,7 +54,8 @@ globalThis.i18n = (() => {
     provinces: ["Provinces and cities", "Tỉnh, thành phố"], zones: ["Special zones", "Đặc khu"],
     is34: ["34 provinces and cities, in place since 1 July 2025", "34 tỉnh, thành phố, áp dụng từ ngày 1 tháng 7 năm 2025"],
     is63: ["63 provinces and cities, as they were before 1 July 2025", "63 tỉnh, thành phố như trước ngày 1 tháng 7 năm 2025"],
-    formed: ["Formed in 2025 from {list}.", "Thành lập năm 2025 từ {list}."], merged: ["Merged in 2025 with {list} to form {name}.", "Năm 2025 hợp nhất với {list} thành {name}."],
+    formed: ["After {list} merged in 2025", "Sau khi hợp nhất {list} năm 2025"], cityThen: [", a centrally run city since {date}", ", trở thành thành phố trực thuộc trung ương từ ngày {date}"], withZone: [", including the {name} special zone", ", gồm cả đặc khu {name}"],
+    merged: ["Merged in 2025 with {list} to form {name}.", "Năm 2025 hợp nhất với {list} thành {name}."],
     unmerged: ["Not merged in 2025.", "Không sáp nhập trong năm 2025."], citySince: [" A centrally run city since {date}.", " Là thành phố trực thuộc trung ương từ ngày {date}."],
     hasZone: [" Includes the {name} special zone.", " Có đặc khu {name}."], nowIn: [", now {name}", ", nay thuộc {name}"],
     and: [" and ", " và "], country: ["{share} of the country", "{share} cả nước"], area: ["{share} of the area", "{share} diện tích"],
@@ -150,7 +151,7 @@ globalThis.i18n = (() => {
     place: n => lang === "vi" && n === "Hồ Chí Minh City" ? "TP. Hồ Chí Minh" : n,
     commune: ([name, kind]) => lang === "vi" ? `${KINDS[kind]} ${name}` : `${name} ${kind}`,
     way: w => lang === "vi" ? WAYS[w] : w,
-    date: iso => new Date(iso + "T00:00").toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "long", year: "numeric" }),
+    date: iso => { const [y, m, d] = iso.split("-").map(Number); return lang === "vi" ? `${d} tháng ${m} năm ${y}` : new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); },
     number: (digits = 0) => new Intl.NumberFormat(lang === "vi" ? "vi-VN" : "en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })
   };
 })();

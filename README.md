@@ -2,7 +2,7 @@
 
 **Live map: [vietnam-elevation-map.pages.dev](https://vietnam-elevation-map.pages.dev/)**, in Vietnamese and English.
 
-An interactive web map project of elevation across Vietnam, and an open dataset behind it. Built only from open data and open-source software: no server, no API key, no paid service.
+An interactive web map project of elevation across Vietnam, and an open dataset behind it. Built only from open data and open-source software, with no server to run and no paid service.
 
 ![Elevation map of Vietnam with area charts beside it](docs/screenshot.png)
 
@@ -21,6 +21,58 @@ About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500
 - Links to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one. Add `?lang=vi` or `?lang=en` in front to choose the language
 
 ![Fansipan in 3D, with its foothills, Trạm Tôn, the climb and the summit](docs/climb.png)
+
+## Architecture
+
+There is no server to run and no database to host. Everything is worked out ahead of time and kept in this repository as files. Cloudflare Pages puts the `web` folder online, and the visitor's browser draws the map.
+
+```mermaid
+flowchart TB
+  S1["Published names, heights<br>and descriptions"]
+  S2["NASA SRTM30 elevation,<br>and province outlines"]
+  subgraph R["This repository on GitHub"]
+    D["<b>data/*.csv</b><br>the files people edit"]
+    U["<b>pipeline/update.py</b><br>checks them and works out<br>climbs, slopes and texts"]
+    V["<b>voice/gen_voice.py</b><br>reads the texts aloud"]
+    B["<b>build.py, export.py</b><br>terrain and provinces"]
+    W["<b>web/</b><br>page, map data, MP3 files, open dataset"]
+  end
+  subgraph C["Cloudflare Pages"]
+    P["Website"]
+    F["<b>functions/api/suggest.js</b><br>suggestion form"]
+  end
+  N["Visitor's browser<br>draws the map with MapLibre GL JS"]
+  I["Issue on GitHub<br>someone checks it and edits data/"]
+  S1 --> D --> U --> V -- "MP3" --> W
+  U -- "map data" --> W
+  S2 --> B --> W
+  W -- "every change on main" --> P --> N -- "suggests a name" --> F --> I
+```
+
+| Part | Built with | What it does |
+|---|---|---|
+| Page | HTML, CSS and plain JavaScript, with no framework and no build step. Fira Sans | The panel, the charts (SVG), both languages, the suggestion form |
+| Map | [MapLibre GL JS](https://maplibre.org) 5, WebGL | Draws relief and 3D terrain from elevation tiles in `web/data`, so the colours can change in the browser. Sharper [AWS terrain tiles](https://registry.opendata.aws/terrain-tiles/) are added when you zoom in |
+| Data processing | Python 3.13 with NumPy, pandas, OpenCV, Rasterio, GeoPandas, Shapely and pyogrio | Turns the open sources and `data/` into map files and tables |
+| Dataset | CSV, GeoJSON, GeoTIFF and one GeoPackage database, described by a data dictionary | For Excel, Power BI, Tableau, QGIS, Python and R |
+| Voices | [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) on ONNX Runtime, num2words, ffmpeg | Records each description once, as MP3. Without a recording, the browser's own voice reads the text |
+| Automation | GitHub Actions: `update.yml` and `voice.yml` | Checks every change to `data/`, updates the map and records voices on eight machines side by side |
+| Hosting | Cloudflare Pages, connected to this repository, with one Pages Function | Puts every change on `main` online in a minute or two. Free tier |
+
+**What happens when someone names a peak:** the row in `data/peaks.csv` is changed → GitHub Actions runs `update.py`, which checks it and updates the climb, the texts and the dataset → Cloudflare Pages puts it online → "Record voices" is run from the Actions tab → the recording replaces the browser's voice.
+
+```
+data/         files to edit, with their dictionary
+pipeline/     Python that checks and builds everything
+voice/        texts and generator for the recordings
+functions/    the one piece of code that runs on Cloudflare
+web/          the website as it goes online
+  data/         terrain, outlines, peaks and parks for the map
+  audio/        recordings, in vi/ and en/
+  open-data/    the dataset to download
+docs/         pictures for this page
+.github/      automation and the suggestion template
+```
 
 ## The data
 
@@ -125,6 +177,10 @@ Under every peak and park, and below the peaks chart, visitors can suggest a nam
   3. Deploy again. The form now says "No account needed".
 
 Issues sent this way are opened in the token owner's name and carry the label `from the map`. The function stores nothing about the sender, takes at most 40 suggestions a day, and puts all text in code blocks so that it cannot mention people or show pictures. Nothing on the map changes until someone edits `data/`.
+
+## Icon and link preview
+
+`web/icon.svg` is the picture in the browser tab. `web/favicon.ico` and `web/apple-touch-icon.png` are the same picture for older browsers and phone home screens. `web/preview.jpg` (1200 × 630) and the `og:` lines at the top of `web/index.html` are what Zalo, Facebook, Messenger and Slack show when someone pastes the link. If the address of the site changes, change it in those lines too.
 
 ## Limits
 
