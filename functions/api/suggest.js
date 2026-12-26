@@ -1,6 +1,6 @@
 // Turns the form on the map into an issue in the repository, so that visitors need no GitHub account.
 // Cloudflare Pages runs this file at /api/suggest. It stays off until the project has the secret
-// GITHUB_TOKEN (see "Suggestions from the map" in README.md). While it is off, the form opens GitHub instead.
+// GITHUB_TOKEN (see "Suggestions from the map" in docs/GUIDE.md). While it is off, the form opens GitHub instead.
 //
 // It keeps nothing about the sender: no address, no cookie, no ID.
 const REPO = "aihtn2708/vietnam-elevation-map", LABELS = ["data", "from the map"];

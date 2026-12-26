@@ -2,29 +2,44 @@
 
 **Live map: [vietnam-elevation-map.pages.dev](https://vietnam-elevation-map.pages.dev/)**, in Vietnamese and English.
 
-An interactive web map project of elevation across Vietnam, and an open dataset behind it. Built only from open data and open-source software, with no server to run and no paid service.
+Pick a province and see how high it is, which way it slopes, its peaks and its national parks. It is a free map with an open dataset behind it, made only from open data and open-source software.
 
 ![Elevation map of Vietnam with area charts beside it](docs/screenshot.png)
 
-About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500.
+**My ambition:** a picture of Vietnam's land that anyone can explore, check, correct and build on, at no cost.
 
-## The map
+- [Why did I build it?](#why-did-i-build-it)
+- [How did I approach the problem?](#how-did-i-approach-the-problem)
+- [What worked, and what didn't?](#what-worked-and-what-didnt)
+- [What did I learn along the way?](#what-did-i-learn-along-the-way)
+- [What comes next?](#what-comes-next)
+- [Use it, or help](#use-it-or-help)
 
-- Relief in smooth colours or elevation bands, with 3D terrain
-- Any elevation range highlighted, with its area in km²
-- 34 provinces and cities in place since July 2025, or the 63 before them. Choose one and the title says which way its land slopes and how steep it is
-- Peaks, each one's foothills and the climb from there to the top, and national parks
-- Terrain and vegetation of every peak and park, with a voice description in Vietnamese and English
-- Hoàng Sa and Trường Sa, shown as part of Vietnam
-- An elevation profile between any two points, or from a peak's foothills to its top
-- A bar between the map and the panel: drag it to give either more room, double-click for the usual size
-- Links to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one. Add `?lang=vi` or `?lang=en` in front to choose the language
+## Why did I build it?
+
+About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500. I wanted people to see that for the place they know, on a map they can open and play with.
+
+Three things mattered to me from the start:
+
+- **It should be free to make and free to use.** Only open data, open-source tools and free hosting.
+- **It should fit the Vietnam people know.** In July 2025 the 63 provinces became 34, so the map shows both. Hoàng Sa and Trường Sa are on it as part of Vietnam, and everything is in Vietnamese and English.
+- **It should not end with me.** The facts are in files that others can check, correct and reuse in their own tools. A map with missing names gets better when people who know the mountains can add them.
+
+## How did I approach the problem?
+
+**1. Start from open elevation data.** NASA's SRTM30 gives one height for about every square kilometre. From it I worked out areas, slopes, summits and climbs for every province, old and new.
+
+**2. Turn heights into something you can picture.** A summit height alone says little about a mountain. So each peak also shows its foothills, meaning the lowest ground within 10 km, and the climb from there to the top. Each province's title says which way its land falls.
+
+**3. Keep facts apart from code.** Names, heights, descriptions and sources are in [plain CSV files](data) with a [data dictionary](data/README.md). One script checks them and updates the map, the dataset and the voice texts.
+
+**4. Check every figure twice where possible.** Published figures are compared with a second source or a second method. The [402 checks](web/open-data/csv/fact_checks.csv) are part of the dataset, including the ones that disagree.
+
+**5. Do the work ahead of time.** Everything is prepared once and saved as files. There is no server to run and no database to host.
 
 ![Fansipan in 3D, with its foothills, Trạm Tôn, the climb and the summit](docs/climb.png)
 
-## Architecture
-
-There is no server to run and no database to host. Everything is worked out ahead of time and kept in this repository as files. Cloudflare Pages puts the `web` folder online, and the visitor's browser draws the map.
+### Architecture
 
 ```
 names, heights, sources    →  data/*.csv  →  pipeline/update.py    →  web/
@@ -44,128 +59,61 @@ suggestion on the map      →  functions/api/suggest.js             →  issue 
 | Automation | GitHub Actions: `update.yml` and `voice.yml` | Checks every change to `data/`, updates the map and records voices on eight machines side by side |
 | Hosting | Cloudflare Pages, connected to this repository, with one Pages Function | Puts every change on `main` online in a minute or two. Free tier |
 
-**What happens when someone names a peak:** the row in `data/peaks.csv` is changed → GitHub Actions runs `update.py`, which checks it and updates the climb, the texts and the dataset → Cloudflare Pages puts it online → "Record voices" is run from the Actions tab → the recording replaces the browser's voice.
+The [guide](docs/GUIDE.md) has the full method, the folders and all the commands.
 
-```
-data/         files to edit, with their dictionary
-pipeline/     Python that checks and builds everything
-voice/        texts and generator for the recordings
-functions/    the one piece of code that runs on Cloudflare
-web/          the website as it goes online
-  data/         terrain, outlines, peaks and parks for the map
-  audio/        recordings, in vi/ and en/
-  open-data/    the dataset to download
-docs/         pictures for this page
-.github/      automation and the suggestion template
-```
+## What worked, and what didn't?
 
-## The data
+**What worked**
 
-| Folder | What it is |
+- **Plain files on free hosting.** Every change on `main` is online a minute or two later, with no server to look after.
+- **One file to edit, one script to run.** Adding 17 mountains in one go meant filling in rows with their sources. The climbs, texts and tables followed by themselves.
+- **Rebuilding the 63 former provinces.** Today's commune codes still run in one block for each former province, so their outlines could be put back together from open data.
+- **An open voice model.** [VieNeu-TTS](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) runs on GitHub's free machines. It recorded all 230 descriptions, in the same way as in my other project, [train-for-trail](https://github.com/aihtn2708/train-for-trail).
+
+**What didn't work, and what I did instead**
+
+| Problem | What I did |
 |---|---|
-| [`data`](data) | The files to edit: peaks, national parks, descriptions and second sources, with a [data dictionary](data/README.md) |
-| [`web/open-data`](web/open-data) | The finished dataset to use elsewhere: a GeoPackage database, CSV, GeoJSON and GeoTIFF, with its own [guide](web/open-data/README.md) for Excel, Power BI, Tableau, QGIS, Python and R |
+| A 1 km grid flattens summits. Fansipan reads 2,885 m instead of 3,147 m, and named peaks are typically about 150 m too low | Named peaks use published heights. The rest are marked ≈ |
+| "Foothills" is not where people start walking. For Fansipan it is 616 m, but hikers start at Trạm Tôn, at 1,900 m | The map shows both, and says that the real route may climb less |
+| Good positions are hard to find. For five mountains no source I found gives the exact spot | They are on the map, marked as approximate |
+| The usual source for national park boundaries does not allow redistribution | Parks are circles that show their size |
+| My first choice of English voice needed an online service | I changed to a voice from the open model, so that anyone can record again |
+| Next to Vietnamese names, the voice read 3,147 as a decimal | Figures in the English texts are written out in words before recording |
+| The first "suggest a name" link only helped people with a GitHub account | There is now a form on the map, which can also [send without an account](docs/GUIDE.md#suggestions-from-the-map) once it has a key |
 
-Published figures are checked against a second source or method. The results are in [`fact_checks.csv`](web/open-data/csv/fact_checks.csv).
+## What did I learn along the way?
 
-## Name a peak or fix a fact
+- **A height is an answer to a question.** Grid, survey, foothills and trailhead all give different numbers for the same mountain. The work is in saying which one is shown.
+- **Sources disagree more than I expected.** Núi Lớn is 245 m or 254 m, depending on who you ask. Keeping the source beside each number is worth more than choosing quietly.
+- **"Open" is about the licence, not about being online.** Some of the best-known sources can be read by anyone but not reused. That shaped the map as much as the technology did.
+- **Making data easy to correct is design work.** Permanent numbers, a dictionary, automatic checks and a form took real effort. They are what lets someone else fix a mistake.
+- **Saying "we don't know" makes a map more useful.** Missing names, approximate spots and conflicting figures are marked, which also shows where help is needed.
+- **Free is a good constraint.** Without a server or a paid service to lean on, I had to make everything simpler.
 
-Many peaks still have no name here. [How to contribute](CONTRIBUTING.md) explains three ways to help, one of them without any tools. *Có hướng dẫn bằng tiếng Việt.*
+## What comes next?
 
-Every change to `data/` is checked on GitHub. Once it is merged, the map, the dataset and the voice texts are updated by themselves.
+As of December 2026, 77 of the 232 peaks have a name. What I would like to do next:
 
-## Run it
+- Name the other 155, starting with the official place-name lists of each province and the people who live there
+- Find exact positions for the five approximate summits
+- See what others make with the dataset
+
+## Use it, or help
+
+| You want to | Go to |
+|---|---|
+| Explore the map | [vietnam-elevation-map.pages.dev](https://vietnam-elevation-map.pages.dev/) |
+| Use the data in Excel, Power BI, Tableau, QGIS, Python or R | [Open dataset and its guide](web/open-data/README.md) |
+| Name a peak or fix a fact, even without any tools | [How to contribute](CONTRIBUTING.md). *Có hướng dẫn bằng tiếng Việt* |
+| Run it, change it or record voices | [Guide](docs/GUIDE.md) |
+
+To try it on your computer:
 
     cd web
-    python3 -m http.server 8000
+    python3 -m http.server 8000      # then open http://localhost:8000
 
-Open http://localhost:8000. Opening `index.html` straight from disk does not work, because browsers block data loading from `file://`.
-
-## Rebuild the data
-
-After editing `data/`, this is all it takes. It needs no download and runs in seconds:
-
-    pip install -r pipeline/requirements.txt
-    python pipeline/update.py
-
-GitHub does the same after every change to `main`, and the live map updates a minute or two later.
-
-The terrain and the provinces are built separately, and only need it when they change. The first run downloads about 85 MB to `pipeline/cache`:
-
-    python pipeline/build.py      # terrain and provinces for the map, in web/data
-    python pipeline/export.py     # their open dataset, in web/open-data
-
-| File | Contents |
-|---|---|
-| `pipeline/update.py` | Checks `data/` and updates the map and dataset from it |
-| `pipeline/tables.py` | The tables of the open dataset and the meaning of their columns |
-| `pipeline/build.py` | Grid, provinces and relief tiles for the map |
-| `pipeline/export.py` | Province tables and rasters of the open dataset |
-| `pipeline/places.py` | Provinces, codes and mergers |
-| `pipeline/evidence.py` | Official province figures and the list of sources |
-| `pipeline/former_communes.csv` | Which former province each of today's communes was in |
-| `voice/gen_voice.py` | Records the voice descriptions, reading them from `voice/scripts.json` |
-| `functions/api/suggest.js` | Receives suggestions from the form on the map |
-
-### Method
-
-1. Cut the NASA SRTM30 tile E100N40 to Vietnam: one cell is about 1 km².
-2. Give each cell to the province that contains its centre, using full-resolution outlines.
-3. Weight every cell by its true area, since cells shrink towards the north.
-4. Rebuild the 63 former provinces by joining today's communes. Official commune codes run in one block per former province.
-5. Find every summit in the grid. Put a name on one only if a published position and height match it, then add each province's most prominent unnamed summits until it has six.
-6. Find each summit's foothills: the lowest ground on the Vietnamese side within 10 km. The climb is the summit's height minus that. Foothills measure the mountain; they are not where a hiking trail starts. Where a popular start is known, such as Trạm Tôn for Fansipan, the map shows it too (`trail_start` in `data/peaks.csv`).
-7. Fit a flat plane through the 1 km cells of each province's mainland. Its direction gives the slope in the title, unless it explains less than 8% of the relief (`slopes()` in `pipeline/update.py`, results in [`province_slopes.csv`](web/open-data/csv/province_slopes.csv)).
-
-### Close-up terrain
-
-When the page can reach the free [AWS terrain tiles](https://registry.opendata.aws/terrain-tiles/), it uses them past zoom 8 for roughly 30 m detail. If it can't, it uses the bundled 1 km data. Set `DETAIL = null` in `web/app.js` to turn this off. Figures, readouts and profiles always use the 1 km grid.
-
-## Languages and voices
-
-The texts of the page are in [`web/i18n.js`](web/i18n.js), each in English and Vietnamese.
-
-The voices work the same way as in [train-for-trail](https://github.com/aihtn2708/train-for-trail). Everything is in [`voice/`](voice):
-
-| File | What it is |
-|---|---|
-| `voice/scripts.json` | The text of every clip, as `vi/P001` and `en/P001`. `pipeline/update.py` writes it from `data/`, so change the text there |
-| `voice/gen_voice.py` | Reads the texts aloud with VieNeu-TTS and saves `web/audio/vi/*.mp3` and `web/audio/en/*.mp3` |
-| `voice/requirements.txt` | What the generator needs |
-
-[VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) is an open model (Apache-2.0) that runs on an ordinary CPU. The website only plays the MP3 files, so there is no account, no key and no voice server. The default voices are Mỹ Duyên for Vietnamese and Adam for English, with English slowed to 0.88× and a pause before terrain and vegetation. To change a voice for good, edit `VOICES` in `voice/gen_voice.py`.
-
-**On GitHub:** open the Actions tab, choose "Record voices" and run it. Eight machines record what is missing or out of date. Tick "Record everything again" to redo all of it.
-
-**On your computer:**
-
-```bash
-pip install -r voice/requirements.txt           # ffmpeg must be on PATH
-python voice/gen_voice.py                       # every clip that is missing or out of date
-python voice/gen_voice.py --only P001 --force   # one place
-python voice/gen_voice.py --list-voices         # then try one with --voice-vi or --voice-en
-python pipeline/update.py                       # put the new clips on the map
-```
-
-The first run downloads the model (about 540 MB) into `vieneu-model/`, which git ignores.
-
-Each text says where the climb starts, how much it gains, the summit, then terrain and vegetation. Descriptions come from [`data/descriptions.csv`](data/descriptions.csv). Where a peak has none, the text gives its setting and slope from the elevation grid, and what the school geography books expect to grow at that height. If a text changes, its old recording is hidden until it is recorded again, and the visitor's own browser reads the new text. If only the voice changes, the old recording keeps playing until then.
-
-## Suggestions from the map
-
-Under every peak and park, and below the peaks chart, visitors can suggest a name, a correction or a missing mountain. There are two ways it can arrive as an [issue](https://github.com/aihtn2708/vietnam-elevation-map/issues):
-
-- **As it comes:** the form opens GitHub with everything filled in. The visitor needs a free GitHub account.
-- **Without an account:** `functions/api/suggest.js` files the issue. It is off until you give it a key, once:
-  1. On GitHub, open Settings → Developer settings → Fine-grained tokens and make a token for **this repository only**, with the permission **Issues: read and write** and nothing else.
-  2. On Cloudflare, open Workers & Pages → your project → Settings → Variables and Secrets. Add `GITHUB_TOKEN` with type **Secret** and paste the token there. Never put it in the repository.
-  3. Deploy again. The form now says "No account needed".
-
-Issues sent this way are opened in the token owner's name and carry the label `from the map`. The function stores nothing about the sender, takes at most 40 suggestions a day, and puts all text in code blocks so that it cannot mention people or show pictures. Nothing on the map changes until someone edits `data/`.
-
-## Icon and link preview
-
-`web/icon.svg` is the picture in the browser tab. `web/favicon.ico` and `web/apple-touch-icon.png` are the same picture for older browsers and phone home screens. `web/preview.jpg` (1200 × 630) and the `og:` lines at the top of `web/index.html` are what Zalo, Facebook, Messenger and Slack show when someone pastes the link. If the address of the site changes, change it in those lines too.
+You can link to a province by name: `#lao-cai`, or `#old-ha-giang` for a former one. Put `?lang=vi` or `?lang=en` in front to choose the language.
 
 ## Limits
 
