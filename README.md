@@ -2,7 +2,7 @@
 
 **Live map: [vietnam-elevation-map.pages.dev](https://vietnam-elevation-map.pages.dev/)**, in Vietnamese and English.
 
-Pick a province and see how high it is, which way it slopes, its peaks and its national parks. It is a free map with an open dataset behind it, made only from open data and open-source software.
+Pick a province and see how high it is, which way it slopes, its peaks and its national parks. It is a web GIS project: a free interactive map with an open geospatial dataset behind it, made only from open data and open-source software.
 
 ![Elevation map of Vietnam with area charts beside it](docs/screenshot.png)
 
@@ -10,6 +10,7 @@ Pick a province and see how high it is, which way it slopes, its peaks and its n
 
 - [Why did I build it?](#why-did-i-build-it)
 - [How did I approach the problem?](#how-did-i-approach-the-problem)
+- [GIS and geospatial skills used](#gis-and-geospatial-skills-used)
 - [What worked, and what didn't?](#what-worked-and-what-didnt)
 - [What did I learn along the way?](#what-did-i-learn-along-the-way)
 - [What comes next?](#what-comes-next)
@@ -60,6 +61,18 @@ suggestion on the map      →  functions/api/suggest.js             →  issue 
 | Hosting | Cloudflare Pages, connected to this repository, with one Pages Function | Puts every change on `main` online in a minute or two. Free tier |
 
 The [guide](docs/GUIDE.md) has the full method, the folders and all the commands.
+
+## GIS and geospatial skills used
+
+| Topic | In this project |
+|---|---|
+| Raster data | NASA SRTM30, a digital elevation model (DEM) of about 1 km per cell, cut to Vietnam and shared as GeoTIFF |
+| Vector data | Outlines of 34 current and 63 former provinces, with peaks and parks as points, in GeoJSON and GeoPackage |
+| Spatial analysis | Giving each cell to a province, areas corrected for latitude, summit detection, the lowest ground within 10 km of a peak, slope direction, elevation profiles |
+| Merging boundaries | The 63 former provinces, dissolved from today's communes by their codes |
+| Web mapping | MapLibre GL JS with elevation tiles, relief shading and 3D terrain |
+| Tools | Rasterio, GeoPandas, Shapely and pyogrio in Python. The dataset opens directly in QGIS |
+| Data quality | Sources beside the figures, 402 checks, a data dictionary, and positions marked where they are approximate |
 
 ## What worked, and what didn't?
 
