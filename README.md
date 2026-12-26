@@ -8,15 +8,15 @@ Pick a province and see how high it is, which way it slopes, its peaks and its n
 
 **My ambition:** a picture of Vietnam's land that anyone can explore, check, correct and build on, at no cost.
 
-- [Why did I build it?](#why-did-i-build-it)
-- [How did I approach the problem?](#how-did-i-approach-the-problem)
-- [GIS and geospatial skills used](#gis-and-geospatial-skills-used)
-- [What worked, and what didn't?](#what-worked-and-what-didnt)
-- [What did I learn along the way?](#what-did-i-learn-along-the-way)
-- [What comes next?](#what-comes-next)
-- [Use it, or help](#use-it-or-help)
+- [Why this map](#why-this-map)
+- [How it came together](#how-it-came-together)
+- [The GIS behind it](#the-gis-behind-it)
+- [What went well, and what I had to rethink](#what-went-well-and-what-i-had-to-rethink)
+- [What I took away from it](#what-i-took-away-from-it)
+- [Where it goes from here](#where-it-goes-from-here)
+- [Explore it, use it, add to it](#explore-it-use-it-add-to-it)
 
-## Why did I build it?
+## Why this map
 
 About a fifth of Vietnam's land lies below 10 metres, and a third lies above 500. I wanted people to see that for the place they know, on a map they can open and play with.
 
@@ -26,7 +26,7 @@ Three things mattered to me from the start:
 - **It should fit the Vietnam people know.** In July 2025 the 63 provinces became 34, so the map shows both. Hoàng Sa and Trường Sa are on it as part of Vietnam, and everything is in Vietnamese and English.
 - **It should not end with me.** The facts are in files that others can check, correct and reuse in their own tools. A map with missing names gets better when people who know the mountains can add them.
 
-## How did I approach the problem?
+## How it came together
 
 **1. Start from open elevation data.** NASA's SRTM30 gives one height for about every square kilometre. From it I worked out areas, slopes, summits and climbs for every province, old and new.
 
@@ -62,7 +62,7 @@ suggestion on the map      →  functions/api/suggest.js             →  issue 
 
 The [guide](docs/GUIDE.md) has the full method, the folders and all the commands.
 
-## GIS and geospatial skills used
+## The GIS behind it
 
 | Topic | In this project |
 |---|---|
@@ -74,18 +74,18 @@ The [guide](docs/GUIDE.md) has the full method, the folders and all the commands
 | Tools | Rasterio, GeoPandas, Shapely and pyogrio in Python. The dataset opens directly in QGIS |
 | Data quality | Sources beside the figures, 402 checks, a data dictionary, and positions marked where they are approximate |
 
-## What worked, and what didn't?
+## What went well, and what I had to rethink
 
-**What worked**
+**Went well**
 
 - **Plain files on free hosting.** Every change on `main` is online a minute or two later, with no server to look after.
 - **One file to edit, one script to run.** Adding 17 mountains in one go meant filling in rows with their sources. The climbs, texts and tables followed by themselves.
 - **Rebuilding the 63 former provinces.** Today's commune codes still run in one block for each former province, so their outlines could be put back together from open data.
 - **An open voice model.** [VieNeu-TTS](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) runs on GitHub's free machines. It recorded all 230 descriptions, in the same way as in my other project, [train-for-trail](https://github.com/aihtn2708/train-for-trail).
 
-**What didn't work, and what I did instead**
+**Had to rethink**
 
-| Problem | What I did |
+| What got in the way | What I did instead |
 |---|---|
 | A 1 km grid flattens summits. Fansipan reads 2,885 m instead of 3,147 m, and named peaks are typically about 150 m too low | Named peaks use published heights. The rest are marked ≈ |
 | "Foothills" is not where people start walking. For Fansipan it is 616 m, but hikers start at Trạm Tôn, at 1,900 m | The map shows both, and says that the real route may climb less |
@@ -95,7 +95,7 @@ The [guide](docs/GUIDE.md) has the full method, the folders and all the commands
 | Next to Vietnamese names, the voice read 3,147 as a decimal | Figures in the English texts are written out in words before recording |
 | The first "suggest a name" link only helped people with a GitHub account | There is now a form on the map, which can also [send without an account](docs/GUIDE.md#suggestions-from-the-map) once it has a key |
 
-## What did I learn along the way?
+## What I took away from it
 
 - **A height is an answer to a question.** Grid, survey, foothills and trailhead all give different numbers for the same mountain. The work is in saying which one is shown.
 - **Sources disagree more than I expected.** Núi Lớn is 245 m or 254 m, depending on who you ask. Keeping the source beside each number is worth more than choosing quietly.
@@ -104,7 +104,7 @@ The [guide](docs/GUIDE.md) has the full method, the folders and all the commands
 - **Saying "we don't know" makes a map more useful.** Missing names, approximate spots and conflicting figures are marked, which also shows where help is needed.
 - **Free is a good constraint.** Without a server or a paid service to lean on, I had to make everything simpler.
 
-## What comes next?
+## Where it goes from here
 
 As of December 2026, 77 of the 232 peaks have a name. What I would like to do next:
 
@@ -112,7 +112,7 @@ As of December 2026, 77 of the 232 peaks have a name. What I would like to do ne
 - Find exact positions for the five approximate summits
 - See what others make with the dataset
 
-## Use it, or help
+## Explore it, use it, add to it
 
 | You want to | Go to |
 |---|---|
